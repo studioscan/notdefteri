@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gian Lorenzo Bernini — Kronolojik Katalog</title>
+<title>Not Defteri — Bilim, Sanat, Tarih</title>
+<meta name="description" content="Bilim, sanat ve tarih üzerine kataloglar ve uzun okumalar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Spectral:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#ffffff;
@@ -14,1401 +15,242 @@
   --rule:#e3e1da;
   --ink:#16161a;
   --muted:#6e6b66;
+  --faint:#b6b2aa;
   --porphyry:#7c2b24;
-  --display:"Bodoni Moda", "Didot", Georgia, serif;
-  --body:"Spectral", Georgia, "Times New Roman", serif;
-  --util:"IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
-  --rail:84px;
-  --maxw:1180px;
+  --display:"Bodoni Moda","Didot",Georgia,serif;
+  --body:"Spectral",Georgia,"Times New Roman",serif;
+  --util:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --maxw:1080px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{
   margin:0;background:var(--field);color:var(--ink);
   font-family:var(--body);font-weight:300;font-size:17px;line-height:1.72;
   -webkit-font-smoothing:antialiased;
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.2rem,5vw,2.5rem)}
 
-/* ---------- kapak ---------- */
-.topbar{
-  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
-  gap:2rem;padding:.7rem clamp(1rem,4vw,2.4rem);background:rgba(255,255,255,.92);
-  backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--rule);
+/* ---------- başlık ---------- */
+header.mast{
+  background:var(--paper);border-bottom:1px solid var(--rule);
+  padding:clamp(4rem,11vh,7rem) 0 clamp(2.5rem,6vh,4rem);
 }
-.tb-title{font-family:var(--display);font-size:14px;letter-spacing:.02em}
-.tb-title em{font-style:italic;color:var(--porphyry)}
-.tb-nav{display:flex;gap:1.1rem;flex-wrap:wrap}
-.tb-nav button{
-  background:none;border:0;cursor:pointer;font-family:var(--util);font-size:10.5px;
-  letter-spacing:.16em;color:var(--muted);padding:.2rem 0;transition:color .2s ease;
+.mast .eyebrow{
+  font-family:var(--util);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.8rem;
 }
-.tb-nav button:hover,.tb-nav button.on{color:var(--porphyry)}
-.tb-nav button:focus-visible{outline:2px solid var(--porphyry);outline-offset:3px}
-@media (max-width:760px){.tb-nav{display:none}}
-
-.cover{
-  background:var(--paper);min-height:88svh;display:flex;flex-direction:column;
-  justify-content:center;padding:6vh clamp(1.4rem,5vw,4rem);border-bottom:1px solid var(--rule);
+.mast h1{
+  font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,9vw,6rem);
+  line-height:.94;margin:0;letter-spacing:-.02em;
 }
-.cover>*{max-width:var(--maxw);width:100%;margin-left:auto;margin-right:auto}
-.cover .eyebrow{
-  font-family:var(--util);font-size:11px;letter-spacing:.34em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:2.4rem;
-}
-.cover h1{
-  font-family:var(--display);font-weight:400;font-size:clamp(3rem,10vw,7.5rem);
-  line-height:.92;margin:0;letter-spacing:-.015em;
-}
-.cover h1 em{font-style:italic;display:block}
-.cover .life{
-  font-family:var(--display);font-size:clamp(1rem,2.2vw,1.5rem);color:var(--porphyry);
-  margin-top:1.6rem;letter-spacing:.06em;
-}
-.cover .sub{
-  margin-top:3rem;max-width:46ch;font-size:1.05rem;color:#3a3a3d;border-top:1px solid var(--rule);padding-top:1.6rem;
-}
-.cover .meta{
-  margin-top:auto;padding-top:4rem;font-family:var(--util);font-size:11.5px;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
-  display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;
+.mast h1 em{font-style:italic;color:var(--porphyry)}
+.mast p.lede{
+  margin:1.8rem 0 0;max-width:52ch;font-size:1.05rem;color:#3a3a3d;
+  border-top:1px solid var(--rule);padding-top:1.5rem;
 }
 
-/* ---------- giriş ---------- */
-.intro{background:var(--paper);padding:4.5rem clamp(1.4rem,5vw,4rem);border-bottom:1px solid var(--rule)}
-.intro-inner{max-width:720px;margin:0 auto}
-.intro-inner.with-portrait{max-width:980px}
-.with-portrait .intro-text{min-width:0}
-.artist-portrait{margin:0 0 2rem;float:right;width:230px;margin-left:2.4rem}
-.artist-portrait img{width:100%;display:block;background:var(--paper);
-  box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 26px -16px rgba(0,0,0,.35)}
-.artist-portrait .tomb{text-align:left;margin-top:.7rem;font-size:10.5px;line-height:1.5}
-.with-portrait .note{clear:both}
-@media (max-width:760px){
-  .artist-portrait{float:none;width:180px;margin:0 auto 2rem}
-  .artist-portrait .tomb{text-align:center}
+/* ---------- kategoriler ---------- */
+.cats{background:var(--paper);padding:0 0 clamp(2rem,5vh,3.5rem)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+@media (max-width:720px){.cat-grid{grid-template-columns:1fr}}
+.cat{
+  background:var(--paper);border:0;cursor:pointer;text-align:left;
+  padding:2rem 1.6rem 1.8rem;font:inherit;color:inherit;
+  transition:background .25s ease;position:relative;
 }
-.intro h2{
-  font-family:var(--util);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--porphyry);font-weight:600;margin:0 0 2rem;
+.cat:hover{background:#fbfaf7}
+.cat:focus-visible{outline:2px solid var(--porphyry);outline-offset:-4px}
+.cat .no{
+  font-family:var(--display);font-size:2.6rem;line-height:1;color:#e6e3db;
+  display:block;margin-bottom:.6rem;transition:color .25s ease;
 }
-.intro p{margin:0 0 1.5rem}
-.intro p:first-of-type::first-letter{
-  font-family:var(--display);font-size:4.6rem;line-height:.8;float:left;
-  padding:.35rem .6rem 0 0;color:var(--porphyry);
+.cat .ad{
+  font-family:var(--display);font-size:1.55rem;letter-spacing:-.01em;display:block;margin-bottom:.5rem;
 }
-.intro .note{
-  font-family:var(--util);font-size:13px;line-height:1.65;color:var(--muted);
-  border-left:2px solid var(--rule);padding-left:1.2rem;margin-top:3rem;
+.cat .sayi{
+  font-family:var(--util);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
 }
-
-/* ---------- gövde + zaman şeridi ---------- */
-.body-wrap{display:grid;grid-template-columns:var(--rail) 1fr;align-items:start}
-.rail{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;
-  justify-content:center;gap:0;padding:2rem 0 2rem 1.6rem;border-right:1px solid var(--rule)}
-.rail-item{
-  font-family:var(--util);font-size:10.5px;letter-spacing:.14em;color:#b6b2aa;
-  padding:.42rem 0;position:relative;cursor:pointer;background:none;border:0;text-align:left;
-  transition:color .25s ease;
-}
-.rail-item::before{
-  content:"";position:absolute;left:-1.62rem;top:50%;width:10px;height:1px;background:#dedbd3;
-  transition:width .25s ease,background .25s ease;
-}
-.rail-item.on{color:var(--porphyry)}
-.rail-item.on::before{width:20px;background:var(--porphyry)}
-.rail-item:focus-visible{outline:2px solid var(--porphyry);outline-offset:3px}
-.plates{min-width:0;max-width:var(--maxw);margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem);width:100%}
-
-/* ---------- dönem başlığı ---------- */
-.era{padding:4rem 0 1.2rem;background:var(--field)}
-.era-num{
-  font-family:var(--display);font-size:clamp(3.5rem,9vw,6rem);line-height:1;
-  color:#e6e3db;display:block;margin-bottom:-.4rem;
-}
-.era h3{
-  font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.3rem);
-  margin:0 0 .8rem;letter-spacing:-.01em;
-}
-.era .years{
-  font-family:var(--util);font-size:11px;letter-spacing:.26em;text-transform:uppercase;
-  color:var(--porphyry);margin-bottom:1.2rem;
-}
-.era p{max-width:62ch;color:#45454a;margin:0}
-
-/* ---------- levha ---------- */
-.plate{
-  background:var(--paper);margin:1.6rem 0 0;padding:2.4rem clamp(1.2rem,2.6vw,2.6rem);
-  border:1px solid var(--rule);
-}
-.plate-main{display:grid;grid-template-columns:1fr;gap:1.8rem}
-.plate.portrait .plate-main{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2.6rem;align-items:start}
-.plate.portrait .analysis{grid-template-columns:1fr;gap:1.4rem}
-.plate.portrait .viewpoint{border-top:1px solid var(--rule);border-left:2px solid var(--porphyry);
-  border-top-color:transparent;padding:.2rem 0 .2rem 1rem}
-.plate-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
-.plate-no{
-  font-family:var(--util);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
-  color:#fff;background:var(--ink);padding:.34rem .6rem;
-}
-.plate-date{font-family:var(--display);font-size:1.15rem;color:var(--porphyry);letter-spacing:.04em}
-.plate h4{
-  font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,3.6vw,2.6rem);
-  line-height:1.12;margin:0;flex-basis:100%;letter-spacing:-.012em;
-}
-.plate h4 span{display:block;font-style:italic;font-size:.62em;color:var(--muted);margin-top:.45rem}
-
-.figure{background:var(--paper);text-align:center;margin:0}
-.figure img{
-  max-width:100%;max-height:60vh;height:auto;display:block;margin:0 auto;
-  box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 34px -18px rgba(0,0,0,.35);
-}
-.plate.portrait .figure img{max-height:72vh}
-.figure .fallback{
-  border:1px dashed var(--rule);padding:3.5rem 1.5rem;font-family:var(--util);
-  font-size:13px;color:var(--muted);background:#fcfcfa;
-}
-.figure .fallback a{color:var(--porphyry)}
-.tomb{
-  font-family:var(--util);font-size:10.5px;letter-spacing:.05em;color:#9b968d;
-  margin-top:.7rem;text-align:center;
+.cat.on{background:#fbfaf7}
+.cat.on .no{color:var(--porphyry)}
+.cat.on::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--porphyry);
 }
 
-.gal{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem;margin:0 0 1.8rem;
+/* ---------- liste ---------- */
+.liste-sec{background:var(--field);padding:clamp(2.5rem,7vh,4.5rem) 0 clamp(4rem,10vh,7rem);min-height:46vh}
+.liste-basi{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+  margin-bottom:1.8rem;
 }
-.gal figure{margin:0;display:flex;flex-direction:column}
-.gal img{
-  width:100%;object-fit:contain;display:block;background:var(--paper);
-  box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 22px -16px rgba(0,0,0,.3);
+.liste-basi h2{
+  font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0;letter-spacing:-.01em;
 }
-.gal.views img{height:330px}
-.gal.details img{height:210px;object-fit:cover}
-.gal .fallback{padding:2rem 1rem;font-size:11px}
-.gal .tomb{text-align:left;margin-top:.7rem;font-size:10.5px;line-height:1.5}
-.details-label{
-  font-family:var(--util);font-size:10px;letter-spacing:.24em;text-transform:uppercase;
-  color:var(--porphyry);font-weight:600;margin:0 0 1rem;
+.liste-basi .aciklama{font-family:var(--util);font-size:12px;color:var(--muted);max-width:44ch;line-height:1.6}
+.liste{border-top:1px solid var(--rule)}
+.satir{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding:1.5rem 0;text-decoration:none;color:inherit;
+  transition:padding-left .25s ease;
 }
-@media (max-width:760px){
-  .gal{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-  .gal.views img{height:260px}
-  .gal.details img{height:170px}
+a.satir:hover,a.satir:focus-visible{padding-left:.9rem;outline:none}
+a.satir:hover .ad,a.satir:focus-visible .ad{color:var(--porphyry)}
+a.satir:focus-visible{box-shadow:inset 3px 0 0 var(--porphyry)}
+.satir .ad{
+  font-family:var(--display);font-size:clamp(1.3rem,3vw,1.85rem);line-height:1.2;
+  letter-spacing:-.01em;transition:color .25s ease;
 }
-
-.specs{
-  display:flex;flex-wrap:wrap;gap:.35rem 1.6rem;font-family:var(--util);font-size:11px;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
-  padding:.75rem 0;margin:0 0 1.5rem;
+.satir .alt{
+  display:block;font-family:var(--body);font-style:italic;font-size:.95rem;
+  color:var(--muted);margin-top:.3rem;
 }
-.specs b{font-weight:500;color:var(--ink)}
-
-.analysis{display:grid;grid-template-columns:1fr 220px;gap:2.2rem;align-items:start}
-.analysis p{margin:0 0 1.15rem;max-width:66ch}
-.analysis p:last-child{margin-bottom:0}
-.viewpoint{
-  border-top:2px solid var(--porphyry);padding-top:.9rem;font-family:var(--util);
-  font-size:12.5px;line-height:1.6;color:#4a4a4e;
+.satir .meta{
+  font-family:var(--util);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;
 }
-.viewpoint b{
-  display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;
-  color:var(--porphyry);margin-bottom:.5rem;font-weight:600;
+.satir .meta .ok{color:var(--porphyry);margin-left:.6rem}
+.satir.bekliyor{opacity:.5}
+.satir.bekliyor .meta{color:var(--faint)}
+@media (max-width:620px){
+  .satir{grid-template-columns:1fr}
+  .satir .meta{white-space:normal}
 }
-
-/* ---------- kapanış ---------- */
-.colophon{
-  background:var(--paper);margin-top:3rem;padding:4rem clamp(1.4rem,5vw,4rem);
-  border-top:1px solid var(--rule);
-}
-.colophon-inner{max-width:720px;margin:0 auto;font-family:var(--util);font-size:13px;line-height:1.75;color:var(--muted)}
-.colophon h5{
-  font-family:var(--util);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--porphyry);margin:0 0 1.4rem;font-weight:600;
-}
-.colophon a{color:var(--ink)}
-
-/* ---------- duyarlı ---------- */
-@media (max-width:1000px){
-  .analysis{grid-template-columns:1fr;gap:1.8rem}
-  .viewpoint{border-top:1px solid var(--rule);border-left:2px solid var(--porphyry);
-    border-top-color:transparent;padding:.2rem 0 .2rem 1rem}
-}
-@media (max-width:760px){
-  body{font-size:16px}
-  .body-wrap{grid-template-columns:1fr}
-  .rail{display:none}
-  .plate{margin:1.6rem 4vw 0;padding:2.2rem 1.4rem}
-  .era{padding:4rem 4vw 1.5rem}
-  .figure img{max-height:62vh}
+.bos{
+  font-family:var(--util);font-size:13px;color:var(--muted);
+  border:1px dashed var(--rule);padding:2.5rem 1.5rem;text-align:center;background:#fbfaf7;
 }
 
-@media print{
-  body{background:#fff}
-  .rail,.cover .meta,.topbar{display:none}
-  .plate.portrait .plate-main{grid-template-columns:1fr}
-  .gal.views img{height:8cm}
-  .gal.details img{height:5cm}
-  .plate{page-break-inside:avoid;break-inside:avoid;border:0;margin:0;padding:1.2cm 0}
-  .body-wrap{grid-template-columns:1fr}
-  .figure img{max-height:14cm;box-shadow:none}
+/* ---------- alt ---------- */
+footer.alt{
+  background:var(--paper);border-top:1px solid var(--rule);
+  padding:3rem 0;font-family:var(--util);font-size:12px;color:var(--muted);
 }
+footer.alt a{color:var(--ink)}
+footer.alt .satirlar{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
 </style>
 </head>
 <body>
 
-<nav class="topbar" id="topbar">
-  <span class="tb-title">Bernini <em>Katalog</em></span>
-  <span class="tb-nav" id="tb-nav"></span>
-</nav>
-
-<header class="cover">
-  <div class="eyebrow">Kronolojik Katalog · Küratöryel Seçki</div>
-  <h1>Gian Lorenzo<em>Bernini</em></h1>
-  <div class="life">Napoli 1598 — Roma 1680</div>
-  <p class="sub">Mermerin nefes aldığı an: Roma Barok'unun kurucu ustasının yetmiş yıla yayılan üretiminden kırk beş yapıtlık kronolojik bir seçki, her levhanın altında biçimsel ve ikonografik çözümlemesiyle.</p>
-  <div class="meta">
-    <span>45 Levha</span><span>1609 — 1684</span><span>Heykel · Mimarlık · Çeşme</span><span>Türkçe Çözümleme</span>
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow">Kataloglar ve Uzun Okumalar</div>
+    <h1>Not <em>Defteri</em></h1>
+    <p class="lede">Bilim, sanat ve tarih üzerine çalışmalar. Her başlık altında,
+      okunmak üzere değil incelenmek üzere hazırlanmış kataloglar ve dosyalar toplanıyor.</p>
   </div>
 </header>
 
-<section class="intro">
-  <div class="intro-inner with-portrait">
-    <figure class="artist-portrait">
-      <img id="portre" alt="Gian Lorenzo Bernini portresi">
-      <figcaption class="tomb">Gian Lorenzo Bernini, genç yaşta otoportre, yak. 1623. Galleria Borghese, Roma.</figcaption>
-    </figure>
-    <div class="intro-text">
-    <h2>Küratörün Notu</h2>
-    <p>Bernini'yi tek bir sanatçı olarak okumak yanıltıcıdır. Onun yapıtı, heykelin sınırlarını mimarlığa, mimarlığın sınırlarını sahne tasarımına doğru genişleten bir bütünlük önerisidir — Irving Lavin'in <em>bel composto</em> dediği, görsel sanatların tek bir duyusal olayda birleşmesi. Bu katalog, o birleşmenin nasıl aşama aşama kurulduğunu kronolojik olarak izler.</p>
-    <p>Seçkinin omurgasını üç eksen oluşturur. Birincisi <b>an seçimi</b>: Bernini figürü dinlenme hâlinde değil, dönüşümün tam ortasında yakalar; taşın statik doğasına karşı yürüttüğü inatçı bir polemiktir bu. İkincisi <b>bakış noktası</b>: erken Borghese gruplarında tek ayrıcalıklı bir açıdan okunmak üzere kurgulanan kompozisyonlar, olgunluk döneminde izleyiciyi mekânın içine çeken çok merkezli düzenlemelere evrilir. Üçüncüsü <b>malzemenin retoriği</b>: mermer, bronz, yaldız, renkli taş ve doğal ışık, tek bir anlatının farklı registerleri olarak birlikte çalıştırılır.</p>
-    <p>Levhalar altı döneme ayrılmıştır. Papalık himayesi bu dönemlemenin belirleyicisidir; çünkü Bernini'nin biçim dili, hamisinin siyasal programıyla doğrudan bağlıdır. Borghese villasının mitolojik özel koleksiyonundan Aziz Petrus Meydanı'nın kamusal ölçeğine geçiş, aynı zamanda özel hazdan Karşı-Reform propagandasına geçiştir.</p>
+<section class="cats">
+  <div class="wrap">
+    <div class="cat-grid" id="katgrid" role="tablist" aria-label="Ana başlıklar"></div>
+  </div>
+</section>
+
+<section class="liste-sec">
+  <div class="wrap">
+    <div class="liste-basi">
+      <h2 id="liste-ad"></h2>
+      <div class="aciklama" id="liste-aciklama"></div>
     </div>
-    <p class="note">Görseller Wikimedia Commons üzerinden çağrılmaktadır; albümün açılışında internet bağlantısı gerekir. Ölçüler ve tarihlendirmeler Wittkower kataloğu ile güncel müze kayıtlarına dayanır; tartışmalı tarihler yaklaşık (yak.) olarak verilmiştir.</p>
+    <div class="liste" id="liste"></div>
   </div>
 </section>
 
-<div class="body-wrap">
-  <nav class="rail" id="rail" aria-label="Dönem seçimi"></nav>
-  <main class="plates" id="plates"></main>
-</div>
-
-<section class="intro" id="dogrulama">
-  <div class="intro-inner">
-    <h2>Tarihlendirme ve Çapraz Doğrulama</h2>
-    <p>Katalogdaki tarihler üç kaynak grubunun karşılaştırılmasıyla belirlenmiştir: Wittkower'in numaralı kataloğu (1955/1966), yapıtı elinde tutan kurumun kendi kaydı ve Wikipedia madde künyeleri. Aşağıda, kaynakların ayrıştığı ya da özel not gerektiren levhalar listelenmiştir. Katalogda tercih edilen tarih koyu, ayrılan kaynak parantez içindedir.</p>
-    <p class="note" style="border-left-color:var(--porphyry)">
-      <b>Baldaken</b> — <b>1623–1634</b> (bazı kaynaklarda 1624–1633; ödeme kayıtları 1623'te başlar, kutsama 1633'tedir).<br><br>
-      <b>Apollon ve Daphne</b> — <b>1622–1625</b> (Britannica 1622–24; taşınma kaydı Eylül 1625'tir).<br><br>
-      <b>Azize Teresa'nın Vecdi</b> — <b>1647–1652</b> (yaygın olarak 1645–52 de verilir; sözleşme 1647'dir).<br><br>
-      <b>Costanza Bonarelli Büstü</b> — <b>1636–1637</b> (Wittkower kat. 35; bazı kayıtlarda 1635 ya da 1637–38).<br><br>
-      <b>Konstantin'in Vizyonu</b> — <b>1654–1670</b>: sipariş 1654'te verilmiş, yapıt 1670'te açılmıştır; bu nedenle tek tarih olarak 1670 da kullanılır.<br><br>
-      <b>Gabriele Fonseca Büstü</b> — <b>1668–1673</b> (Wikipedia künyesi 1668–1674).<br><br>
-      <b>Dört Irmak Çeşmesi</b> — yapım <b>1648–1651</b>; açılış 8 Haziran 1651. Sık rastlanan “1651'de tasarlandı” ifadesi yanlıştır.<br><br>
-      <b>Barcaccia Çeşmesi</b> — <b>1626–1629</b>: Pietro Bernini'nin işi olarak kayıtlıdır; Gian Lorenzo'nun katkısı belgelenmemiş, ancak literatürde büyük ölçüde kabul görmüştür.<br><br>
-      <b>Moro Çeşmesi</b> — merkez figürün tasarımı <b>1653</b>, uygulaması Giovanni Antonio Mari; havuz 16. yüzyıldan kalmadır. Meydandaki figür bugün kopyadır.<br><br>
-      <b>Siena Chigi Şapeli figürleri</b> — <b>1661–1663</b>: Roma'da yontulup 1663'te Siena'ya sevk edilmiştir; atölye katkısı belgelidir.<br><br>
-      <b>XIV. Louis Atlı Heykeli</b> — <b>1671–1684</b>: Bernini'nin ölümünden sonra tamamlanmış, Girardon tarafından Marcus Curtius'a dönüştürülmüştür. Katalogun tarih aralığının 1684'e uzanmasının nedeni budur.<br><br>
-      <b>Lanetli Ruh / Kutsanmış Ruh</b> — geleneksel Hristiyan okuması yanında, 2015'ten bu yana satyr–nymphe yorumu da tartışılmaktadır.<br><br>
-      <b>Kurtarıcı İsa Büstü</b> — <b>1679</b>: San Sebastiano fuori le Mura nüshasının özgünlüğü uzun süre tartışılmış, son araştırmalarda kabul görmüştür. Norfolk (Chrysler Museum) nüshası hâlâ tartışmalıdır.
-    </p>
-  </div>
-</section>
-
-<footer class="colophon">
-  <div class="colophon-inner">
-    <h5>Kolofon</h5>
-    <p>Görsel kaynağı: Wikimedia Commons. Yapıtların kendisi kamu malıdır; fotoğrafların lisansları için ilgili Commons dosya sayfalarına bakınız. Bir görsel yüklenemediğinde levhada Commons araması bağlantısı görüntülenir.</p>
-    <p>Başlıca kaynakça: Rudolf Wittkower, <em>Gian Lorenzo Bernini: The Sculptor of the Roman Baroque</em> (1955/1966); Howard Hibbard, <em>Bernini</em> (1965); Charles Avery, <em>Bernini: Genius of the Baroque</em> (1997); Franco Mormando, <em>Bernini: His Life and His Rome</em> (2011); Tod Marder, <em>Bernini's Scala Regia at the Vatican Palace</em> (1996); Filippo Baldinucci (1682) ve Domenico Bernini (1713) biyografileri.</p>
+<footer class="alt">
+  <div class="wrap satirlar">
+    <span>Not Defteri — <a href="https://notdefteri8.wordpress.com/" target="_blank" rel="noopener">notdefteri8.wordpress.com</a></span>
+    <span>Görseller Wikimedia Commons. Yapıtlar kamu malıdır.</span>
   </div>
 </footer>
 
 <script>
-
-const ERAS = [
+/* ------------------------------------------------------------------
+   İÇERİK — yeni çalışma eklemek için buraya bir satır yazmanız yeterli.
+   durum: "hazir"  -> tıklanabilir, url'ye gider
+   durum: "yakinda" -> soluk görünür, tıklanmaz
+-------------------------------------------------------------------*/
+const ICERIK = [
   {
-    num:"I", years:"1609 — 1620", title:"Atölye Yılları ve İlk Ses",
-    text:"Pietro Bernini'nin atölyesinde yetişen çocuk-usta, antik Roma heykelini bir kopya nesnesi olarak değil, aşılması gereken bir ölçüt olarak ele alır. Bu yılların ürünü, teknik virtüözlüğün henüz dramatik kurgudan önce geldiği yapıtlardır."
+    anahtar:"sanat", ad:"Sanat",
+    aciklama:"Sanatçı monografileri ve eser katalogları. Her katalog kronolojik olarak düzenlenir; her yapıtın altında biçimsel ve ikonografik çözümleme yer alır.",
+    girdiler:[
+      { ad:"Gian Lorenzo Bernini", alt:"Napoli 1598 — Roma 1680",
+        meta:"Katalog · 45 levha", url:"bernini.html", durum:"hazir" },
+      { ad:"Vincent van Gogh", alt:"Zundert 1853 — Auvers-sur-Oise 1890",
+        meta:"Katalog · hazırlanıyor", url:"vangogh.html", durum:"yakinda" }
+    ]
   },
   {
-    num:"II", years:"1618 — 1625", title:"Borghese Grupları",
-    text:"Kardinal Scipione Borghese'nin himayesinde üretilen dört büyük mitolojik grup, Barok heykelin doğum belgesidir. Bernini burada zamanı heykele sokar: figürler bir eylemin öncesinde ya da sonrasında değil, tam kırılma anındadır."
+    anahtar:"bilim", ad:"Bilim",
+    aciklama:"Mühendislik, yapı fiziği ve bilim tarihi üzerine dosyalar.",
+    girdiler:[]
   },
   {
-    num:"III", years:"1623 — 1644", title:"VIII. Urbanus ve Aziz Petrus",
-    text:"Maffeo Barberini'nin papalığı Bernini'yi Roma'nın görsel yönetmeni yapar. Ölçek özel koleksiyondan bazilikaya, malzeme mermerden bronza, izleyici tekil koleksiyoncudan kalabalığa geçer; portre büstü ise bir psikolojik yakalama sanatına dönüşür."
-  },
-  {
-    num:"IV", years:"1644 — 1655", title:"Gölge Yıllar ve Cornaro Şapeli",
-    text:"X. Innocentius döneminde saraydaki konumunu geçici olarak yitiren Bernini, bu yılları biçimsel bir sıçramaya çevirir. Cornaro Şapeli'nde heykel, mimarlık, doğal ışık ve seyirci locası tek bir sahne makinesi olarak kurgulanır."
-  },
-  {
-    num:"V", years:"1655 — 1667", title:"VII. Alexander ve Kentsel Ölçek",
-    text:"Fabio Chigi'nin papalığı, Bernini'nin ilgisini nesneden kente kaydırır. Kolonad, Cathedra ve Quirinale kilisesi, izleyiciyi yapıtın karşısına değil içine yerleştiren mekânsal düzenlemelerdir. Paris yolculuğu ise uluslararası ünün zirvesidir."
-  },
-  {
-    num:"VI", years:"1667 — 1680", title:"Geç Üslup",
-    text:"Son on beş yılın yapıtlarında beden erir, drapeler bağımsız bir ifade organına dönüşür ve konu neredeyse tamamen içselleşir. Bernini artık olayı değil, olayın ruhta bıraktığı izi yontmaktadır."
+    anahtar:"tarih", ad:"Tarih",
+    aciklama:"Dönem incelemeleri ve tarihsel dosyalar.",
+    girdiler:[]
   }
 ];
 
-/* img: sırayla denenecek Wikimedia Commons dosya adları */
-const WORKS = [
-{
-  era:0, no:"01", date:"1609 — 1615",
-  title:"Amaltheia Keçisi, Bebek Jüpiter ve Bir Faun",
-  it:"La Capra Amaltea con Giove bambino e un faunetto",
-  material:"Carrara mermeri", size:"Y. 44 cm", place:"Galleria Borghese, Roma",
-  img:["Gianlorenzo bernini, la capra amaltea, ante 1615 (galleria borghese).jpg",
-       "Gian lorenzo bernini, giove e un faunetto allattati dalla capra amaltea, 1609-15 ca. 02.JPG"],
-  cap:"Bernini'ye atfedilen bilinen en erken yapıt.",
-  views:[
-    {img:["Gian lorenzo bernini, giove e un faunetto allattati dalla capra amaltea, 1609-15 ca. 02.JPG"],
-     cap:"Farklı açı — keçinin gerilmiş boynu ile faunun geriye savrulan gövdesinin kurduğu diyagonal bu konumdan okunur."},
-    {img:["The Goat Amalthea with the Infant Jupiter and a Faun, by Gian Lorenzo Bernini, 1609-1615, marble - Galleria Borghese - Rome, Italy - DSC04644.jpg"],
-     cap:"Grubun bütünü — 44 cm'lik ölçek, uzun süre antik bir Helenistik eser sanılmasına yol açmıştır."}
-  ],
-  text:[
-    "Kırk dört santimlik bu küçük grup, uzun süre antik bir Helenistik eser sanılarak Borghese koleksiyonunda sergilenmiştir; yanılgının kendisi yapıtın niteliği hakkında en güçlü tanıklıktır. Genç Bernini burada antik heykeli taklit etmez, onun teknik mantığını içeriden çözer.",
-    "Kompozisyon üçgen bir kütle içinde kurulmuş, ancak keçinin gerilmiş boynu ve faunun geriye savrulan gövdesiyle diyagonal olarak kırılmıştır. Yüzeyde üç ayrı doku rejimi bir arada çalışır: keçinin kıvırcık postundaki derin matkap izleri, çocuk bedenlerinin cilalı yumuşaklığı ve kayalık zeminin kaba dokusu. Bu doku ayrımı, Bernini'nin bütün kariyeri boyunca sürdüreceği bir yöntemin ilk uygulamasıdır — mermer tek bir malzeme değil, ışığı farklı biçimlerde tutan bir malzemeler ailesidir.",
-    "İkonografik olarak konu, Girit'te Amaltheia tarafından emzirilen bebek Zeus'tur; hümanist bir koleksiyoncu için hem antikçağ bilgisini hem de doğurganlık temasını taşıyan uygun bir seçim."
-  ],
-  vp:"Grup, alçak bir kaide üzerinde ve göz hizasının altından izlenmek üzere düzenlenmiştir; keçinin başı bu açıdan bakıldığında izleyiciye doğru döner."
-},
-{
-  era:0, date:"1617 — 1618",
-  title:"Aziz Sebastian",
-  it:"San Sebastiano",
-  material:"Mermer", size:"98 × 42 cm", place:"Museo Thyssen-Bornemisza, Madrid",
-  img:["Gianlorenzo bernini, san sebastiano, 1616-17 (museo thyssen-bornemisza) 01.jpg",
-       "St Sebastian (Gianlorenzo Bernini).JPG"],
-  cap:"Doğal boyutun altında; özel koleksiyondan uzun süreli ödünç.",
-  views:[
-    {img:["Gianlorenzo Bernini - Saint Sebastian - Museo Thyssen-Bornemisza loan from a private collection - side view.jpg"],
-     cap:"Yandan tam boy — gövdenin ağaca yaslanan burgusu; Michelangelo'nun nehir tanrısı taslağıyla akrabalığı buradan görülür."},
-    {img:["Gianlorenzo bernini, san sebastiano, 1616-17, 03.jpg"],
-     cap:"Farklı açı — çökmüş bedenin ağırlık aktarımı ve kolun sarkma hattı."}
-  ],
-  details:[
-    {img:["Gianlorenzo bernini, san sebastiano, 1616-17, 04.jpg","St Sebastian (Gianlorenzo Bernini).JPG"],
-     cap:"Baş — acının gerilmeye değil teslimiyete dönüştüğü ifade; Azize Teresa'nın otuz yıl öncesinden habercisi."}
-  ],
-  text:[
-    "Bernini'nin dinî konudaki ilk bağımsız denemelerinden biri ve Michelangelo ile hesaplaşmasının açık kanıtı. Azizin çökmüş gövdesi, Aziz Petrus'taki <em>Pietà</em>'nın ölü İsa'sından, gövdenin burulması ise Casa Buonarroti'deki nehir tanrısı taslağından türetilmiştir.",
-    "Yapıtın konusu acı değil, acının aşılmasıdır. Oklar bedene saplanmış olmasına rağmen yüz gerilmez; baş yana düşmüş, ifade neredeyse uykuya benzeyen bir teslimiyete geçmiştir. Bernini burada, otuz yıl sonra Azize Teresa'da ve altmış yıl sonra Ludovica Albertoni'de tekrarlayacağı temel formülü kurar: fiziksel acının mistik hazza dönüştüğü eşik anı.",
-    "Teknik olarak dikkat çeken, ağacın kaba kabuğu ile tenin cilası arasındaki karşıtlıktır — genç Bernini'nin, malzeme dokusunu anlamın taşıyıcısı yapma yönteminde ne kadar erken ustalaştığını gösterir."
-  ],
-  vp:null
-},
-{
-  era:0, date:"1618",
-  title:"Papa V. Paulus Büstü",
-  it:"Busto di Papa Paolo V Borghese",
-  material:"Mermer", size:"Y. 35 cm", place:"Galleria Borghese, Roma",
-  img:["Gian lorenzo bernini, busto di paolo V borghese, 1618, 02.JPG"],
-  cap:"Papalık portreciliğine ilk giriş; Bernini yirmi yaşındadır.",
-  text:[
-    "Küçük ölçekli bu büst, Bernini'nin papalık çevresine girişini işaretler. Camillo Borghese'nin ağır çeneli, geniş yüzlü fizyonomisi idealize edilmeden verilmiş; ancak baş hafifçe sağa çevrilerek statik bir kayıt portresi olmaktan çıkarılmıştır.",
-    "Dikkat çekici olan, yüzeyin işlenişindeki hiyerarşidir: mozzetta'nın kadife dokusu matlaştırılmış, stola'nın işlemesi keskin matkap kanallarıyla oyulmuş, ten ise neredeyse gözeneksiz bir parlaklığa getirilmiştir. Bu üç yüzeyin ışık altındaki farkı, portreye fotoğrafik bir canlılık kazandırır.",
-    "Bernini'nin portre anlayışının çekirdeği burada görünür hâle gelir: benzerlik, sabit hatların doğru kopyalanmasıyla değil, kişinin karakteristik bir hareketinin yakalanmasıyla elde edilir."
-  ],
-  vp:null
-},
-{
-  era:0, no:"03", date:"yak. 1619",
-  title:"Lanetli Ruh",
-  it:"Anima Dannata",
-  material:"Mermer", size:"Doğal boyut", place:"Palazzo di Spagna, Roma",
-  img:["Gianlorenzo bernini, anima dannata, 1619 ca. (roma, palazzo di spagna) 01.jpg",
-       "Gianlorenzo bernini, anima dannata, 1619 ca. (roma, palazzo di spagna) 05.jpg"],
-  cap:"Eşi olan Kutsanmış Ruh (Anima Beata) ile bir çift oluşturur.",
-  views:[
-    {img:["Gianlorenzo bernini, anima dannata, 1619 ca. (roma, palazzo di spagna) 05.jpg"],
-     cap:"Dörtte üç açı — ağız boşluğunun ürettiği gölge ve saçlardaki matkap kanalları."},
-    {img:["Gianlorenzo bernini, anima dannata, 1619 ca. (roma, palazzo di spagna) 07.jpg","Gianlorenzo bernini, anima dannata, 1619 ca. (roma, palazzo di spagna) 00.jpg"],
-     cap:"Yan açı — cepheden kurulan ifade burada dağılır; büst tek bir yüzleşme için kurgulanmıştır."}
-  ],
-  text:[
-    "Bir yüz ifadesinin heykele dönüştürülmesi: ağız açık, alın kasları yukarı toplanmış, saçlar alev gibi geriye savrulmuş. Bernini'nin kendi yüzünü aynada inceleyerek çalıştığı rivayet edilir; yapıtın fizyolojik doğruluğu bu anlatıyı desteklemektedir.",
-    "Teknik olarak buradaki asıl mesele, ifadenin geçiciliğidir. Bir çığlık saniyenin onda biri kadar sürer; onu mermere sabitlemek, izleyiciyi sürekli bir şimdiki zamanın içinde tutar. Bernini bu etkiyi, gözbebeklerini derin oyarak ve dişleri gölge içinde bırakarak güçlendirir — ışık, ifadenin bir parçası hâline gelir.",
-    "Son dönem araştırmaları, çiftin geleneksel Hristiyan lanetlenme/kurtuluş okumasından çok, bir satyr–nymphe karşıtlığı olarak tasarlanmış olabileceğini tartışmaktadır. Her iki okumada da yapıt, duygu durumunun kendisini konu edinen bir <em>tronie</em> geleneğinin heykeldeki karşılığıdır."
-  ],
-  vp:"Cepheden, göz hizasından. Yandan bakıldığında ifade dağılır; yapıt tek bir yüzleşme için kurgulanmıştır."
-},
-{
-  era:0, date:"yak. 1619",
-  title:"Kutsanmış Ruh",
-  it:"Anima Beata",
-  material:"Mermer", size:"Doğal boyut", place:"Palazzo di Spagna, Roma",
-  img:["Gianlorenzo bernini, anima beata, 1619 ca. (roma, palazzo di spagna) 01.jpg",
-       "Anima Beata Bernini.jpg"],
-  cap:"Lanetli Ruh'un eşi; iki büst birlikte sergilenir.",
-  text:[
-    "Çiftin ikinci yarısı, karşıtlığın nasıl kurulduğunu gösterir. Aynı ölçü, aynı malzeme, aynı yarım gövde formatı — fakat baş yukarı çevrilmiş, ağız kapanmaya yakın aralanmış, saçlar geriye savrulmak yerine düzenli dalgalar hâlinde yerleşmiştir.",
-    "Bernini karşıtlığı ifadeyle değil, ışıkla kurar. Lanetli Ruh'ta derin matkap oyukları gölge üretirken burada yüzeyler geniş ve cilalı bırakılmış, ışık kesintisiz akmaktadır. İki büst yan yana konduğunda izleyici, iki farklı ruh hâlini değil, aynı mermerin iki farklı ışık davranışını görür.",
-    "Bu ikili, on yedinci yüzyıl Roma'sında yaygınlaşan <em>tête d'expression</em> geleneğinin erken ve en etkili örneklerindendir; akademik yüz-ifadesi çalışmalarının bir kuşak sonra Fransa'da kuramsallaşacak birikimini önceler."
-  ],
-  vp:null
-},
-{
-  era:1, date:"1618 — 1619",
-  title:"Aeneas, Anchises ve Ascanius",
-  it:"Enea, Anchise e Ascanio",
-  material:"Mermer", size:"Doğal boyut", place:"Galleria Borghese, Roma",
-  img:["Gianlorenzo e pietro bernini, enea, anchise e ascanio, 1618-19, 03.jpg",
-       "Gianlorenzo e pietro bernini, enea, anchise e ascanio, 1618-19, 01.jpg"],
-  cap:"Baba Pietro Bernini'nin katkısı tartışılan geçiş yapıtı.",
-  views:[
-    {img:["Aeneas, Anchises, and Ascanius by Bernini, 1618-1620, marble, view 1 - Galleria Borghese - Rome, Italy - DSC04797.jpg","Gianlorenzo e pietro bernini, enea, anchise e ascanio, 1618-19, 04.jpg"],
-     cap:"Görünüş 1 — üç kuşağın dikey istifi ve geç Maniyerizm'in figura serpentinata mirası."},
-    {img:["Aeneas, Anchises, and Ascanius by Bernini, 1618-1620, marble, view 3 - Galleria Borghese - Rome, Italy - DSC04801.jpg","Gianlorenzo e pietro bernini, enea, anchise e ascanio, 1618-19, 06.jpg"],
-     cap:"Görünüş 3 — kaçış yönü ile gövdelerin dönüşü arasındaki uyumsuzluk; grubun henüz dramatik zamanı kurmadığını gösterir."},
-    {img:["Gianlorenzo e pietro bernini, enea, anchise e ascanio, 1618-19, 07.jpg"],
-     cap:"Arka açı — tek bloktan çıkarılmış grubun iç bağlantıları ve taşıyıcı temaslar."}
-  ],
-  details:[
-    {img:["Gianlorenzo e pietro bernini, enea, anchise e ascanio, 1618-19, 05.jpg"],
-     cap:"Anchises'in sarkmış, damarlı yaşlı teni ile Aeneas'ın gergin, cilalı kas dokusunun karşılaştırması."}
-  ],
-  text:[
-    "Borghese dizisinin ilk halkası ve üslup olarak en geriye dönük olanı. Üç kuşak, dikey bir sarmal içinde üst üste istiflenmiştir; kompozisyon Michelangelo'nun ve geç Maniyerizm'in <em>figura serpentinata</em> mirasını açıkça taşır.",
-    "Bernini'nin özgün katkısı, üç bedenin farklı yaşlarını farklı yüzey işlemleriyle ayırmasıdır: Anchises'in sarkmış, damarlı yaşlı teni; Aeneas'ın gergin ve cilalı kas dokusu; Ascanius'un yumuşak çocuk etleri. Tek bir blokta üç ayrı fizyoloji.",
-    "Buna karşın grup, kendisinden sonraki üç yapıtın sahip olduğu dramatik zamanı henüz kurmaz. Figürler kaçış hâlindedir ama kaçışın hızını taşımazlar; Bernini'nin sonraki üç yılda kat edeceği mesafeyi ölçmek için bu levha bir sıfır noktasıdır."
-  ],
-  vp:"Cephe. Yan açılar kompozisyonun dikey istifini bozar ve Anchises'in yüzünü gizler."
-},
-{
-  era:1, date:"1620 — 1622",
-  title:"Neptün ve Triton",
-  it:"Nettuno e Tritone",
-  material:"Mermer", size:"Y. 182 cm", place:"Victoria and Albert Museum, Londra",
-  img:["Giovanni Lorenzo Bernini-Neptune and Triton-Victoria and Albert Museum.jpg",
-       "London-Victoria and Albert Museum-Sculpture-04.jpg"],
-  cap:"Villa Montalto'daki bir havuzun tepesi için yontulmuştur.",
-  text:[
-    "Grup, bir bahçe havuzunun kenarında ve aşağıdan yukarı bakılacak biçimde konumlandırılmıştı; bugün müzede göz hizasında sergilenmesi, kompozisyonun özgün mantığını kısmen bozar. Neptün üç dişli mızrağını suya batırmak üzeredir — dalgaları yatıştırdığı ya da kopardığı an belirsiz bırakılmıştır.",
-    "Kompozisyonun ekseni tam bir diyagonaldir: sol ayaktan mızrağın ucuna uzanan bu hat, gövdeyi bir yay gibi gerer. Ayaklardaki kavrayış, kayalık zemine basınç uygulayan parmaklarla verilmiş; Bernini'nin bedeni her zaman bir kuvvet aktarım sistemi olarak düşündüğünü gösterir.",
-    "Yapıt, on sekizinci yüzyılda İngiltere'ye geçmiş ve Joshua Reynolds koleksiyonunda bulunmuştur; Bernini'nin Britanya'daki itibarının tarihinde özel bir yeri vardır."
-  ],
-  vp:"Aşağıdan, yaklaşık 30° yukarı bakışla; özgün havuz konumu bu perspektifi zorunlu kılıyordu."
-},
-{
-  era:1, date:"1620",
-  title:"Uyuyan Hermafrodit (Şilte)",
-  it:"Ermafrodito dormiente — il materasso",
-  material:"Mermer (2. yy Roma heykeli + Bernini'nin şilte ve yastığı)", size:"U. 173,5 cm", place:"Musée du Louvre, Paris (env. Ma 231)",
-  img:["Sleeping Hermaphroditus, Louvre Museum, Paris 14 July 2013.jpg",
-       "Borghese Hermaphroditus, Louvre Museum, Paris 20 December 2017.jpg",
-       "Louvre - Sleeping Hermaphroditus 01.jpg"],
-  cap:"Antik heykel Borghese koleksiyonundan; şilte ve yastık Bernini'nin 1620 tarihli eklemesidir.",
-  views:[
-    {img:["Ermafrodito borghese, II secolo dc. da orig. greco del 150 ac ca, con materasso del bernini (1620) e restauro del piede di david larique (louvre) 01.jpg",
-          "Borghese Hermaphroditus, Ma 231 (661).jpg"],
-     cap:"Uyuyan yüzün göründüğü taraf — antik heykelin izleyiciye dönük olmayan yüzü; Bernini'nin düzenlemesi ziyaretçiyi heykelin etrafında dolaşmaya zorlar."},
-    {img:["Ermafrodito borghese, II secolo dc. da orig. greco del 150 ac ca, con materasso del bernini (1620) e restauro del piede di david larique (louvre) 03.jpg",
-          "Borghese Hermaphroditus, Ma 231 (664).jpg"],
-     cap:"Karşı taraf — figürün cinsiyeti ancak bu açıdan okunur; şaşırtma etkisi düzenlemenin bilinçli parçasıdır."}
-  ],
-  details:[
-    {img:["Hermaphrodite endormi (fesses) - musée du Louvre.JPG",
-          "Borghese Hermaphroditus, Ma 231 (662).jpg"],
-     cap:"Şilte detayı — dirseğin ve kalçanın bastığı yerde mermer çöker, yastık ezilir. Kumaşın sıkışma davranışı taşta doğru modellenmiştir."}
-  ],
-  text:[
-    "Bu levha, bir yapıt değil bir müdahaledir — ve tam da bu nedenle Bernini'nin antikçağla ilişkisini en açık gösteren nesnedir. Kardinal Borghese'nin sahip olduğu antik Hermafrodit heykeli için genç Bernini yalnızca bir şilte yontar.",
-    "Ancak bu şilte, kendi başına bir teknik gösteridir. Mermer, altındaki bedenin ağırlığıyla çöker; dirseğin bastığı yerde yastık ezilir, kalçanın altında doku gerilir. Bir kumaşın sıkışma davranışı, taşta doğru biçimde modellenmiştir.",
-    "Kavramsal olarak yapılan iş şudur: antik heykelin soyut, zamansız bedeni, bir yatağa yerleştirilerek şimdiki zamana ve fiziksel dünyaya çekilir. Bernini antikçağı restore etmez, onu Barok'un duyusal düzenine tercüme eder — kariyerinin geri kalanı bu tercümenin genişletilmesidir.",
-    "Louvre kaydı işi ayrıntılandırır: 1620'de Bernini yastık ve şilteyi yontarken, eksik ayak ve burun ucu David Larique tarafından mermerde tamamlanmıştır — dönemin restorasyon pratiğinin belgelenmiş bir örneği.",
-    "Yapıt 1807'de Borghese koleksiyonuyla birlikte Napolyon'a satılmış ve Louvre'a geçmiştir."
-  ],
-  vp:"Şiltenin ezilme etkisi ancak yan taraftan, göz hizasının altından okunur."
-},
-{
-  era:1, date:"1621 — 1622",
-  title:"Proserpina'nın Kaçırılışı",
-  it:"Il Ratto di Proserpina",
-  material:"Mermer", size:"Y. 225 cm", place:"Galleria Borghese, Roma",
-  img:["Gianlorenzo bernini, ratto di proserpina, 1621-22, 01.jpg",
-       "RapeOfProserpina.jpg"],
-  cap:"Kardinal Ludovico Ludovisi'ye armağan edilmiş, 1908'de devlet koleksiyonuna dönmüştür.",
-  views:[
-    {img:["Borghese Proserpina Bernini LFOZS 02.jpg","Gianlorenzo bernini, ratto di proserpina, 1621-22, 07.jpg"],
-     cap:"Farklı açı — Pluto'nun sağa ilerleyen kütlesi ile Proserpina'nın sola uzanan itirazının kurduğu makaslama."},
-    {img:["Borghese Proserpina Bernini LFOZS 03.jpg","Gianlorenzo bernini, ratto di proserpina, 1621-22, 08.jpg"],
-     cap:"Arka açı — Kerberos ve kaçış yönü; grubun etrafında dönen izleyiciye anlatı sırayla açılır."},
-    {img:["Rape of Proserpina 01.jpg","Borghese Proserpina Bernini LFOZS 04.jpg"],
-     cap:"Tam boy karşıt açı — 225 cm'lik kütlenin diyagonal ekseni ve kaidedeki denge."}
-  ],
-  details:[
-    {img:["The Rape of Proserpina (15344805583).jpg","Borghese Proserpina Bernini LFOZS 01.jpg"],
-     cap:"Kalçadaki kavrayış — mermerin basınç altında ezilen ete dönüştüğü, Barok heykelin en çok alıntılanan ayrıntısı."}
-  ],
-  text:[
-    "Barok heykelin en çok alıntılanan ayrıntısı burada, Pluto'nun parmaklarının Proserpina'nın kalçasına gömüldüğü yerdedir. Mermer, basınç altında ezilen bir ete dönüşür — malzemenin fiziksel doğasına karşı kazanılmış bir zafer olarak sunulur ve tam da bu nedenle izleyiciye teknik bir gösteri olarak da okunur.",
-    "Kompozisyon iki karşıt vektör üzerine kuruludur: Pluto'nun sağa doğru ilerleyen kütlesi ve Proserpina'nın sola, göğe doğru uzanan itirazı. İki gövde arasındaki bu makaslama, grubun etrafında dönen izleyiciye anlatının farklı bölümlerini sırayla açar; önce kaçıran, sonra kaçırılan, en sonda Kerberos'un havlaması.",
-    "Kaidedeki VIII. Urbanus'a ait ahlaki beyit, pagan bir tecavüz sahnesinin kardinal villasındaki varlığını meşrulaştıran retorik örtüdür — Karşı-Reform Roma'sında mitolojinin nasıl dolaşıma sokulduğunu gösteren tipik bir işlem."
-  ],
-  vp:"Asıl bakış, Pluto'nun sol omzu hizasından; parmakların bastığı nokta ile Proserpina'nın gözyaşı bu açıda aynı düşey eksene gelir."
-},
-{
-  era:1, no:"06", date:"1621 — 1623",
-  title:"Papa XV. Gregorius Büstü",
-  it:"Busto di Papa Gregorio XV Ludovisi",
-  material:"Bronz", size:"Doğal boyuta yakın", place:"Musei Civici, Bologna",
-  img:["Gian lorenzo bernini, busto di gregorio XV Ludovisi, 1621-23, inv. 1560.JPG",
-       "Pope Gregorius XV sculpture by Gian Lorenzo Bernini.JPG"],
-  cap:"Bernini'nin şövalyelik unvanını aldığı papanın portresi.",
-  views:[
-    {img:["Pope Gregory XV, Gian Lorenzo Bernini, c. 1621-1622 - IMG 1612.JPG","Pope Gregorius XV sculpture by Gian Lorenzo Bernini.JPG"],
-     cap:"Farklı açı — bronzun keskin kenarları ve göz çevresindeki derin oyuklar."}
-  ],
-  text:[
-    "Bronzun mermerden farklı bir portre stratejisi gerektirdiğini Bernini erken kavrar. Döküm yüzey, mermerin yarı saydam ten etkisini veremez; buna karşılık keskin kenarları ve derin gölgeleri taşır. Bernini bu nedenle vurguyu tene değil, kumaşın kırışıklarına ve göz çevresindeki oyuklara kaydırır.",
-    "Ludovisi papasının hasta ve yaşlı yüzü yumuşatılmamıştır. Yanaklardaki çöküntü, boyundaki gevşeme ve bakıştaki yorgunluk, papalık ikonografisinin görkem talebiyle açık bir gerilim içindedir; Bernini bu gerilimi gizlemek yerine portrenin konusu hâline getirir.",
-    "Yapıt aynı zamanda bir teşekkür nesnesidir: Gregorius, Bernini'ye Mesih Nişanı şövalyeliğini vermiş, sanatçı yirmi üç yaşında <em>Cavaliere</em> unvanını kazanmıştır."
-  ],
-  vp:null
-},
-{
-  era:1, no:"07", date:"1623 — 1624",
-  title:"Davut",
-  it:"David",
-  material:"Mermer", size:"Y. 170 cm", place:"Galleria Borghese, Roma",
-  img:["Gianlorenzo bernini, david, 1623-24, 04.jpg",
-       "Bernini David.jpg"],
-  cap:"Yedi ayda tamamlanmıştır.",
-  views:[
-    {img:["Джованни Лоренцо Бернини. Давид. 01.JPG","Gianlorenzo bernini, david, 1623-24, 02.jpg"],
-     cap:"Tam boy, farklı açı — gövdenin burulması ve sapanın gerilimi; ağırlık merkezi bu konumdan okunur."},
-    {img:["Джованни Лоренцо Бернини. Давид. 03.JPG","Museo borghese, sala del sole, g.l. bernini, david, 1623-24, 03.JPG"],
-     cap:"Yan görünüş — kalçadan omuza uzanan yay; eylemin öncesi ile sonrası arasındaki tek an."},
-    {img:["Джованни Лоренцо Бернини. Давид. 04.JPG","Museo borghese, sala del sole, g.l. bernini, david, 1623-24, 10.JPG"],
-     cap:"Arka açı — zeminde bırakılan zırh ve arp; hem Golyat'ın ölçeğini ima eder hem de burgulu kütleye statik dayanak sağlar."}
-  ],
-  details:[
-    {img:["Museo borghese, sala del sole, g.l. bernini, david, 1623-24, 18 autoritratto.JPG","Bernini's David 02.jpg"],
-     cap:"Yüz — sıkılmış dudak, çatılmış kaş. Baldinucci'ye göre Bernini kendi yüzünü aynada inceleyerek çalışmıştır."}
-  ],
-  text:[
-    "Donatello'nun Davut'u zaferden sonrasını, Michelangelo'nunki çarpışmadan öncesini gösterir. Bernini üçüncü bir olasılığı seçer: sapanın gerildiği, gövdenin burulmasının doruğa ulaştığı, taşın henüz bırakılmadığı an. Heykel böylece bir eylemin temsili olmaktan çıkıp eylemin kendisi hâline gelir.",
-    "Bu seçimin en radikal sonucu mekânsaldır. Golyat heykelin dışındadır — izleyicinin durduğu yerdedir. Davut'un bakışı, izleyicinin omzunun üzerinden bir hedefe kilitlenir ve seyirci istemeden anlatının içine, ateş hattına yerleşir. Barok heykelin izleyiciyi kompozisyona dahil etme ilkesi ilk kez bu kadar açık biçimde uygulanır.",
-    "Yüz ifadesi — sıkılmış dudak, çatılmış kaş — Baldinucci'ye göre sanatçının kendi yüzünden alınmıştır; Kardinal Maffeo Barberini'nin aynayı tuttuğu anlatısı, doğruluğu ne olursa olsun, Bernini'nin gözlemci-model yöntemini yansıtır.",
-    "Zeminde bırakılan zırh ve arp, hem Golyat'ın ölçeğini ima eder hem de kompozisyonun burgulu kütlesine statik bir dayanak sağlar — yapısal bir gereklilik, ikonografik bir çözüme dönüştürülmüştür."
-  ],
-  vp:"Sağ profilden yaklaşık 30°: burulmanın gerilimi ve bakışın yönü bu açıda aynı anda okunur."
-},
-{
-  era:1, no:"08", date:"1622 — 1625",
-  title:"Apollon ve Daphne",
-  it:"Apollo e Dafne",
-  material:"Mermer", size:"Y. 243 cm", place:"Galleria Borghese, Roma",
-  img:["Museo borghese, stanza dell'apollo dafne, g.l. bernini, apollo e dafne, 1624, 01.JPG",
-       "Museo borghese, stanza dell'apollo dafne, g.l. bernini, apollo e dafne, 1624, 05.JPG"],
-  cap:"İnce dal ve yaprak işçiliğinde Giuliano Finelli'nin payı büyüktür.",
-  views:[
-    {img:["Museo borghese, stanza dell'apollo dafne, g.l. bernini, apollo e dafne, 1624, 05.JPG"],
-     cap:"Sağ profil — Bernini'nin tasarladığı ayrıcalıklı bakış; kovalayanın umudu ve kovalananın kurtuluşu aynı anda okunur."},
-    {img:["Museo borghese, stanza dell'apollo dafne, g.l. bernini, apollo e dafne, 1624, 08.JPG"],
-     cap:"Sol profil — gizlenmiş taşıyıcı sistem: pelerin kıvrımı ve ağaç kütlesi burada açıkça yük aktarır."},
-    {img:["Museo borghese, stanza dell'apollo dafne, g.l. bernini, apollo e dafne, 1624, 10.JPG","Roma - Galleria Borghese - 2024-09-01 03-18-49 001.jpg"],
-     cap:"Arka açı — 243 cm'lik grubun neredeyse tümüyle havada asılı duran kütlesi."}
-  ],
-  details:[
-    {img:["Museo borghese, stanza dell'apollo dafne, g.l. bernini, apollo e dafne, 1624, 20.JPG"],
-     cap:"Daphne'nin elleri — parmakların dallanma anı; ince yaprak işçiliğinin büyük bölümü Giuliano Finelli'ye aittir."}
-  ],
-  text:[
-    "Ovidius'un <em>Metamorphoses</em>'inden alınan sahne, dönüşümün ortasında dondurulmuştur: Daphne'nin parmakları dallanmakta, ayakları köklenmekte, teni kabuklaşmaktadır. Bernini burada mermere, mermerin doğasına en aykırı iki niteliği yükler — incelik ve hız.",
-    "Yapıtın en zorlu teknik sorunu statiktir. Neredeyse tümüyle havada asılı duran iki gövde, yalnızca Apollon'un pelerin kıvrımı ve Daphne'nin gövdesinden yükselen ağaç kütlesiyle desteklenir; bu destekler sağ profilden görünmez kılınmış, sol profilden ise kompozisyonun taşıyıcı iskeleti olarak açıkça okunur. Bir yapı mühendisi için bu, gizlenmiş bir taşıyıcı sistemin heykeldeki en zarif örneklerinden biridir.",
-    "Grup başlangıçta odanın kapısından, hafifçe sağdan izlenmek üzere yerleştirilmişti. Bu tek noktadan bakıldığında izleyici, kovalayanın umudunu ve kovalananın kurtuluşunu aynı anda görür; anlatı, hareket etmeye gerek kalmadan tek bir bakışta tamamlanır. Yapıtın sonradan salonun ortasına alınması, Bernini'nin kurguladığı bu tekil deneyimi çoğaltmış ama aynı zamanda zayıflatmıştır."
-  ],
-  vp:"Özgün konum: kapı eşiğinden, sağa yaklaşık 20°. Bugünkü serbest dolaşım bu kurguyu değiştirmiştir."
-},
-{
-  era:2, no:"09", date:"yak. 1623",
-  title:"Monsenyör Francesco Barberini Büstü",
-  it:"Busto di Monsignor Francesco Barberini",
-  material:"Mermer", size:"Doğal boyut", place:"National Gallery of Art, Washington",
-  img:["National gallery in washington d.c., gian lorenzo bernini, monsignor francesco barberini, 1623 circa.JPG",
-       "Gian lorenzo bernini, ritratto di monsignor francesco barberini, 1623 circa.JPG"],
-  cap:"Kaidedeki Barberini arıları hanedan armasını taşır.",
-  text:[
-    "Barberini papalığının başlangıcında üretilen bu büst, Bernini'nin portre dilinin klasik evresini temsil eder. Gövde hafifçe sola dönerken baş sağa çevrilmiştir; bu ters burgu, büstün kesik gövdesine tamamlanmış bir beden hissi kazandırır.",
-    "Bakış izleyiciyle kesişmez, onun biraz yanına düşer. Bernini'nin bilinçli bir tercihidir bu: doğrudan bakış portreyi bir poza, kaçamak bakış ise bir <em>ana</em> dönüştürür. Model, izleyiciyi henüz fark etmemiş gibidir.",
-    "Kaide üzerindeki arı motifleri, portrenin hanedan propagandası işlevini açık eder — yüzün psikolojik gerçekçiliği ile armanın soyut hanedan diline aynı nesnede yer verilmesi, dönemin portre kültürünün ikili doğasını gösterir."
-  ],
-  vp:null
-},
-{
-  era:2, no:"10", date:"1623 — 1634",
-  title:"Aziz Petrus Baldakeni",
-  it:"Baldacchino di San Pietro",
-  material:"Kısmen yaldızlı bronz", size:"Y. yaklaşık 29 m", place:"Aziz Petrus Bazilikası, Vatikan",
-  img:["St. Peter's Baldachin by Bernini.jpg",
-       "San pietro, baldacchino.JPG",
-       "Baldacchino di San Pietro, G L Bernini.jpg"],
-  cap:"Bronzun bir bölümü Pantheon'un sundurma kirişlerinden elde edilmiştir.",
-  text:[
-    "Baldaken, bir ölçek sorununun çözümüdür. Michelangelo'nun kubbesi altındaki kesişim, insan ölçeğini yutacak kadar büyüktür; Bernini araya, ne mimari ne heykel olan, otuz metrelik bir aracı nesne yerleştirir. Yapı böylece bazilikanın devasa boyutuyla ayin masasındaki insan bedeni arasında bir geçiş kademesi kazanır.",
-    "Dört burmalı sütun (<em>colonne tortili</em>), Konstantin'in eski bazilikaya bağışladığı ve Süleyman Mabedi'nden geldiğine inanılan sütunlara göndermedir; biçim seçimi doğrudan bir meşruiyet iddiasıdır. Sütunların burgusu yukarı doğru hızlanır, defne dalları ve arılar bronz yüzeyi tırmanır — statik bir taşıyıcı, yükselen bir harekete dönüştürülür.",
-    "Üst örtü mimari bir alınlık değil, kenarları sarkan bir kumaş taklididir. Bronzun katı doğası ile temsil ettiği tekstilin yumuşaklığı arasındaki bu bilinçli çelişki, Bernini'nin malzeme retoriğinin en cüretkâr uygulamasıdır.",
-    "Yapı, mühendislik açısından da bir dönüm noktasıdır: döküm parçaların birleşimi, rüzgâr ve ısıl hareket, ve kırk metrelik yüksekliğe malzeme taşınması, dönemin şantiye tekniğinin sınırlarını zorlamıştır."
-  ],
-  vp:"Ana nefin ekseninden. Kubbenin feneri, baldakenin örtüsü ve mihrap tek bir düşey hizada okunur."
-},
-{
-  era:2, no:"11", date:"1624 — 1626",
-  title:"Azize Bibiana",
-  it:"Santa Bibiana",
-  material:"Mermer", size:"Doğal boyut", place:"Santa Bibiana Kilisesi, Roma",
-  img:["Santa Bibiana by Bernini.jpg"],
-  cap:"Bernini'nin ilk bağımsız mimari işi olan cephe düzenlemesinin parçası.",
-  text:[
-    "Bernini'nin ilk kez heykeli, mimarlığı ve doğal ışığı birlikte tasarladığı yapıttır. Azize, arkasındaki nişte değil, nişin önünde ve yandan gelen pencere ışığını alacak biçimde konumlandırılmıştır; figür böylece mimari çerçeveden kopar ve mekâna adım atar.",
-    "Duruş, klasik <em>contrapposto</em>'nun dinginliğini taşımaz. Ağırlık sütuna yaslanmış, baş yukarı çevrilmiş, sağ el drapeyi tutarken sol el gevşemiştir — şehitlik anının değil, vecdin öncesindeki teslimiyetin ifadesidir.",
-    "Yüzdeki ifade, sonraki Azize Teresa'nın habercisidir: yarı kapalı gözler, aralanmış dudaklar. Bernini burada dini deneyimi bedensel bir hâl olarak yontmaya başlar; Karşı-Reform'un talep ettiği duygusal katılım, biçimsel bir dile çevrilmiştir."
-  ],
-  vp:"Sol taraftaki pencereden gelen sabah ışığıyla; yapıt yapay aydınlatma altında ifadesinin yarısını kaybeder."
-},
-{
-  era:2, date:"1626 — 1629",
-  title:"Barcaccia Çeşmesi",
-  it:"Fontana della Barcaccia",
-  material:"Travertin", size:"Meydan kotunun altında", place:"Piazza di Spagna, Roma",
-  img:["Fontana della Barcaccia by Bernini.jpg",
-       "Fontana Della Barcaccia Bernini (42967336).jpeg"],
-  cap:"Pietro Bernini ile birlikte; oğlun payı tartışmalıdır.",
-  text:[
-    "Bu çeşme, bir mühendislik kısıtının tasarım fikrine dönüştürülmesinin ders niteliğinde örneğidir. Acqua Vergine su kemerinin bu noktadaki basıncı, yüksek fışkırtma yapmaya yetmiyordu. Çözüm, çeşmeyi meydan kotunun altına indirmek ve suyu yükseltmek yerine taşırmak oldu.",
-    "Biçim, 1598 Tiber taşkınında meydana kadar sürüklendiği anlatılan bir yük teknesidir. Su, teknenin içinden ve bordalarından sızarak batmakta olan bir gövde izlenimi verir; hareketsiz taş, sürekli bir batma eylemi içinde tutulur.",
-    "Süsleme asgarîdedir: Barberini arıları ve güneş motifi dışında hiçbir figüratif öge yoktur. Bernini'nin sonraki anıtsal çeşmelerinin yanında bu yapıt neredeyse çıplaktır — ve tam bu yalınlık nedeniyle, biçimin bir kısıttan doğuşu çıplak gözle okunabilir."
-  ],
-  vp:null
-},
-{
-  era:2, date:"1627 — 1647",
-  title:"Papa VIII. Urbanus'un Mezar Anıtı",
-  it:"Monumento funebre di Papa Urbano VIII",
-  material:"Bronz, beyaz ve renkli mermer", size:"Doğal boyutun üstünde", place:"Aziz Petrus Bazilikası apsisi, Vatikan",
-  img:["Tomb of Pope Urban VIII.jpg",
-       "Monumento funebre di Urbano VIII.jpg",
-       "Roma San Pietro tomba Urbano VIII.jpg"],
-  cap:"Yirmi yıla yayılan bir şantiye; Bernini'nin ilk papalık mezarı.",
-  text:[
-    "Bernini burada papalık mezarı tipolojisini yeniden kurar. Ortada bronz, yaldızlı ve oturur hâlde takdis eden papa; iki yanda beyaz mermerden Hayırseverlik ve Adalet alegorileri; ortada, lahdin üzerinde kanatlı bir İskelet, papanın adını altın harflerle bir kitaba yazmaktadır.",
-    "Malzeme, anlamın taşıyıcısıdır: koyu bronz ölümsüzleşmiş otoriteyi, beyaz mermer erdemlerin canlılığını, altın yazı ise hafızayı temsil eder. Renk hiyerarşisi, teolojik hiyerarşiyle örtüşür.",
-    "İskeletin eylemi anıtın asıl fikridir. Ölüm yok etmez, kaydeder; papanın adını yazarken aslında onu tarihe geçirmektedir. Michelangelo'nun Medici mezarlarındaki dingin melankolinin yerini, burada zamanın etkin ve çalışan bir figürü alır.",
-    "Kompozisyon, aynı apsisteki VII. Alexander mezarıyla birlikte okunmak üzere tasarlanmamış olsa da, elli yıl arayla üretilen bu iki anıt, Bernini'nin ölüm ikonografisindeki evrimini tek mekânda karşılaştırma imkânı verir."
-  ],
-  vp:null
-},
-{
-  era:2, date:"yak. 1630",
-  title:"Medusa",
-  it:"Medusa",
-  material:"Mermer", size:"Y. 68 cm", place:"Musei Capitolini, Roma",
-  img:["Gian lorenzo bernini, medusa, 1630, 01.JPG"],
-  cap:"Atfı uzun süre tartışılmış, bugün büyük ölçüde kabul görmüştür.",
-  text:[
-    "Konu, taşlaşmanın kendisidir — ve nesne taştır. Bernini bu döngüsel ilişkiyi bilinçli kurar: bakışıyla insanları mermere çeviren yaratık, mermerin içinde kendi dönüşümünü yaşamaktadır. Yılanlar henüz saçtan tam ayrışmamış, yüz henüz tam donmamıştır.",
-    "Ovidius'a göre Medusa bir zamanlar güzeldi; Bernini onu canavar olarak değil, dehşetini fark etmiş bir kadın olarak yontar. Kaşların yukarı toplanışı, ağzın açılışı ve boynun burulması, saldırganlıktan çok acıyı taşır.",
-    "Yılanların işlenişinde matkap kullanımı doruktadır: derin, gölge tutan kanallar saç kütlesini karanlıkla doldurur ve yüzün cilalı aydınlığıyla keskin bir kontrast kurar. Bu, bir yüzeyin ışığı emmesi ile yansıtması arasındaki farkın heykelsel olarak kullanılmasıdır."
-  ],
-  vp:null
-},
-{
-  era:2, no:"13", date:"1631 — 1638",
-  title:"Aziz Longinus",
-  it:"San Longino",
-  material:"Mermer", size:"Y. 440 cm", place:"Aziz Petrus Bazilikası, Vatikan",
-  img:["S. LONGINO, Bernini.jpg"],
-  cap:"Kesişim payandalarındaki dört devasa nişten birine yerleştirilmiştir.",
-  text:[
-    "Dört buçuk metrelik bu figür, dönüşüm anının kamusal ölçekte anlatımıdır. Mızrağıyla Mesih'in böğrünü delen Romalı yüzbaşı, tam iman ettiği saniyede yakalanır: kollar iki yana açılmış, baş yukarı çevrilmiş, gövde geriye yaslanmıştır.",
-    "Açılan kollar, bir haç biçimi çizerek ikonografik anlamı doğrudan kompozisyona kodlar. Ancak Bernini bu simetriyi drapelerle bozar; kumaş, bedenin sağ tarafında burgulu bir kütle oluştururken sol tarafta serbest bırakılır ve figüre dönme hareketi kazandırır.",
-    "Drapenin işlevi burada örtmek değildir. Kumaş, ruhsal sarsıntının görünür karşılığı olarak bağımsız bir ifade organına dönüşür — Bernini'nin geç üslubunda tümüyle hâkim olacak bir stratejinin ilk büyük ölçekli uygulaması.",
-    "Nişin derinliği ve yukarıdan gelen ışık hesaba katılarak yüzeyler kabalaştırılmıştır; yapıt yakından bakıldığında kaba, on beş metre uzaktan bakıldığında kusursuz okunur — mesafeye göre ayarlanmış bir modelleme tekniği."
-  ],
-  vp:"Nefin karşı tarafından, yaklaşık 25 m uzaklıktan; yakın mesafe modellemeyi bozar."
-},
-{
-  era:2, no:"14", date:"1632",
-  title:"Kardinal Scipione Borghese Büstü",
-  it:"Busto del Cardinale Scipione Borghese",
-  material:"Mermer", size:"Y. 78 cm", place:"Galleria Borghese, Roma",
-  img:["Gianlorenzo bernini, busto del cardinale scipione borghese I, 1632 (galleria borghese) 01.jpg",
-       "Gianlorenzo bernini, busto del cardinale scipione borghese II, 1632 (galleria borghese) 02.jpg"],
-  cap:"İlk versiyondaki mermer çatlağı üzerine ikinci bir kopya hızla yontulmuştur.",
-  views:[
-    {img:["Gianlorenzo bernini, busto del cardinale scipione borghese II, 1632 (galleria borghese) 02.jpg"],
-     cap:"İkinci versiyon — ilk büstün alnındaki çatlaktan sonra on beş günde yontulduğu aktarılır."},
-    {img:["Gianlorenzo bernini, busto del cardinale scipione borghese II, 1632 (galleria borghese) 03.jpg"],
-     cap:"Yan açı — cüppedeki çözülmek üzere olan düğme ve kumaşın taşıdığı az önceki hareket."},
-    {img:["Gianlorenzo bernini, busto del cardinale scipione borghese I, 1632 (galleria borghese) 02.jpg"],
-     cap:"İlk versiyon — iki nüshanın karşılaştırılması, Bernini'nin el hızı tartışmasının kaynağıdır."}
-  ],
-  text:[
-    "Barok portre büstünün olgunluk bildirisi. Kardinal konuşmaya başlamak üzeredir: dudaklar aralanmış, baş sağa dönmüş, göz izleyicinin dışında bir muhataba kaymıştır. Portre, bir görüntüyü değil bir anı kaydeder.",
-    "Cüppedeki düğmelerden biri çözülmek üzeredir; pelerinin kıvrımları bedenin az önceki hareketini taşır. Bu tür 'kazara' ayrıntılar Bernini'nin portre yönteminin merkezindedir — kusursuz düzen ölüdür, hafif düzensizlik canlıdır.",
-    "Yapıtın hikâyesi tekniğin kendisi kadar öğreticidir: ilk büstün alnında bir çatlak belirince Bernini, ikinci bir versiyonu on beş gün içinde tamamlar. Baldinucci'nin aktardığı bu anlatı, sanatçının el hızının efsaneleşmesine katkı sağlamıştır."
-  ],
-  vp:"Hafifçe soldan; kardinalin bakış yönüyle izleyicinin ekseni bu açıda kesişmeden yan yana geçer."
-},
-{
-  era:2, no:"15", date:"1636 — 1637",
-  title:"Costanza Bonarelli Büstü",
-  it:"Busto di Costanza Piccolomini Bonarelli",
-  material:"Mermer", size:"Y. 72 cm", place:"Museo Nazionale del Bargello, Floransa",
-  img:["Gianlorenzo bernini, busto di costanza piccolomini bonarelli, 1636-37 (bargello).jpg",
-       "Gianlorenzo bernini, ritratto di costanza bonarelli, 1637-38, 01.jpg"],
-  cap:"Bir hami için değil, sanatçının kendisi için yontulmuş nadir bir portre.",
-  views:[
-    {img:["Bernini, busto di costanza bonarelli, retro.jpg"],
-     cap:"Arkadan — toplanmamış saçın işlenişi; büstün arka yüzü bile bitirilmiştir, bu özel bir portre olduğunun kanıtıdır."},
-    {img:["Gianlorenzo bernini, ritratto di costanza bonarelli, 1637-38, 02.JPG"],
-     cap:"Dörtte üç açı — boynun kısa dönüşü ve aralanan dudaklar bir konuşma anını sabitler."},
-    {img:["Gianlorenzo bernini, ritratto di costanza bonarelli, 1637-38, 03.jpg"],
-     cap:"Karşıt yan açı — gömlek yakasının açıklığı ve kaide yazıtının yokluğu."}
-  ],
-  details:[
-    {img:["Bernini bust of Costanza Bonarelli detail 01.jpg","Bernini bust of Costanza Bonarelli detail.jpg"],
-     cap:"Yüz — cila, tenin altındaki nemi ima edecek dereceye getirilmiştir."}
-  ],
-  text:[
-    "Barok heykelin en mahrem nesnesi. Ne hanedan arması, ne makam kıyafeti, ne kaide yazıtı vardır; gömlek yakası açık, saçlar toplanmamıştır. Portre, kamusal bir kimliği değil özel bir ilişkiyi kaydeder.",
-    "Bakış doğrudan ve karşılıksızdır — model izleyiciyi görmez, onu yontanı görür. Bernini bu tekil durumu, dudakların hafif aralanması ve boynun kısa dönüşüyle bir konuşma anına bağlar. Yüzeydeki cila, tenin altındaki nemi ima edecek derecedir.",
-    "Yapıtın biyografik arka planı — Bernini'nin Costanza ile ilişkisi, kardeşi Luigi'yle yaşanan şiddetli kriz ve ardından gelen para cezası — nesneyi bir sanat tarihi belgesi olduğu kadar bir kişisel belge hâline getirir. Onyedinci yüzyıl heykelinde, hamiden bağımsız bu tür bir portre neredeyse benzersizdir."
-  ],
-  vp:"Cepheden, göz hizasında ve yakın mesafeden; büst uzaktan izlenmek üzere tasarlanmamıştır."
-},
-{
-  era:2, no:"16", date:"1642 — 1643",
-  title:"Triton Çeşmesi",
-  it:"Fontana del Tritone",
-  material:"Travertin", size:"Anıtsal", place:"Piazza Barberini, Roma",
-  img:["Fontana del Tritone by Bernini.jpg",
-       "Giovanni Lorenzo Bernini-Fontana del Tritone-Piazza Barberini.jpg"],
-  cap:"Barberini sarayının önündeki meydanın odak noktası.",
-  text:[
-    "Bernini'nin çeşme anlayışında su, heykele eklenen bir süs değil, kompozisyonun yapısal bir öğesidir. Burada dört yunus, kuyruklarıyla açılan bir istiridyeyi taşır; kabuğun üzerinde diz çökmüş Triton, deniz kabuğundan yukarı doğru bir su sütunu üfler.",
-    "Kütle mantığı tersine çevrilmiştir: taşıyıcılar (yunuslar) altta incelir, taşınan (Triton) üstte kalınlaşır. Statik olarak sezgiye aykırı bu düzen, travertinin ağırlığını görsel olarak hafifletir ve tüm kompozisyonu suyun fışkırma yönüne, yani yukarı bağlar.",
-    "Malzeme seçimi bilinçlidir. Travertinin gözenekli, kaba dokusu mermerin cilalı yüzeyinden farklı olarak kireç birikimini ve yosunu kabul eder; çeşme zamanla yaşlanmak, dış mekânın parçası olmak üzere tasarlanmıştır.",
-    "Barberini arıları kabuğun altına yerleştirilerek hanedan işareti, kompozisyonun en alt ve en görünür noktasına konumlandırılmıştır — kamusal çeşme, aynı zamanda bir aile beyanıdır."
-  ],
-  vp:null
-},
-{
-  era:3, date:"1647 — 1653",
-  title:"Rahibe Maria Raggi Anıtı",
-  it:"Monumento a Suor Maria Raggi",
-  material:"Renkli mermer, yaldızlı bronz madalyon", size:"Duvar anıtı", place:"Santa Maria sopra Minerva, Roma",
-  img:["Monumento a suor Maria Raggi.jpg",
-       "Roma Santa Maria sopra Minerva Bernini Maria Raggi.jpg",
-       "Bernini Suor Maria Raggi.jpg"],
-  cap:"Bir sütuna asılmış bayrak biçiminde tasarlanmış duvar anıtı.",
-  text:[
-    "Küçük ölçekli fakat tipolojik olarak devrimci bir yapıt. Bernini, mezar anıtını duvara oturtulmuş bir mimari çerçeve olmaktan çıkarır ve sütuna asılmış, ucu sarkan bir bayrağa dönüştürür. Renkli mermerden yontulan bu 'kumaş', rüzgârda dalgalanıyormuş gibi kıvrılır.",
-    "Rahibenin portresi, bayrağın üzerine tutturulmuş bronz bir madalyondur; iki melek onu havada tutar. Anıt böylece ağırlığı olan bir kütle değil, geçici olarak orada asılı duran bir nesne izlenimi verir — ölümün kalıcılığına karşı kurulmuş bilinçli bir hafiflik retoriği.",
-    "Bu çözüm, on yedinci ve on sekizinci yüzyıl boyunca Roma kiliselerinde onlarca kez taklit edilmiştir. Ölçek küçüldüğünde de Bernini'nin tipoloji icat edebildiğinin en iyi kanıtıdır."
-  ],
-  vp:null
-},
-{
-  era:3, no:"17", date:"yak. 1646 — 1652",
-  title:"Zaman Tarafından Açığa Çıkarılan Hakikat",
-  it:"La Verità svelata dal Tempo",
-  material:"Mermer", size:"Doğal boyutun üstünde", place:"Galleria Borghese, Roma",
-  img:["Gian lorenzo bernini, la verità, 1645 ca..JPG"],
-  cap:"Zaman figürü hiçbir zaman yontulmamış; yapıt tamamlanmadan kalmıştır.",
-  text:[
-    "Aziz Petrus çan kuleleri fiyaskosu sonrasında itibarının sarsıldığı yıllarda Bernini, kendisi için bu alegoriyi yontar. Hakikat çıplaktır, güneşi elinde tutar ve yukarı bakar; onu örten peçeyi kaldıracak olan Zaman figürü hiç yapılmamıştır.",
-    "Yapıtın gücü tam da bu eksiklikten gelir. Hakikat, kendisini açığa çıkaracak olanı sonsuza dek bekler hâlde kalmıştır; sanatçının savunması, tamamlanmamışlığı sayesinde bir kadere dönüşür.",
-    "Biçimsel olarak bu, Bernini'nin en 'yumuşak' mermerlerinden biridir. Beden hatları klasik idealden ziyade dolgun ve gevşektir; peçenin ve bulutun kütlesi, figürü sarmalayan yatay bir dalga oluşturur. Bernini vasiyetinde yapıtın ailede kalmasını ve satılmamasını şart koşmuştur."
-  ],
-  vp:null
-},
-{
-  era:3, no:"18", date:"1647 — 1652",
-  title:"Azize Teresa'nın Vecdi",
-  it:"L'Estasi di Santa Teresa",
-  material:"Mermer, yaldızlı bronz, renkli mermer", size:"Doğal boyut", place:"Cornaro Şapeli, Santa Maria della Vittoria, Roma",
-  img:["Estasi di Santa Teresa.jpg",
-       "Sainte Thérèse en extase.jpg"],
-  cap:"Bernini'nin heykel, mimarlık ve ışığı tek bir düzenekte birleştirdiği yapıt.",
-  views:[
-    {img:["Cornaro chapel in Santa Maria della Vittoria in Rome HDR.jpg",
-          "Chiesa di Santa Maria della Vittoria (Roma) 04.jpg"],
-     cap:"Cornaro Şapeli'nin bütünü — heykel, mimarlık, renkli mermer kaplama ve gizli ışık tek bir sahne makinesi olarak kurgulanmıştır. Yapıt hiçbir zaman tek başına değil, bu kutunun içinde okunmalıdır."},
-    {img:["Cornaro SM della Vittoria.jpg",
-          "Santa Maria della Vittoria in Rome - Interior.jpg"],
-     cap:"Yan duvardaki Cornaro locası — aile üyeleri tiyatro balkonlarında oturur ve sahneyi tartışırlar. İzleyici böylece üçüncü halkaya yerleşir: vizyonu izleyenleri izler."},
-    {img:["Gianlorenzo bernini, cappella cornaro, 1644-52, estasi di s. teresa 01.jpg",
-          "Bernini Santa Teresa 01.JPG"],
-     cap:"Grup, aedikül içinde askıda — nişe oturtulmamış, sahne boşluğunda bırakılmıştır. Arkadaki gizli pencereden gelen doğal ışık yaldızlı bronz ışınlara düşer."}
-  ],
-  details:[
-    {img:["Santa Maria della Vittoria - 6.jpg",
-          "Ecstasy of Saint Teresa September 2015-2a.jpg"],
-     cap:"Teresa'nın yüzü — yarı kapalı gözler, aralanmış dudaklar, geriye düşen baş. Azizenin kendi vizyon anlatısının birebir karşılığı."},
-    {img:["Gianlorenzo bernini, cappella cornaro, 1644-52, estasi di s. teresa 05.jpg",
-          "Bernini Santa Teresa 02.JPG"],
-     cap:"Melek ve ok — gülümseyen yüz ile okun ucu arasındaki mesafe, anlatının henüz tamamlanmadığını, saplanmanın tekrarlanacağını bildirir."},
-    {img:["Bernini Ecstasy of St Teresa Terracotta Model Hermitage.jpg"],
-     cap:"Hermitage'daki terrakotta model — Bernini'nin kil üzerinde çalışma yöntemini belgeleyen hazırlık parçası; mermerdeki drape kurgusunun ilk hâli."}
-  ],
-  text:[
-    "Avilalı Teresa'nın kendi yazdığı vizyon anlatısı — bir meleğin altın oku kalbine saplaması ve ardından gelen tarifsiz tatlılık — burada birebir görselleştirilir. Ancak yapıtın asıl konusu sahne değil, sahnenin kurgulanma biçimidir.",
-    "Grup bir nişe yerleştirilmemiş, aediküllerle çerçevelenmiş bir sahne boşluğunda asılı bırakılmıştır. Arkadaki gizli pencereden gelen doğal ışık, yaldızlı bronz ışınlar üzerine düşerek fiziksel ışığı ilahi ışıkla özdeşleştirir. Işık kaynağı görünmez; etkisi ise ölçülebilir biçimde günün saatine göre değişir.",
-    "Yan duvarlardaki Cornaro ailesi üyeleri, tiyatro localarındaki seyirciler gibi mermerden balkonlarda oturur ve sahneyi tartışırlar. İzleyici böylece üçüncü bir halkaya yerleşir: vizyonu izleyenleri izler. Bu üç katmanlı kurgu — vizyon, tanık, ziyaretçi — Barok'un seyirci anlayışının en gelişmiş örneğidir.",
-    "Bedenin işlenişi tümüyle drapeye devredilmiştir. Teresa'nın gövdesi neredeyse tamamen kumaşın altındadır; sarsıntı, etin değil kumaşın kıvrımlarıyla anlatılır. Yalnızca sarkan bir el ve geriye düşen bir ayak, bedenin kontrolünü yitirdiğini bildirir."
-  ],
-  vp:"Şapelin girişinden, eksende. Yandan bakış gizli ışık kaynağını açığa çıkarır ve illüzyonu bozar."
-},
-{
-  era:3, date:"1650 — 1652",
-  title:"Francesco I d'Este Büstü",
-  it:"Busto di Francesco I d'Este",
-  material:"Mermer", size:"Y. 100 cm", place:"Galleria Estense, Modena",
-  img:["Gianlorenzo bernini, busto di francesco I d'este, 1650-51, 01.JPG"],
-  cap:"Bernini dükü hiç görmemiş, portreyi tablolardan çalışmıştır.",
-  text:[
-    "Modena dükü için yontulan bu büst, mutlak hükümdar portresinin Avrupa'daki örnek modeli hâline gelmiştir. Bernini modeli hiç görmemiş; gönderilen iki portre tablosundan ve sözlü tariflerden çalışmıştır. Sonuç, benzerlikten çok bir iktidar imgesidir.",
-    "Bakış izleyicinin üzerinden geçer ve hiçbir yere odaklanmaz — hükümdar, kendisine bakanları görmez. Bu 'temassızlık', on beş yıl sonra XIV. Louis büstünde yeniden ve daha görkemli biçimde kullanılacaktır.",
-    "Göğsü saran drape, gerçek bir giysi değil, rüzgârda savrulan soyut bir kütledir. Büstün alt kesitini gizler ve figürü bir bulut üzerinde yükseliyormuş gibi gösterir; portrenin ölçeği böylece fiziksel bedenin sınırlarını aşar.",
-    "Saç kütlesindeki derin matkap kanalları, ışığı emen kara bir alan oluşturur ve yüzün aydınlığını çerçeveler — Bernini'nin portrede en sık başvurduğu kontrast tekniği."
-  ],
-  vp:null
-},
-{
-  era:3, date:"1648 — 1651",
-  title:"Dört Irmak Çeşmesi",
-  it:"Fontana dei Quattro Fiumi",
-  material:"Travertin, mermer, granit, bronz", size:"Anıtsal", place:"Piazza Navona, Roma",
-  img:["Fontana dei Quattro Fiumi (Roma, Piazza Navona).jpg",
-       "Vierströmebrunnen-Fontana dei Quattro Fiumi (27903447766).jpg"],
-  cap:"Nehir tanrıları Raggi, Poussin, Fancelli ve Baratta tarafından yontulmuştur.",
-  text:[
-    "Bernini'nin en cüretkâr yapısal fikri buradadır: yaklaşık on altı metrelik granit dikilitaş, dolu bir kaide üzerine değil, dört yönden oyulmuş boş bir travertin kaya kütlesi üzerine oturur. Yük, boşluğun üzerinden aktarılır. Dominikenlerin sonraki yıllarda benzer bir tasarıma yönelttiği 'hiçbir ağırlığın altında boşluk olmamalıdır' itirazı, tam olarak bu çözüme duyulan tedirginliği yansıtır.",
-    "Etki, ağırlığın askıya alınmasıdır. Dikilitaş kaya kütlesinin üzerinde durmaz, havada asılı gibi görünür; suyun sürekli hareketi ve kayanın altındaki gölge bu izlenimi güçlendirir. Bir mühendislik problemi, doğrudan bir görsel retoriğe çevrilmiştir.",
-    "Dört nehir tanrısı — Nil, Ganj, Tuna, Rio de la Plata — dönemin bilinen dört kıtasını temsil eder ve her biri kendi bitki örtüsü ile hayvanıyla kimliklendirilir. Nil başını örter, çünkü kaynağı henüz bilinmemektedir; bilginin sınırı ikonografiye kodlanmıştır.",
-    "Kompozisyon, Pamphili hanedanının güvercini taşıyan dikilitaşta doruklanır: papalık otoritesinin dört kıtaya yayılışı, tek bir düşey eksende özetlenir."
-  ],
-  vp:"Meydanın uzun ekseninden, Sant'Agnese cephesi arka planda kalacak biçimde."
-},
-{
-  era:3, date:"1653 — 1655",
-  title:"Moro Çeşmesi",
-  it:"Fontana del Moro",
-  material:"Mermer (özgün: Piazza Navona'da kopya)", size:"Doğal boyutun üstünde", place:"Piazza Navona, Roma — özgünü Villa Borghese",
-  img:["Fontana del Moro Roma.jpg",
-       "Fontana del Moro (Rome).jpg",
-       "Piazza Navona Fontana del Moro.jpg"],
-  cap:"Havuz 16. yüzyıldan; merkez figür Bernini tasarımı, uygulama G. A. Mari.",
-  text:[
-    "Piazza Navona'nın güney ucundaki bu çeşmede Bernini, mevcut bir Rönesans havuzuna müdahale eder. Ortadaki figür — bir yunusla boğuşan deniz yaratığı — onun tasarımı, uygulaması ise Giovanni Antonio Mari'nindir.",
-    "Kompozisyon, Dört Irmak Çeşmesi'nin karşı kutbudur. Orada anıtsallık ve kozmik alegori vardır; burada tek bir bedenin fiziksel mücadelesi. Figür, yunusun kuyruğunu bacaklarıyla kavrar ve gövdesini geriye yaslar — Bernini'nin çeşme heykelinde kuvvet dengesini nasıl kurduğunu gösteren yalın bir örnek.",
-    "Meydan böylece üç çeşmeli bir eksende düzenlenir. Bernini'nin kentsel düşüncesinde tekil nesne değil, dizinin ritmi belirleyicidir: Navona, üç durakta okunan tek bir kompozisyondur.",
-    "Özgün mermer, hava kirliliği ve vandalizm nedeniyle 19. yüzyılda Villa Borghese'ye taşınmış; meydandaki bugünkü figür bir kopyadır."
-  ],
-  vp:null
-},
-{
-  era:4, no:"20", date:"1656 — 1667",
-  title:"Aziz Petrus Meydanı Kolonadı",
-  it:"Colonnato di Piazza San Pietro",
-  material:"Travertin", size:"284 sütun, dört sıra", place:"Vatikan",
-  img:["Vatican StPeter Square.jpg",
-       "St Peter's Square, Vatican City - April 2007.jpg",
-       "02 Bernini St Peter's Colonnade.jpg"],
-  cap:"Bernini'nin kendi tanımıyla 'Kilise'nin kucaklayan kolları'.",
-  vlabel:"Detaylar",
-  views:[
-    {img:["01 Bernini St Peter's Colonnade.jpg","Colonnades in Saint Peter's Square (29121553).jpg"],
-     cap:"Sütun ormanı — dört sıra Toskana düzeni sütun, 16 m yükseklikte travertin. Odak taşı dışındaki her noktadan sıralar üst üste biner."},
-    {img:["Statues on the colonnades of Saint Peter's Square 05.jpg","Statues on the colonnades in Saint Peter's Square 02.jpg"],
-     cap:"Balustrad üzerindeki 140 aziz heykeli, her biri yaklaşık 3 m. Gökyüzü hattını kesintili bir siluete çevirir."},
-    {img:["0 Colonnade du Bernin - Blason Alexandre VII (Vatican 1).JPG","Colonnades in Saint Peter's Square, Rome - Portico with Pope Alexander VII's coat of arms and statues (1).jpg"],
-     cap:"Trabeasyon ve VII. Alexander arması — saçaklık bilinçli olarak süslemesiz, tek vurgu hanedan armasında."}
-  ],
-  text:[
-    "Bernini burada bir bina değil, bir jest tasarlar. İki yarım elips biçimindeki kolonad, meydanı kapatmadan sınırlar; ziyaretçi Roma'nın dokusundan çıkıp bazilikaya varmadan önce, bir eşik mekânından geçer.",
-    "Geometri kasıtlı olarak daire değil elipstir. Eliptik biçim, cepheye doğru bir yönelme yaratır ve meydanın orta ekseninde duran izleyici için dört sıra sütunun tek bir sıraya indirgendiği iki odak noktası üretir — sütun ormanı, doğru noktada durulduğunda aniden düzene girer.",
-    "Sütun düzeni Toskana, saçaklık düz ve süslemesizdir. Bu ölçekte klasik zenginlik kaosa dönüşürdü; Bernini, kolonadı bilinçli olarak sessiz tutarak bazilika cephesinin ve dikilitaşın okunurluğunu korur.",
-    "Trabeasyonun üzerindeki 140 aziz heykeli, gökyüzü hattını kesintili bir siluete çevirir ve devasa yatay kütleye ölçek verir. Kolonad, Bernini'nin kentsel ölçekte çalışan en olgun yapıtıdır: nesne değil, deneyimin kendisi tasarlanmıştır."
-  ],
-  vp:"Meydanın iki odak taşından biri üzerinde durulduğunda dört sütun sırası tek sıra hâlinde hizalanır."
-},
-{
-  era:4, no:"21", date:"1657 — 1666",
-  title:"Aziz Petrus Kürsüsü",
-  it:"Cathedra Petri",
-  material:"Yaldızlı bronz, mermer, sıva, renkli cam", size:"Anıtsal", place:"Aziz Petrus Bazilikası apsisi, Vatikan",
-  img:["Chair of St. Peter.jpg",
-       "The Chair of Saint Peter adjusted.JPG",
-       "Chair (Throne) of St. Peter, St. Peter's Basilica (48466425951).jpg"],
-  cap:"İçinde Karolenj dönemine ait ahşap bir kürsü saklanır.",
-  text:[
-    "Bazilikanın apsisinde, baldakenin ekseninde konumlanan bu düzenek, Bernini'nin <em>bel composto</em> anlayışının doruğudur. Bronz kürsüyü dört Kilise Babası taşır — ancak taşımazlar: elleri kürsüye değer, ağırlık aktarılmış gibi görünmez. Nesne havada asılıdır.",
-    "Yukarıda, sarı renkli cam pencerede Kutsal Ruh'un güvercini yer alır; çevresindeki yaldızlı sıva bulutlar ve melekler, mimari çerçeveyi kırarak mekânın içine taşar. Gerçek ışık, altın yaldız ve renkli cam bir araya gelerek doğaüstü bir kaynak illüzyonu üretir.",
-    "Program açıktır: Protestan Reformu'nun sorguladığı papalık otoritesi, havarisel süreklilik üzerinden görselleştirilir. Karolenj kürsünün bronz kılıf içine alınması, tarihsel bir nesnenin teolojik bir iddiaya dönüştürülmesidir.",
-    "Bernini bu yapıtın büyük bölümünü Paris'teyken atölyesine bırakmış; uygulamanın koordinasyonu, onun geç dönem işlerindeki atölye organizasyonunun ölçeğini gösterir."
-  ],
-  vp:"Ana neften, baldakenin sütunları arasından; kürsü ve güvercin bu hizada tek bir düşey kompozisyon oluşturur."
-},
-{
-  era:4, no:"22", date:"1658 — 1670",
-  title:"Sant'Andrea al Quirinale",
-  it:"Chiesa di Sant'Andrea al Quirinale",
-  material:"Mermer, sıva, yaldız", size:"Eliptik plan", place:"Via del Quirinale, Roma",
-  img:["Sant'Andrea al Quirinale dome, Rome.jpg",
-       "Rome S. Andrea al Quirinale interior figures.jpg"],
-  cap:"Bernini'nin kendi yapıtları arasında en çok değer verdiğini söylediği bina.",
-  text:[
-    "Küçük bir arsada büyük bir fikir. Bernini elipsi kısa eksenine oturtur: girişten bakan ziyaretçi, mekânı derinlemesine değil enlemesine algılar ve sunağa neredeyse anında ulaşır. Yol kısalır, olay hızlanır.",
-    "Anlatı mimariyle kurgulanmıştır. Sunak üzerindeki tabloda Aziz Andreas'ın şehadeti gösterilir; hemen üstünde, kubbe eteğinde azizin sıva figürü bulutların arasından yukarı yükselir. Ölüm yeryüzü katında, yükseliş kubbe katındadır — düşey eksen, teolojik anlatının zaman çizgisine dönüşür.",
-    "Malzeme hiyerarşisi bu düşey yolculuğu destekler: altta koyu pembe-gri mermer, ortada beyaz sıva, kubbede altın kaset ve fener boşluğundan gelen beyaz ışık. Ağırlık yukarı doğru sistemli olarak azalır.",
-    "Cephedeki yarım daire sundurma, sokağın dar çizgisini kırarak binayı öne çıkarır; iç mekândaki eliptik kurgunun ilk işareti dışarıda verilmiştir."
-  ],
-  vp:"Giriş eşiğinden, kısa eksende. Sunak, aziz figürü ve fener tek bakışta üst üste okunur."
-},
-{
-  era:4, date:"1661 — 1663",
-  title:"Aziz Jerome ve Mecdelli Meryem",
-  it:"San Girolamo e Santa Maria Maddalena",
-  material:"Mermer", size:"Doğal boyutun üstünde", place:"Chigi Şapeli, Siena Katedrali",
-  img:["Cappella chigi (siena), gian lorenzo bernini, Santa Maria Maddalena 01.JPG",
-       "Saint Mary Magdalene by Gianlorenzo Bernini-Cathedral (Siena).jpg",
-       "Saints Jerome and Mary Magdalen (Bernini).jpg"],
-  cap:"1661'de başlanmış, 1663'te Roma'dan Siena'ya sevk edilmiştir.",
-  views:[
-    {img:["Cappella chigi (siena), gian lorenzo bernini, Santa Maria Maddalena 00.jpg"],
-     cap:"Mecdelli Meryem, tam boy — geriye atılan baş ve göğse bastırılan kol."},
-    {img:["Saints Jerome and Mary Magdalen (Bernini).jpg"],
-     cap:"İki figür bir arada — karşılıklı nişlerde dururlar ama birbirlerine bakmazlar."}
-  ],
-  details:[
-    {img:["Cappella chigi (siena), gian lorenzo bernini, Santa Maria Maddalena 02.JPG"],
-     cap:"Drape — kısa ve keskin kesiklerle ışığı parçalayan geç üslup."}
-  ],
-  text:[
-    "VII. Alexander'ın memleketi Siena'daki aile şapeli için üretilen bu çift, Bernini'nin geç dinî heykelinin ana tezini taşır: figür çevresiyle ilişki kurmaz, kendi içsel mekânına çekilmiştir. Wittkower bu niteliği 'vizyoner yoğunluğun yükselişi' olarak tanımlar.",
-    "Mecdelli Meryem başını geriye atmış, kolunu göğsüne bastırmıştır; Jerome ise haçı kavrayarak öne eğilir. İkisi de karşılıklı nişlerdedir ama birbirlerine bakmazlar — Roma'daki Chigi Şapeli'nde Habakkuk ile Daniel arasında kurulan çapraz diyalogun tam tersi bir strateji.",
-    "Drapelerdeki işleyiş, kısa ve keskin kesiklerle ışığı parçalayan geç üslubun olgun hâlidir. Bernini için ödeme kaydı 2.128 scudi'dir; belgeler atölyenin katkısının büyük olduğunu gösterir, fakat kavramsal kurgu ve model tümüyle ustaya aittir.",
-    "Şapelin bütünü — mimari, renkli mermer kaplama, dört heykel ve sunak — Bernini tasarımıdır; kalan iki figür Ercole Ferrata ve Antonio Raggi tarafından yontulmuştur."
-  ],
-  vp:null
-},
-{
-  era:4, date:"1663 — 1666",
-  title:"Scala Regia",
-  it:"Scala Regia, Palazzo Apostolico",
-  material:"Travertin, mermer, sıva", size:"Anıtsal merdiven", place:"Vatikan Sarayı, Vatikan",
-  img:["Scala Regia.jpg",
-       "Roma Vatican Scala Regia c1835.jpg"],
-  cap:"Sangallo'nun 16. yüzyıl merdiveninin yeniden düzenlenmesi.",
-  text:[
-    "Katalogun en teknik levhası. Bazilika ile saray arasındaki arsa dar, düzensiz ve yakınsayan duvarlarla sınırlıdır; merdiven yukarı çıktıkça mekân hem daralır hem alçalır. Bernini bu kusuru gizlemek yerine abartır.",
-    "Çözüm, merdivenin iki yanına, yukarı doğru sistemli olarak küçülen bir sütun dizisi yerleştirmektir. Beşik tonoz da aynı oranda alçalır. Sonuç, hızlandırılmış bir perspektiftir: merdiven olduğundan çok daha uzun ve düzgün görünür. Palladio'nun Teatro Olimpico'daki sahne sokaklarının mimari ölçekte uygulanmasıdır.",
-    "Sütunlar yapısal olarak gerekli değildir; asıl işlevleri, düzensiz duvar hattını gözden gizleyerek düzenli bir çerçeve üretmektir. Taşıyıcı sistem ile algısal sistem burada bilinçli olarak ayrılmıştır — bir mühendis için bu, biçimin taşıyıcı mantıktan bağımsızlaştığı ender ve öğretici bir örnektir.",
-    "Ara sahanlıktan gelen gizli ışık, dizinin en dar noktasını aydınlatarak derinlik izlenimini pekiştirir; girişte ise Konstantin heykeli bu sahnenin açılış figürü olarak konumlanır."
-  ],
-  vp:"Portone di Bronzo'dan girişte, merdivenin ekseninde; yandan bakıldığında sütunların küçülmesi ve illüzyon açığa çıkar."
-},
-{
-  era:4, no:"23", date:"1665",
-  title:"XIV. Louis Büstü",
-  it:"Busto di Luigi XIV",
-  material:"Mermer", size:"Doğal boyutun üstünde", place:"Versailles Sarayı, Salon de Diane",
-  img:["Château de Versailles, salon de Diane, buste de Louis XIV, Bernin (1665) 01.jpg",
-       "Versailles, berrnini, ritratto del giovane luigi XIV.JPG"],
-  cap:"Bernini'nin Paris yolculuğunda, Louvre projesi askıya alınırken üretilmiştir.",
-  text:[
-    "Bir hükümdar portresinden beklenen durağan görkem yerine Bernini, kralı hareket hâlinde gösterir: baş sola dönmüş, saç kütlesi rüzgârdaymış gibi savrulmuş, bakış uzağa kilitlenmiştir. Kral bir tahtta oturmaz, komuta eder.",
-    "En ustalıklı çözüm drapededir. Göğsü örten kumaş, büstün kesik alt kenarını gizleyerek figürü bulut benzeri bir kütlenin içinden yükseliyormuş gibi gösterir — büstün kaçınılmaz 'kesilmişlik' sorunu, ikonografik bir avantaja çevrilmiştir.",
-    "Bernini modeli sabit poz vermeye zorlamamış, kralı konuşurken ve hareket ederken izleyerek çalışmıştır. Bu yöntem, portrede 'benzerliğin' sabit ölçülerde değil karakteristik harekette olduğu tezinin doğrudan uygulamasıdır.",
-    "Louvre cephesi projesi Fransız mimarlarca reddedilirken bu büst, Bernini'nin Paris'ten dönerken bıraktığı asıl miras olmuştur."
-  ],
-  vp:"Hafifçe sağdan; saç kütlesinin hareket yönü ve bakış ekseni bu açıda birleşir."
-},
-{
-  era:5, no:"24", date:"1665 — 1667",
-  title:"Fil ve Dikilitaş",
-  it:"Elefante e Obelisco (Pulcino della Minerva)",
-  material:"Mermer ve antik granit dikilitaş", size:"Anıtsal", place:"Piazza della Minerva, Roma",
-  img:["Elefantino della Minerva.jpg",
-       "Elefante Minerva Roma.jpg",
-       "Obelisco della Minerva.jpg"],
-  cap:"Dikilitaş, kilisenin bahçesinde bulunan antik bir Mısır parçasıdır.",
-  text:[
-    "Dört Irmak Çeşmesi'ndeki problem burada tersinden ele alınır: yük, boşluğun üzerinde değil, canlı bir bedenin sırtındadır. Fil, ağırlığı taşıyan hayvanların en güçlüsü olarak seçilmiş; üzerindeki dikilitaş ise Mısır bilgeliğinin taşıyıcısı olarak okunmuştur.",
-    "Kaidedeki yazıt fikri açık eder: sağlam bilgeliği taşımak için sağlam bir zihin gerekir. Kompozisyon böylece bir alegoriye dönüşür ve VII. Alexander'ın entelektüel papalık imgesini destekler.",
-    "Kaynağı Francesco Colonna'nın 1499 tarihli <em>Hypnerotomachia Poliphili</em>'sindeki gravürdür; Bernini bir kitap imgesini kentsel ölçekte üç boyuta taşır. Filin geriye dönen başı ve kalkık hortumu, anıtsal bir nesneye beklenmedik bir mizah katar — Roma halkı ona 'Minerva'nın civcivi' adını takmıştır."
-  ],
-  vp:null
-},
-{
-  era:5, date:"1655 — 1657",
-  title:"Daniel ve Aslan",
-  it:"Daniele e il leone",
-  material:"Mermer", size:"Doğal boyutun üstünde", place:"Chigi Şapeli, Santa Maria del Popolo, Roma",
-  img:["Daniel by Bernini.jpg",
-       "Gianlorenzo bernini, daniele e il leone, 1655-57, 01.jpg",
-       "Chigi Chapel Daniel Bernini.jpg"],
-  cap:"Habakkuk'un çapraz karşısındaki nişte; 1657'de yerine konmuştur.",
-  text:[
-    "Aslan çukurundaki peygamber, dua eden bir figür olarak değil, yukarı doğru fırlayan bir bedene dönüştürülmüştür. Diz çökmüş fakat gövde tümüyle yükseliş hâlindedir; eller birleşmiş, baş geriye atılmış, saç ve sakal alev gibi savrulmuştur.",
-    "Leipzig'deki dört hazırlık çizimi, figürün doğrudan Laokoon grubundan türetildiğini kanıtlar. Bernini antik modeli kopyalamaz; acı çeken pagan bedenini alıp kurtuluş bekleyen Hristiyan bedenine çevirir. Aynı burgu, ters yönde bir anlam üretmek üzere yeniden kullanılır.",
-    "Aslan, ayak bileğini yalarcasına eğilmiştir — tehdidin evcilleşmesi, mucizenin görsel kanıtı olarak kompozisyonun alt köşesine yerleştirilir.",
-    "Vatikan Müzeleri'nde korunan terrakotta model, Bernini'nin kil üzerinde çalışma yöntemini belgeleyen en önemli parçalardandır."
-  ],
-  vp:"Şapel girişinden; Daniel'in bakışı çapraz karşıdaki melekle ancak bu konumdan kesişir."
-},
-{
-  era:5, no:"25", date:"1656 — 1661",
-  title:"Habakkuk ve Melek",
-  it:"Abacuc e l'angelo",
-  material:"Mermer", size:"Doğal boyut", place:"Chigi Şapeli, Santa Maria del Popolo, Roma",
-  img:["Gianlorenzo bernini, Abacuc e l'angelo, 1656-1661, 01.jpg"],
-  cap:"Şapelin karşı nişindeki Daniel figürüyle bir çift oluşturur.",
-  text:[
-    "Şapelin iki karşıt nişine yerleştirilen Habakkuk ve Daniel, birbirleriyle mekânın üzerinden konuşan iki figürdür. Melek, Habakkuk'u saçından tutarak Daniel'in bulunduğu aslan çukuruna götürmek üzeredir; Habakkuk ise ters yönü, elindeki yemek sepetini işaret eder.",
-    "Bernini burada heykel grubunu tek bir kaide üzerinden çıkarır ve mekânın iki ucuna yayar. İzleyici, iki niş arasında dönmek zorundadır; anlatı, seyircinin fiziksel hareketiyle tamamlanır.",
-    "Meleğin işaret eden kolu ile Habakkuk'un karşı yöndeki kolu, şapelin çapraz eksenini görünür kılar. Kompozisyon nesnede değil, iki nesne arasındaki boşluktadır — Bernini'nin mekânsal düşünme biçiminin en saf örneklerinden biri."
-  ],
-  vp:"Şapelin ortasında durup iki niş arasında dönerek; tek bir sabit bakış açısı yapıtı eksik bırakır."
-},
-{
-  era:5, no:"26", date:"1654 — 1670",
-  title:"İmparator Konstantin'in Vizyonu",
-  it:"La visione di Costantino",
-  material:"Mermer, boyalı sıva drape", size:"Anıtsal", place:"Scala Regia girişi, Vatikan",
-  img:["Gianlorenzo bernini, costantino, 1670, 01.jpg",
-       "Gianlorenzo bernini, costantino, 1670, 00.jpg"],
-  cap:"Bazilika ile Vatikan Sarayı arasındaki geçişte konumlanır.",
-  views:[
-    {img:["Gianlorenzo bernini, costantino, 1670, 00.jpg"],
-     cap:"Genel görünüş — merdiven sahanlığından; arkadaki boyalı sıva drape duvarı bir sahne perdesine çevirir."},
-    {img:["Gianlorenzo bernini, costantino, 1670, 02.jpg"],
-     cap:"Farklı açı — şaha kalkışın kütle dağılımı ve yükün arka ayaklara aktarılması."}
-  ],
-  details:[
-    {img:["Gianlorenzo bernini, costantino, 1670, 03.jpg"],
-     cap:"Yüz — zafer değil iman anı; bakış göğe, haçın belirdiği noktaya kilitlenmiştir."}
-  ],
-  text:[
-    "Atlı heykel geleneği burada tersine çevrilir: Konstantin muzaffer bir komutan olarak değil, gökte haçı gören ve şaha kalkan atını zor tutan bir insan olarak gösterilir. Zafer değil, iman anı.",
-    "Arkadaki drape mermerden değil, boyalı sıvadandır ve heykelin arkasındaki duvarı bir sahne perdesine çevirir. Bu malzeme değişimi, Bernini'nin illüzyon araçlarını hiyerarşik olarak kullanmasının açık örneğidir: figür kalıcı malzemede, atmosfer geçici malzemede.",
-    "Konum stratejiktir. Yapıt, Scala Regia'nın başında, bazilikadan saraya geçen ziyaretçinin tam dönüş noktasında durur; dinî mekândan siyasi mekâna geçiş, Konstantin figürüyle — yani Kilise ile devletin birleşme mitiyle — işaretlenir.",
-    "Yandan gelen gizli pencere ışığı, atın ve figürün üzerine düşerek sahneyi doğal aydınlatmayla dramatize eder."
-  ],
-  vp:"Merdiven sahanlığından, yandan; cepheden bakış mümkün değildir ve bu bilinçli bir kısıtlamadır."
-},
-{
-  era:5, no:"27", date:"1667 — 1669",
-  title:"Dikenli Taç Taşıyan Melek",
-  it:"Angelo con la corona di spine",
-  material:"Mermer", size:"Doğal boyutun üstünde", place:"Sant'Andrea delle Fratte, Roma",
-  img:["Angel - Bernini - Sant'Andrea delle Fratte.JPG"],
-  cap:"Ponte Sant'Angelo için yontulmuş, 'çok güzel' bulunarak köprüye konmamıştır.",
-  text:[
-    "Bernini'nin kendi eliyle yonttuğu iki köprü meleğinden biri. Clemens IX, yapıtları hava koşullarına bırakmak istemeyip köprüye kopyalarını koydurmuş, asılları kilisede kalmıştır.",
-    "Geç üslubun bütün özellikleri buradadır: beden neredeyse tümüyle drapenin altında kaybolmuş, kumaş bağımsız bir burgu hareketine dönüşmüş, ağırlık merkezi belirsizleşmiştir. Melek durmaz, süzülür.",
-    "Yüz ifadesi acı ile şefkat arasında salınır; bakış aşağıya, elindeki dikenli tacın çevrelediği boşluğa iner. İzleyici böylece bakışı takip ederek Passion nesnesiyle yüzleşmeye yönlendirilir.",
-    "Drape kıvrımlarındaki keskin kesikler, ışığı ince şeritler hâlinde parçalar; yüzey artık kütleyi tanımlamaz, ışığı örgütler. Bernini seksen yaşına yaklaşırken mermeri neredeyse maddesizleştirmiştir."
-  ],
-  vp:null
-},
-{
-  era:5, date:"1668 — 1673",
-  title:"Gabriele Fonseca Büstü",
-  it:"Busto di Gabriele Fonseca",
-  material:"Mermer", size:"Doğal boyutun üstünde", place:"San Lorenzo in Lucina, Roma",
-  img:["Gianlorenzo bernini, busto di gabriele fonseca, 1668-73, 01.JPG",
-       "Gianlorenzo bernini, busto di gabriele fonseca, 1668-73, 02.JPG"],
-  cap:"X. Innocentius'un özel hekiminin adak portresi.",
-  views:[
-    {img:["Gianlorenzo bernini, busto di gabriele fonseca, 1668-73, 02.JPG"],
-     cap:"Yan açı — omuz ve dirseğin niş çerçevesini aşarak izleyicinin mekânına taşması."}
-  ],
-  text:[
-    "Bernini'nin portre anlayışının vardığı son nokta. Fonseca bir kaide üzerinde poz vermez; şapelin yan duvarındaki bir nişten öne doğru eğilir, ellerinde tespih sıkılı, bakışı sunaktaki İsa'ya kilitlenmiştir. Portre, bir kişiyi değil bir dua eylemini kaydeder.",
-    "Gövde nişin çerçevesini aşar. Omuz ve dirsek mimari sınırın dışına taşarak figürü izleyicinin mekânına sokar; büst artık bir nesne değil, şapelde bulunan bir varlıktır.",
-    "Yüzeydeki işleyiş neredeyse şiddetlidir: yanaklardaki çöküntüler derin oyulmuş, cüppenin kıvrımları kısa ve kesik kesik yontulmuştur. Işık yüzeyde kırılarak titreşir — geç Bernini'nin, kütleyi ışıkla parçalayan üslubu burada portre alanına taşınmıştır.",
-    "Yapıt, bir hekimin ölüm karşısındaki konumu üzerine sessiz bir yorum olarak da okunabilir; adak portresi, mesleki kimlikten arındırılmış saf bir yakarışa indirgenmiştir."
-  ],
-  vp:"Şapelin ekseninden değil, girişten yan açıyla; Fonseca'nın bakışı ancak bu konumdan sunağa doğru izlenebilir."
-},
-{
-  era:5, date:"1671 — 1674",
-  title:"Kutsanmış Ludovica Albertoni",
-  it:"Beata Ludovica Albertoni",
-  material:"Mermer", size:"Doğal boyutun üstünde", place:"Altieri Şapeli, San Francesco a Ripa, Roma",
-  img:["Beata Ludovica Albertoni - Bernini - 1674 - San Franscesco a Ripa, Rome.JPG"],
-  cap:"Yetmiş beş yaşındaki Bernini'nin son büyük dinî grubu.",
-  text:[
-    "Azize Teresa'nın yirmi yıl sonraki yankısı — ama daha sert, daha az teatral, daha içe dönük. Ludovica bir yatak üzerinde uzanır; eller göğse bastırılmış, baş geriye düşmüş, ağız aralanmıştır. Ölüm anı ile mistik vecd ayırt edilemez hâle getirilmiştir.",
-    "Yatağın örtüsü, bedenden bağımsız bir enerji alanı gibi çalışır: sayısız keskin kıvrım, kısa ve düzensiz aralıklarla ışığı parçalar ve yüzeyde titreşim yaratır. Beden dinginken kumaş sarsılmaktadır.",
-    "Bernini şapelin ışığını yeniden düzenlemiş; yanlardaki gizli pencerelerden gelen ışık figürün üzerine yandan düşer, arkadaki tablo ise loş bırakılır. Heykel, mimari kutunun içinde ışıkla yüzdürülür.",
-    "Geç dönemin tezi burada tamamlanır: konu artık bir olay değil, bir hâldir; anlatı çözülmüş, geriye yalnızca yoğunluk kalmıştır."
-  ],
-  vp:"Şapel girişinden hafif açıyla; yandan gelen ışık bu konumda drapeye maksimum gölge derinliği verir."
-},
-{
-  era:5, date:"1671 — 1684",
-  title:"XIV. Louis'nin Atlı Heykeli",
-  it:"Statua equestre di Luigi XIV",
-  material:"Mermer", size:"Anıtsal", place:"Versailles Sarayı (Orangerie); kopyası Louvre avlusunda",
-  img:["Louis XIV Marcus Curtius Versailles.jpg",
-       "Statue équestre de Louis XIV, Versailles.jpg",
-       "Bernini Louis XIV equestrian.jpg"],
-  cap:"Bernini'nin ölümünden dört yıl sonra tamamlanıp Paris'e gönderilmiştir.",
-  text:[
-    "Bernini'nin en talihsiz büyük projesi. Kral, atını bir kayalığın tepesinde şaha kaldırmış olarak gösterilir — geleneksel zafer heykellerindeki dengeli yürüyüş pozunun tam reddi. Fikir, erdem dağının zirvesine ulaşmış hükümdardır.",
-    "Kompozisyonun statik cesareti dikkat çekicidir: atın bütün yükü arka ayaklara ve kayalık kütlesine aktarılır, ön gövde tümüyle boşluktadır. Aynı ilke Dört Irmak Çeşmesi'nde ve Fil–Dikilitaş'ta da görülür; Bernini yükü daima görünür bir boşluğun üzerinden geçirmeyi tercih eder.",
-    "Fransız sarayı yapıtı beğenmemiştir. Heykel Versailles'a vardığında François Girardon tarafından yeniden yontulmuş, kral figürü Romalı kahraman Marcus Curtius'a dönüştürülmüş ve bahçenin uzak bir köşesine sürülmüştür — Barok Roma'nın retoriğiyle Fransız klasisizminin ölçülülüğü arasındaki uyuşmazlığın en somut belgesi.",
-    "Yapıt, XIV. Louis büstünün başarısıyla birlikte okunduğunda Bernini'nin Fransa deneyiminin ikili doğasını gösterir: portrede zafer, anıtsal ölçekte ret."
-  ],
-  vp:null
-},
-{
-  era:5, date:"1673 — 1674",
-  title:"Kutsal Ayin Sunağı",
-  it:"Altare del Santissimo Sacramento",
-  material:"Yaldızlı bronz, lapis lazuli, renkli mermer", size:"Şapel sunağı", place:"Aziz Petrus Bazilikası, Vatikan",
-  img:["Altare del Santissimo Sacramento - Bernini.png",
-       "Chapel of SS. Sacrament in San Crisogono by Gianlorenzo Bernini.jpg"],
-  cap:"Bernini'nin bazilikadaki son işi; yetmiş beş yaşında.",
-  text:[
-    "Elli yıl önce Baldaken ile başlayan Aziz Petrus serüveni, burada kapanır. Sunağın merkezinde, Bramante'nin Tempietto'sunu örnek alan yaldızlı bronz bir tabernakl; iki yanında diz çökmüş, tapınan iki melek bulunur.",
-    "Ölçek ve ton, gençlik yapıtının tam karşıtıdır. Baldaken yükselir, burgulanır, mekânı ele geçirir; Sunak ise sakindir, simetriktir, klasik bir merkezî plana döner. Yaşlı Bernini, kariyerini açan gösteriyi kapanışta terk eder.",
-    "Meleklerin duruşu bu farkı özetler: kanatlar açılmaz, gövdeler öne eğilir, bakışlar tabernakle iner. Hareket, izleyiciye değil nesnenin kendisine yöneliktir.",
-    "Malzeme paleti — bronzun sıcaklığı, lapis lazulinin derin mavisi, renkli mermerin damarı — Karşı-Reform'un Efkaristiya vurgusunu maddi zenginlikle görünür kılar."
-  ],
-  vp:null
-},
-{
-  era:5, no:"29", date:"1671 — 1678",
-  title:"Papa VII. Alexander'ın Mezar Anıtı",
-  it:"Monumento funebre di Papa Alessandro VII",
-  material:"Mermer, yaldızlı bronz, renkli mermer (diaspro)", size:"Anıtsal", place:"Aziz Petrus Bazilikası, Vatikan",
-  img:["Tomb of Pope Alexander VII.jpg",
-       "Monumento funebre di Alessandro VII.jpg",
-       "Roma San Pietro Alessandro VII.jpg"],
-  cap:"Bernini'nin son büyük anıtsal düzenlemesi.",
-  text:[
-    "Bir kapı üzerine mezar yapmak zorunluluğu, Bernini'nin en yaratıcı çözümlerinden birini doğurur: gerçek kapı, kompozisyonun içine mezarın girişi olarak dahil edilir ve altından çıkan iskelet, elindeki kum saatini yukarı kaldırır.",
-    "Anıtın merkezinde diz çökmüş, dua eden papa vardır — muzaffer değil, alçakgönüllü. Altında Hakikat, Merhamet, Adalet ve İhtiyat alegorileri yer alır; Hakikat'in ayağı, İngiltere'yi temsil eden bir küre üzerindeki dikene basar.",
-    "Kompozisyonun asıl malzemesi kırmızı-sarı damarlı jasper drapedir. Mermerden yontulmuş bu ağır kumaş, kapının üzerinden aşağı akar ve ölümün altından çıkışını gizlerken aynı anda vurgular. Renk, bazilikanın beyaz-altın paletinde şiddetli bir aksan oluşturur.",
-    "Yetmiş sekiz yaşındaki Bernini bu anıtta artık kendi tekniğini değil, atölyesinin kolektif kapasitesini yönetmektedir; buna karşın kavramsal kurgu — zaman, ölüm ve dua arasındaki üçlü ilişki — tümüyle onundur."
-  ],
-  vp:null
-},
-{
-  era:5, date:"1679",
-  title:"Kurtarıcı İsa Büstü",
-  it:"Busto del Salvatore",
-  material:"Mermer", size:"Doğal boyutun üstünde", place:"San Sebastiano fuori le Mura, Roma",
-  img:["Jesus of Gian Lorenzo Bernini in San Sebastiano fuori le mura (Rome).jpg",
-       "Bust of Jesus Christ by Gianlorenzo Bernini.jpg"],
-  cap:"Bernini'nin son yapıtı; İsveç Kraliçesi Christina'ya bırakılmıştır.",
-  text:[
-    "Seksen bir yaşındaki sanatçının, kendisi için yonttuğu son mermer. Hiçbir hami siparişi, hiçbir mimari çerçeve, hiçbir anlatı yoktur; yalnızca takdis eden bir el ve öne doğru eğilen bir baş.",
-    "Yetmiş yıllık üretimin bütün teatral aygıtı burada terk edilmiştir. Ne gizli ışık, ne renkli mermer, ne savrulan drape. Kumaş sakin ve geniş kıvrımlarla iner; yüzeydeki titreşim yerini düz, sürekli bir aydınlığa bırakır. Bernini, kariyeri boyunca kurduğu illüzyon makinesini son yapıtında bilinçli olarak kapatır.",
-    "Yapıtın atfı ve nüshaları uzun süre tartışılmış, San Sebastiano fuori le Mura'daki örneğin özgünlüğü üzerinde yakın dönemde geniş bir uzlaşı oluşmuştur.",
-    "Bernini vasiyetinde büstü İsveç Kraliçesi Christina'ya bırakmıştır. Bir sanatçının, bütün Roma'yı yeniden biçimlendirdikten sonra geriye tek bir yüz bırakması — katalogun kapanışı için bundan daha yerinde bir levha yoktur."
-  ],
-  vp:null
-}
-];
+/* ---------------------------------------------------------------- */
+const grid = document.getElementById("katgrid");
+const listeEl = document.getElementById("liste");
+const adEl = document.getElementById("liste-ad");
+const acEl = document.getElementById("liste-aciklama");
 
-/* ---------- render ---------- */
-const COMMONS = "https://commons.wikimedia.org/wiki/Special:FilePath/";
-const fp = (name, w) =>
-  COMMONS + encodeURIComponent(name.replace(/ /g, "_")) + "?width=" + w;
-
-function figureFor(w){
-  const fig = document.createElement("figure");
-  fig.className = "figure";
-  const img = document.createElement("img");
-  img.alt = w.title + " — " + w.it;
-  img.loading = "lazy";
-  let i = 0;
-  img.src = fp(w.img[0], 1100);
-  img.addEventListener("error", () => {
-    i++;
-    if (i < w.img.length) { img.src = fp(w.img[i], 1100); return; }
-    const box = document.createElement("div");
-    box.className = "fallback";
-    box.innerHTML = "Görsel bu oturumda yüklenemedi. " +
-      '<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?search=' +
-      encodeURIComponent("Bernini " + w.it) + '&title=Special:MediaSearch&type=image">Commons\u2019ta ara \u2192</a>';
-    img.replaceWith(box);
-  });
-  img.addEventListener("load", () => {
-    if (img.naturalHeight / img.naturalWidth > 1.15) {
-      const plaka = fig.closest(".plate");
-      if (plaka) plaka.classList.add("portrait");
-    }
-  });
-  fig.appendChild(img);
-  if (w.cap){
-    const cap = document.createElement("figcaption");
-    cap.className = "tomb";
-    cap.textContent = w.cap;
-    fig.appendChild(cap);
-  }
-  return fig;
-}
-
-function detailFigure(d, w){
-  const fig = document.createElement("figure");
-  const img = document.createElement("img");
-  img.alt = d.cap.slice(0, 60);
-  img.loading = "lazy";
-  let i = 0;
-  img.src = fp(d.img[0], w || 700);
-  img.addEventListener("error", () => {
-    i++;
-    if (i < d.img.length) { img.src = fp(d.img[i], w || 700); return; }
-    const box = document.createElement("div");
-    box.className = "fallback";
-    box.textContent = "Görsel yüklenemedi";
-    img.replaceWith(box);
-  });
-  fig.appendChild(img);
-  const cap = document.createElement("figcaption");
-  cap.className = "tomb";
-  cap.textContent = d.cap;
-  fig.appendChild(cap);
-  return fig;
-}
-
-const PORTRE = [
-  "Gianlorenzo bernini, autoritratto giovanile, 1623 circa (galleria borghese) 01.jpg",
-  "Gian Lorenzo Bernini, self-portrait, c1623.jpg",
-  "Scuola romana, ritratto di gianlorenzo bernini, 1650 ca.jpg",
-  "Bernini, Gianlorenzo - Self-portrait c. 1675-1680 - Royal Collection.jpg"
-];
-(() => {
-  const im = document.getElementById("portre");
-  if (!im) return;
-  let i = 0;
-  im.src = fp(PORTRE[0], 600);
-  im.addEventListener("error", () => {
-    i++;
-    if (i < PORTRE.length) { im.src = fp(PORTRE[i], 600); return; }
-    const f = im.parentNode;
-    if (f && f.parentNode) f.parentNode.removeChild(f);
-  });
-})();
-
-
-const platesEl = document.getElementById("plates");
-const railEl = document.getElementById("rail");
-
-let plateNo = 0;
-
-ERAS.forEach((era, ei) => {
-  const sec = document.createElement("section");
-  sec.className = "era";
-  sec.id = "donem-" + ei;
-  sec.innerHTML =
-    '<span class="era-num">' + era.num + '</span>' +
-    '<div class="years">' + era.years + '</div>' +
-    '<h3>' + era.title + '</h3>' +
-    '<p>' + era.text + '</p>';
-  platesEl.appendChild(sec);
-
-  WORKS.filter(w => w.era === ei).forEach(w => {
-    const art = document.createElement("article");
-    art.className = "plate";
-    const head = document.createElement("div");
-    head.className = "plate-head";
-    head.innerHTML =
-      '<span class="plate-no">Levha ' + String(++plateNo).padStart(2,"0") + '</span>' +
-      '<span class="plate-date">' + w.date + '</span>' +
-      '<h4>' + w.title + '<span>' + w.it + '</span></h4>';
-    art.appendChild(head);
-
-    const ana = document.createElement("div");
-    ana.className = "plate-main";
-    ana.appendChild(figureFor(w));
-    const metin = document.createElement("div");
-    ana.appendChild(metin);
-    art.appendChild(ana);
-
-    const galeri = (liste, sinif, etiket, genislik) => {
-      if (!liste || !liste.length) return;
-      const lbl = document.createElement("p");
-      lbl.className = "details-label";
-      lbl.textContent = etiket;
-      art.appendChild(lbl);
-      const grid = document.createElement("div");
-      grid.className = "gal " + sinif;
-      liste.forEach(d => grid.appendChild(detailFigure(d, genislik)));
-      art.appendChild(grid);
-    };
-    galeri(w.views, "views", w.vlabel || "Farklı Açılar", 800);
-    galeri(w.details, "details", w.dlabel || "Yakın Detaylar", 600);
-
-    const specs = document.createElement("div");
-    specs.className = "specs";
-    specs.innerHTML =
-      '<span>Malzeme <b>' + w.material + '</b></span>' +
-      '<span>Ölçü <b>' + w.size + '</b></span>' +
-      '<span>Bulunduğu yer <b>' + w.place + '</b></span>';
-    metin.appendChild(specs);
-
-    const an = document.createElement("div");
-    an.className = "analysis";
-    const col = document.createElement("div");
-    col.innerHTML = w.text.map(p => "<p>" + p + "</p>").join("");
-    an.appendChild(col);
-    const side = document.createElement("aside");
-    side.className = "viewpoint";
-    side.innerHTML = w.vp
-      ? "<b>Bakış Noktası</b>" + w.vp
-      : "<b>Katalog</b>Wittkower dizisi içinde tarihlendirme ve atıf üzerinde geniş uzlaşı bulunmaktadır.";
-    an.appendChild(side);
-    metin.appendChild(an);
-
-    platesEl.appendChild(art);
-  });
-
-  const btn = document.createElement("button");
-  btn.className = "rail-item";
-  btn.textContent = era.years.split(" — ")[0];
-  btn.dataset.target = "donem-" + ei;
-  btn.addEventListener("click", () =>
-    document.getElementById(btn.dataset.target).scrollIntoView({block:"start"}));
-  railEl.appendChild(btn);
-});
-
-/* zaman şeridi işaretleyicisi */
-const tbNav = document.getElementById("tb-nav");
-ERAS.forEach((era, ei) => {
+ICERIK.forEach((kat, i) => {
   const b = document.createElement("button");
-  b.textContent = era.num;
-  b.title = era.title;
-  b.addEventListener("click", () =>
-    document.getElementById("donem-" + ei).scrollIntoView({block:"start"}));
-  tbNav.appendChild(b);
+  b.className = "cat";
+  b.type = "button";
+  b.setAttribute("role", "tab");
+  b.setAttribute("aria-selected", "false");
+  const hazir = kat.girdiler.filter(g => g.durum === "hazir").length;
+  b.innerHTML =
+    '<span class="no">' + ["I","II","III","IV","V"][i] + '</span>' +
+    '<span class="ad">' + kat.ad + '</span>' +
+    '<span class="sayi">' + (hazir ? hazir + " çalışma" : "Yakında") + '</span>';
+  b.addEventListener("click", () => sec(i));
+  grid.appendChild(b);
 });
-const tbBtns = [...tbNav.querySelectorAll("button")];
 
-const railBtns = [...railEl.querySelectorAll(".rail-item")];
-const eraSecs = ERAS.map((_, i) => document.getElementById("donem-" + i));
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting){
-      const idx = eraSecs.indexOf(e.target);
-      railBtns.forEach((b, i) => b.classList.toggle("on", i === idx));
-      tbBtns.forEach((b, i) => b.classList.toggle("on", i === idx));
-    }
+function sec(i){
+  const kat = ICERIK[i];
+  [...grid.children].forEach((c, j) => {
+    c.classList.toggle("on", j === i);
+    c.setAttribute("aria-selected", j === i ? "true" : "false");
   });
-}, { rootMargin: "-45% 0px -50% 0px" });
-eraSecs.forEach(s => io.observe(s));
-railBtns[0].classList.add("on");
+  adEl.textContent = kat.ad;
+  acEl.textContent = kat.aciklama;
+  listeEl.innerHTML = "";
+
+  if (!kat.girdiler.length){
+    const d = document.createElement("div");
+    d.className = "bos";
+    d.textContent = "Bu başlık altında henüz yayımlanmış bir çalışma yok.";
+    listeEl.appendChild(d);
+    return;
+  }
+
+  kat.girdiler.forEach(g => {
+    const hazir = g.durum === "hazir";
+    const el = document.createElement(hazir ? "a" : "div");
+    el.className = "satir" + (hazir ? "" : " bekliyor");
+    if (hazir) el.href = g.url;
+    el.innerHTML =
+      '<span><span class="ad">' + g.ad + '</span>' +
+      (g.alt ? '<span class="alt">' + g.alt + '</span>' : '') + '</span>' +
+      '<span class="meta">' + g.meta + (hazir ? '<span class="ok">→</span>' : '') + '</span>';
+    listeEl.appendChild(el);
+  });
+
+  if (history.replaceState) history.replaceState(null, "", "#" + kat.anahtar);
+}
+
+/* adres satırındaki #sanat gibi bir işaret varsa onu aç, yoksa ilk başlığı */
+const isaret = location.hash.replace("#", "");
+const bulunan = ICERIK.findIndex(k => k.anahtar === isaret);
+sec(bulunan >= 0 ? bulunan : 0);
 </script>
 </body>
 </html>
