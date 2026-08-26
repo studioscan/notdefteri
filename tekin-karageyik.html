@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>M. Tekin Karageyik — Resimler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light only;forced-color-adjust:none;
+  --paper:#ffffff; --field:#f6f5f2; --rule:#e3e1da; --ink:#16161a; --muted:#6e6b66;
+  --accent:#003153;
+  --display:"Bodoni Moda","Didot",Georgia,serif;
+  --body:"Spectral",Georgia,"Times New Roman",serif;
+  --util:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+h1,h2,h3,h4{font-optical-sizing:none;font-variation-settings:"opsz" 28}
+html{scroll-behavior:smooth;background:var(--field);color:var(--ink);color-scheme:light only}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--field);color:var(--ink);
+  font-family:var(--body);font-weight:300;font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased}
+
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;padding:.7rem clamp(1rem,4vw,2.4rem);background:var(--paper);
+  border-bottom:1px solid var(--rule)}
+.tb-title{font-family:var(--display);font-size:14px}
+.tb-title em{font-style:italic;color:var(--accent)}
+.tb-title a{color:var(--muted);text-decoration:none;font-family:var(--util);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;margin-right:1rem}
+.tb-title a:hover{color:var(--accent)}
+
+.cover{background:var(--paper);display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(3rem,9vh,5rem) clamp(1.4rem,5vw,4rem);border-bottom:1px solid var(--rule)}
+.cover>*{max-width:var(--maxw);width:100%;margin-left:auto;margin-right:auto}
+.cover .eyebrow{font-family:var(--util);font-size:11px;font-weight:500;letter-spacing:.28em;
+  text-transform:uppercase;color:#55524d;margin-bottom:1.6rem}
+.cover h1{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,6vw,4.2rem);
+  line-height:.98;margin:0;letter-spacing:-.02em;color:var(--ink)}
+.cover h1 em{font-style:italic;display:block}
+.cover .life{font-family:var(--display);font-weight:500;font-size:clamp(1rem,2vw,1.3rem);
+  color:var(--accent);margin-top:1.2rem;letter-spacing:.05em}
+.cover .sub{margin-top:2rem;max-width:52ch;font-size:1.04rem;color:#2c2c30;
+  border-top:1px solid var(--rule);padding-top:1.4rem}
+.cover .meta{margin-top:2.2rem;font-family:var(--util);font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#55524d;font-weight:500;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem}
+
+.intro{background:var(--paper);padding:4rem clamp(1.4rem,5vw,4rem);border-bottom:1px solid var(--rule)}
+.intro-inner{max-width:720px;margin:0 auto}
+.intro h2{font-family:var(--util);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 1.6rem}
+.intro p{margin:0 0 1.3rem}
+
+.plates{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem)}
+.plate{background:var(--paper);margin:1.6rem 0 0;padding:2.4rem clamp(1.2rem,2.6vw,2.6rem);
+  border:1px solid var(--rule)}
+.plate-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.plate-no{font-family:var(--util);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:#fff;background:var(--ink);padding:.34rem .6rem}
+.plate-date{font-family:var(--display);font-size:1.1rem;color:var(--accent);letter-spacing:.04em}
+.plate h4{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.2vw,2.2rem);
+  line-height:1.14;margin:0;flex-basis:100%;letter-spacing:-.012em}
+
+.plate-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2.4rem;align-items:start}
+@media (max-width:900px){.plate-main{grid-template-columns:1fr;gap:1.6rem}}
+.figure{margin:0;text-align:center}
+.figure img{max-width:100%;height:auto;display:block;margin:0 auto;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 34px -18px rgba(0,0,0,.35)}
+.tomb{font-family:var(--util);font-size:10.5px;letter-spacing:.05em;color:#9b968d;
+  margin-top:.7rem;text-align:center}
+
+.specs{display:flex;flex-wrap:wrap;gap:.35rem 1.6rem;font-family:var(--util);font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.75rem 0;margin:0 0 1.5rem}
+.specs b{font-weight:500;color:var(--ink)}
+.analysis p{margin:0 0 1.1rem;max-width:66ch}
+.analysis p:last-child{margin-bottom:0}
+.teknik{border-top:2px solid var(--accent);padding-top:.9rem;margin-top:1.4rem;
+  font-family:var(--util);font-size:12.5px;line-height:1.6;color:#4a4a4e}
+.teknik b{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.5rem;font-weight:600}
+
+
+@media print{
+  body{background:#fff}
+  .topbar{display:none}
+  .plate{page-break-inside:avoid;border:0;padding:1.2cm 0}
+  .plate-main{grid-template-columns:1fr}
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:light only}
+  html,body{background:var(--field);color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="tb-title"><a href="atolye.html">← Atölye</a>M. Tekin <em>Karageyik</em></span>
+</nav>
+
+<header class="cover">
+  <div class="eyebrow">Resimler · Dört Suluboya</div>
+  <h1>M. Tekin <em>Karageyik</em></h1>
+  <div class="life">Kâğıt üzerine suluboya · 2019 ve 2026</div>
+  <p class="sub">Bir iç mekân, üç sahne. Müzik ve figür üzerine kurulmuş dört suluboya; aralarında yedi yıl var ve ortak bir dizi olarak değil, ayrı ayrı yapılmışlar.</p>
+  <div class="meta"><span>4 Levha</span><span>Suluboya · Kâğıt</span><span>2019 · 2026</span></div>
+</header>
+
+<section class="intro">
+  <div class="intro-inner">
+    <h2>Dört Resim Üzerine</h2>
+    <p>Bunlar bir dizi değil. Aralarında yedi yıl var ve farklı yerlerde yapılmışlar. Yine de
+      üçü aynı konuya dönüyor: sahne, çalgı, şarkı söyleyen bir figür. Dördüncüsü, en eskisi,
+      insansız bir odayı gösteriyor. İkisi arasındaki mesafeyi görmek dizi olarak bakmaktan
+      daha öğretici.</p>
+    <p>Ortak olan üç karar var. Birincisi renk kısıtı: her resimde tek bir doygun alan bulunuyor
+      ve o alan neredeyse her zaman kırmızı. Geri kalan gri, kahve ve maviye bırakılmış. İkincisi
+      yüzlerin boş bırakılması; figürler kişi olarak değil işlev olarak duruyor. Üçüncüsü
+      noktaların kullanımı: bir resimde ses, bir başkasında sahne ışığı oluyorlar.</p>
+    <p>Suluboya bağışlamayan bir malzemedir. Yanlış bir hamleyi silemezsiniz, beyazı sona
+      saklamak zorundasınız ve ıslak zeminde geçen süre saniyelerle ölçülür. Bu dörtlüde
+      ıslak ıslak üstüne çalışmayla kuru fırça işi sürekli yan yana geliyor. En görünür olduğu
+      yer birinci levhadaki oda.</p>
+  </div>
+</section>
+
+<main class="plates">
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 01</span>
+    <span class="plate-date">2019</span>
+    <h4>İki Sandalye</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="tekin-1.jpg" alt="İki Sandalye" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya · 2019</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>2019</b></span>
+      </div>
+      <div class="analysis">
+        <p>Dörtlünün tek iç mekân çalışması ve tek insansız sahnesi. Bir köşe, yuvarlak bir masa, iki sandalye ve ortada küçük bir saksı.</p>
+        <p>Boş sandalye resminin uzun bir tarihi var. Van Gogh kendi sandalyesini ve Gauguin'in koltuğunu resmettiğinde ortada kimse yoktu; nesne, orada olmayan kişinin yerine geçiyordu. Burada da benzer bir şey oluyor ama iki sandalye var, yani boşluk tekil değil karşılıklı. Kimse gelmemiş bir masa değil bu, kimsenin kalkmadığı bir masa gibi duruyor.</p>
+        <p>Mekân ışıkla ikiye bölünmüş. Sağda perdeden sızan sıcak sarı, solda ve ortada yeşile çalan soğuk gri. İki alan tam köşede karşılaşıyor ve o köşe resmin en gergin yeri. Suluboyada bunu yapmak zordur, çünkü iki ıslak alanın sınırını temiz tutmanız gerekir.</p>
+        <p>Perspektif sandalye ayaklarıyla kuruluyor. Ayaklar zemine doğru uzarken hafifçe yayılıyor ve odayı derinleştiriyor. Sandalyelerin sırtındaki koyu konturlar da bunu destekliyor; kalem izleri boyanın altından görünüyor ve bırakılmış.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Zemin ıslak kâğıda ıslak boyayla kurulmuş, lekeler birbirine akmış. Sandalyeler ise kâğıt kuruduktan sonra, kuru fırçayla üstüne çizilmiş. İki tekniğin aynı sayfada yan yana durması resmin en görünür kararı.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 02</span>
+    <span class="plate-date">2026</span>
+    <h4>Üçlü</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="tekin-2.jpg" alt="Üçlü" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya · 2026</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>2026</b></span>
+      </div>
+      <div class="analysis">
+        <p>Üç figür, üç ayrı duruş. Solda ud çalan biri oturuyor, sağda nefesli çalgı çalan biri oturuyor, ortada kırmızı elbiseli bir kadın ayakta duruyor.</p>
+        <p>Kompozisyon simetrik ama tam simetrik değil. İki oturan figür ortadakini çerçeveliyor, ancak ikisi de aynı yöne bakmıyor ve boyları eşit değil. Bu küçük kaçıklık sahneyi durağan olmaktan kurtarıyor.</p>
+        <p>Kırmızı elbise resmin tek yüksek doygunluktaki alanı. Geri kalan her şey gri, kahve ve soluk sarı. Renk burada bir vurgu aracı olarak kullanılıyor ve gözü ortaya sabitliyor. Zemine serpilen kırmızı damlalar da o kırmızıyı sayfaya yayıp yalnız bırakmıyor.</p>
+        <p>Yüzler neredeyse boş bırakılmış. Göz, burun, ağız yok denecek kadar az. Bu bir eksiklik değil tercih gibi duruyor, çünkü aynı boşluk dört resimde de tekrarlanıyor. Figürler kişi değil, işlev: çalan, söyleyen, duran.</p>
+        <p>Tartışılabilir yanı üst bölge. Gri duvar geniş bir alan kaplıyor ve üzerindeki soluk lekeler tam olarak bir şey söylemiyor. Biraz daha boş bırakılsaydı üçlünün üzerindeki basınç artardı.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Zemindeki gri, ıslak kâğıda tek seferde sürülmüş geniş bir yıkama. Kırmızı damlalar fırça vurularak, boya henüz nemliyken atılmış; bazıları yayılmış, bazıları noktada kalmış.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 03</span>
+    <span class="plate-date">2026</span>
+    <h4>Saçları Dağılan Şarkıcı</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="tekin-3.jpg" alt="Saçları Dağılan Şarkıcı" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya · 2026</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>2026</b></span>
+      </div>
+      <div class="analysis">
+        <p>Aynı konu, dört figürle ve bambaşka bir enerjiyle. Ortadaki kadın kollarını iki yana açmış, saçları başının etrafında yüzlerce renkli noktaya dağılıyor.</p>
+        <p>Dörtlünün en cesur kararı bu. Saç, boyanın taşıdığı bir kütle olmaktan çıkıp havada asılı bir bulut hâline geliyor. Noktalar hem saç hem ses. Şarkının görselleştirilmesi bu; ressam sesi resmetmenin bir yolunu aramış ve buradan çıkmış.</p>
+        <p>Aşağıda sahne kenarı kırmızı bir yay çiziyor ve üzerinde aynı noktalardan bir sıra var. Böylece yukarıdaki dağılma ile aşağıdaki düzenli dizi birbirine bağlanıyor. Resmi ayakta tutan bu iki nokta grubu.</p>
+        <p>Renk düzeni Üçlü'den daha sıcak. Gri hâlâ hâkim ama araya mavi ve turkuaz giriyor, üst köşelerde turuncu lekeler var. İkisi yan yana konduğunda aynı sahnenin gündüzü ve gecesi gibi duruyorlar.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Noktalar kuru fırçayla, boya kıvamlıyken tek tek kondurulmuş. Suluboyada bu iş sabır ister; ıslak zemine değerse nokta dağılır, çok kuru olursa kâğıda oturmaz.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 04</span>
+    <span class="plate-date">2026</span>
+    <h4>Gece Konseri</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="tekin-4.jpg" alt="Gece Konseri" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya ve guaj · 2026</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>2026</b></span>
+      </div>
+      <div class="analysis">
+        <p>Dörtlünün tek gece sahnesi ve tek kalabalık sahnesi. Sağda ve solda seyirci sıraları, ortada mikrofonun başında kırmızı elbiseli bir figür.</p>
+        <p>Burada suluboyanın saydamlığından uzaklaşılmış. Mavi zemin örtücü, ışıklar ise üzerine kalın ve opak konmuş. Bu, guaj ya da beyazla kesilmiş suluboya davranışıdır ve karanlığı kurmanın en pratik yolu.</p>
+        <p>Işıklar noktalarla anlatılıyor, tıpkı önceki resimdeki saç gibi. Ama işlev değişmiş: orada ses, burada ışık. Aynı aracın iki farklı iş için kullanılması bu dörtlünün en tutarlı yanı.</p>
+        <p>Kırmızı figür yine tek doygun alan ve yine merkezde. Dört resmin üçünde aynı çözüm tekrarlanıyor. Bu bir tercih olarak güçlü, ama bir dizi hâline geldiğinde tahmin edilebilir olma riski taşıyor. Şarkıcının kırmızı giymediği bir dördüncü sahne, tekrarı kırardı.</p>
+        <p>Sağdaki koyu figür arkası dönük duruyor ve kalabalıkla sahne arasında bir eşik oluşturuyor. Küçük bir ayrıntı ama mekânı ikiye ayıran şey o.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Zemin birkaç kat üst üste sürülerek koyulaştırılmış. Işık noktaları en son, kalın boyayla ve neredeyse kuru fırçayla konmuş; suluboyada beyazı sona saklamak zorunludur, çünkü geri dönüşü yoktur.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+
+
+</body>
+</html>

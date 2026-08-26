@@ -241,9 +241,9 @@ const ICERIK = [
       { ad:"Gian Lorenzo Bernini", alt:"Napoli 1598 — Roma 1680",
         meta:"Katalog · 45 levha", url:"bernini.html", durum:"hazir" },
       { ad:"Vincent van Gogh", alt:"Zundert 1853 — Auvers-sur-Oise 1890",
-        meta:"Katalog · 37 levha + okuma dizisi", url:"vangogh.html", durum:"hazir" },
-      { ad:"Atölye — Kendi Çalışmalarım", alt:"Kâğıt üzerine akrilik, 2022",
-        meta:"Dört resim · çözümlemeli", url:"atolye.html", durum:"hazir" }
+        meta:"Katalog · 43 levha + okuma dizisi", url:"vangogh.html", durum:"hazir" },
+      { ad:"Atölye", alt:"",
+        meta:"3 ressam · 19 levha", url:"atolye.html", durum:"hazir" }
     ]
   },
   {
@@ -304,7 +304,7 @@ function sec(i){
     if (hazir) el.href = g.url;
     el.innerHTML =
       '<span><span class="ad">' + g.ad + '</span>' +
-      (g.alt ? '<span class="alt">' + g.alt + '</span>' : '') + '</span>' +
+      (g.alt ? (g.alt ? '<span class="alt">' + g.alt + '</span>' : '') : '') + '</span>' +
       '<span class="meta">' + g.meta + (hazir ? '<span class="ok">→</span>' : '') + '</span>';
     listeEl.appendChild(el);
   });

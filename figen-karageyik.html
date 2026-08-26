@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Figen S. Karageyik — Resimler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light only;forced-color-adjust:none;
+  --paper:#ffffff; --field:#f6f5f2; --rule:#e3e1da; --ink:#16161a; --muted:#6e6b66;
+  --accent:#003153;
+  --display:"Bodoni Moda","Didot",Georgia,serif;
+  --body:"Spectral",Georgia,"Times New Roman",serif;
+  --util:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+h1,h2,h3,h4{font-optical-sizing:none;font-variation-settings:"opsz" 28}
+html{scroll-behavior:smooth;background:var(--field);color:var(--ink);color-scheme:light only}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--field);color:var(--ink);
+  font-family:var(--body);font-weight:300;font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased}
+
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;padding:.7rem clamp(1rem,4vw,2.4rem);background:var(--paper);
+  border-bottom:1px solid var(--rule)}
+.tb-title{font-family:var(--display);font-size:14px}
+.tb-title em{font-style:italic;color:var(--accent)}
+.tb-title a{color:var(--muted);text-decoration:none;font-family:var(--util);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;margin-right:1rem}
+.tb-title a:hover{color:var(--accent)}
+
+.cover{background:var(--paper);display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(3rem,9vh,5rem) clamp(1.4rem,5vw,4rem);border-bottom:1px solid var(--rule)}
+.cover>*{max-width:var(--maxw);width:100%;margin-left:auto;margin-right:auto}
+.cover .eyebrow{font-family:var(--util);font-size:11px;font-weight:500;letter-spacing:.28em;
+  text-transform:uppercase;color:#55524d;margin-bottom:1.6rem}
+.cover h1{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,6vw,4.2rem);
+  line-height:.98;margin:0;letter-spacing:-.02em;color:var(--ink)}
+.cover h1 em{font-style:italic;display:block}
+.cover .life{font-family:var(--display);font-weight:500;font-size:clamp(1rem,2vw,1.3rem);
+  color:var(--accent);margin-top:1.2rem;letter-spacing:.05em}
+.cover .sub{margin-top:2rem;max-width:52ch;font-size:1.04rem;color:#2c2c30;
+  border-top:1px solid var(--rule);padding-top:1.4rem}
+.cover .meta{margin-top:2.2rem;font-family:var(--util);font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#55524d;font-weight:500;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem}
+
+.intro{background:var(--paper);padding:4rem clamp(1.4rem,5vw,4rem);border-bottom:1px solid var(--rule)}
+.intro-inner{max-width:720px;margin:0 auto}
+.intro h2{font-family:var(--util);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 1.6rem}
+.intro p{margin:0 0 1.3rem}
+
+.plates{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem)}
+.plate{background:var(--paper);margin:1.6rem 0 0;padding:2.4rem clamp(1.2rem,2.6vw,2.6rem);
+  border:1px solid var(--rule)}
+.plate-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.plate-no{font-family:var(--util);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:#fff;background:var(--ink);padding:.34rem .6rem}
+.plate-date{font-family:var(--display);font-size:1.1rem;color:var(--accent);letter-spacing:.04em}
+.plate h4{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.2vw,2.2rem);
+  line-height:1.14;margin:0;flex-basis:100%;letter-spacing:-.012em}
+
+.plate-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2.4rem;align-items:start}
+@media (max-width:900px){.plate-main{grid-template-columns:1fr;gap:1.6rem}}
+.figure{margin:0;text-align:center}
+.figure img{max-width:100%;height:auto;display:block;margin:0 auto;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 34px -18px rgba(0,0,0,.35)}
+.tomb{font-family:var(--util);font-size:10.5px;letter-spacing:.05em;color:#9b968d;
+  margin-top:.7rem;text-align:center}
+
+.specs{display:flex;flex-wrap:wrap;gap:.35rem 1.6rem;font-family:var(--util);font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.75rem 0;margin:0 0 1.5rem}
+.specs b{font-weight:500;color:var(--ink)}
+.analysis p{margin:0 0 1.1rem;max-width:66ch}
+.analysis p:last-child{margin-bottom:0}
+.teknik{border-top:2px solid var(--accent);padding-top:.9rem;margin-top:1.4rem;
+  font-family:var(--util);font-size:12.5px;line-height:1.6;color:#4a4a4e}
+.teknik b{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.5rem;font-weight:600}
+
+
+@media print{
+  body{background:#fff}
+  .topbar{display:none}
+  .plate{page-break-inside:avoid;border:0;padding:1.2cm 0}
+  .plate-main{grid-template-columns:1fr}
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:light only}
+  html,body{background:var(--field);color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="tb-title"><a href="atolye.html">← Atölye</a>Figen S. <em>Karageyik</em></span>
+</nav>
+
+<header class="cover">
+  <div class="eyebrow">Resimler · On Bir Suluboya</div>
+  <h1>Figen S. <em>Karageyik</em></h1>
+  <div class="life">Kâğıt üzerine suluboya · 2023 — 2026</div>
+  <p class="sub">Manzara, şehir, deniz ve tek bir portre. Farklı yıllarda yapılmış on bir suluboya; ortak yanları konu değil, ıslak kâğıtla kurulan ilişki.</p>
+  <div class="meta"><span>11 Levha</span><span>Suluboya · Kâğıt</span><span>2023 — 2026</span></div>
+</header>
+
+<section class="intro">
+  <div class="intro-inner">
+    <h2>On Bir Resim Üzerine</h2>
+    <p>Suluboya bağışlamayan bir malzemedir. Yağlıboyada üstünü örtebileceğiniz bir hata burada
+      kâğıda işler ve kalır. Beyaz bir renk değil, saklanan bir alandır; en açık yerler baştan
+      planlanır ve boya oraya hiç değmez. Bu yüzden suluboyada asıl beceri neyin boyanacağında
+      değil, neyin boyanmadan bırakılacağındadır.</p>
+    <p>Bu on bir çalışmada o karar sürekli görünür durumda. Karın parlayan kenarları, bir şapkanın
+      beyazı, suyun üzerindeki ışık kırıkları, uçan kuşlar. Hiçbiri boyanmamış, hepsi bırakılmış.</p>
+    <p>Palet stratejisi de tekrar ediyor. Geniş bir alan tek renk ailesinde tutuluyor, içine tek
+      bir doygun sıcak leke konuyor. Kırmızı bir bere, turuncu bir otobüs, bir bayrak. Bu leke
+      resmin odağını taşıyor ve çıkarılırsa kompozisyon dağılıyor. En erken tarihli çalışmada da,
+      en geç tarihlide de aynı yöntem işliyor.</p>
+  </div>
+</section>
+
+<main class="plates">
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 01</span>
+    <span class="plate-date">2026</span>
+    <h4>Dere Kenarında Ev</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="figen-1.jpg" alt="Dere Kenarında Ev" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya · 2026</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>2026</b></span>
+      </div>
+      <div class="analysis">
+        <p>Onbirlik grubun teknik olarak en iddialı işi. Islak kâğıda ıslak boyayla çalışılmış geniş bir alan var ve içinde hiçbir yerde kontrol kaybedilmemiş.</p>
+        <p>Kompozisyon üç değer bandına oturuyor. Üstte açık gökyüzü, ortada mor griye çalan ağaç kütlesi, altta sarı yeşil çayır. Evin beyaz çatısı tam ortadaki koyu bandın önüne yerleştirilmiş; resmin en yüksek değeriyle en koyu alanı yan yana getirmek dikkati oraya kilitliyor. Suluboyada bu işleme karşıt değer yerleştirmesi denir ve burada ders kitabı düzeyinde uygulanmış.</p>
+        <p>Kuşlar ve dallardaki beyaz sıçramalar boyayla değil, kâğıdın kendisiyle yapılmış. Suluboyada beyaz bir renk değil, saklanan bir alandır. Bu resimde saklama işi baştan planlanmış, sonradan kurtarılmaya çalışılmamış.</p>
+        <p>Suyun yüzeyi resmin en sessiz yeri ve iyi ki öyle. Yansımalar dikey birkaç hamleyle geçiştirilmiş; ayrıntıya girilseydi üstteki zenginlikle yarışırdı.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Ağaç kütleleri ıslak zemine bırakılmış boyanın yayılmasıyla, gövdeler ise kâğıt kururken çekilmiş. İki aşama arasındaki zamanlama bu resmin asıl becerisi.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 02</span>
+    <span class="plate-date">2026</span>
+    <h4>Sabah Sokağı</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="figen-2.jpg" alt="Sabah Sokağı" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya · 2026</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>2026</b></span>
+      </div>
+      <div class="analysis">
+        <p>Ana konu ışık. Sağdaki bina cephesi sıcak okra ile boyanmış, sola düşen gölge alanı ise mor ve gri. İki alanın karşıtlığı sabahın erken saatini tarif ediyor.</p>
+        <p>Mor gölge, suluboyanın klasik çözümüdür. Gölge siyahla değil, ışığın tamamlayıcısıyla kurulur; sarı ışığın gölgesi mora kaçar. Burada bu ilke tutarlı biçimde uygulanmış ve kaldırım boyunca uzayan gölge lekeleri resmin ritmini taşıyor.</p>
+        <p>Figürler minicik ve yüzsüz. Üç dört fırça darbesiyle yapılmışlar ama duruşları doğru; biri öne eğilmiş, biri geriye kalmış. Suluboyada figür ne kadar az tarif edilirse o kadar inandırıcı olur, çünkü izleyicinin gözü eksiği kendisi tamamlar.</p>
+        <p>Üst kenardaki elektrik telleri ince kalem ya da fırça ucuyla çekilmiş. Küçük bir ayrıntı ama gökyüzünü boş bir alan olmaktan çıkarıp kentin parçası yapıyor.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Bina cephesindeki dikey akıtmalar boya henüz ıslakken kâğıt eğilerek elde edilmiş. Kontrollü bir kaza; suluboyanın kendi davranışına yer açmak bu demek.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 03</span>
+    <span class="plate-date">Tarihsiz</span>
+    <h4>Şehir Meydanı</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="figen-3.jpg" alt="Şehir Meydanı" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>Tarihsiz</b></span>
+      </div>
+      <div class="analysis">
+        <p>Tarihsiz. Grubun en kalabalık ve en şehirli sahnesi.</p>
+        <p>Renk düzeni neredeyse tek renkli. Sıcak bir kahve sarı zemin üzerinde griler ve tek bir turuncu. O turuncu otobüs resmin tamamını taşıyan öğe; kaldırılırsa kompozisyon dağılır. Bu kadar dar bir palette tek bir doygun leke ile denge kurmak cesaret ister.</p>
+        <p>Perspektif yaya geçidiyle çözülmüş. Şeritler önde geniş, arkada dar; ufuk çizgisine ihtiyaç kalmadan derinlik kuruluyor. Arkadaki kubbe ve kule sisin içinde bırakılmış, yani mekân tanınıyor ama tarif edilmiyor.</p>
+        <p>Bir zayıflık var. Sağ öndeki figürlerin yüzleri fazla doygun turuncu ve otobüsle aynı değerde. Göz ikisi arasında gidip geliyor. O yüzler bir ton kırılsaydı otobüs tek başına merkez kalırdı.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Zemin tek bir geniş yıkamayla kurulmuş ve üstüne neredeyse hiç dokunulmamış. Suluboyada en zor iş budur: bir alanı bırakabilmek.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 04</span>
+    <span class="plate-date">2026</span>
+    <h4>Pazar Sokağı</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="figen-4.jpg" alt="Pazar Sokağı" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya · 2026</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>2026</b></span>
+      </div>
+      <div class="analysis">
+        <p>Grubun en karmaşık kompozisyonu ve kalabalığı çözme biçimi öğretici.</p>
+        <p>Onlarca figür var ama hiçbiri tek tek resmedilmemiş. Ön plandakiler koyu ve keskin, ortadakiler yumuşak, arkadakiler neredeyse leke. Bu kademelenme derinliği tek başına kuruyor. Kalabalık resmetmenin yolu her kişiyi çizmek değil, netliği mesafeye göre azaltmaktır.</p>
+        <p>Sağdaki mavi tenteler tek soğuk alan ve sıcak bina cepheleriyle karşıtlık kuruyor. Turuncu fenerler o mavinin içine serpilmiş; küçük ama resmi canlandıran dokunuşlar.</p>
+        <p>Sokak zemini geniş ve açık bırakılmış. Kalabalığın altında bu boşluk olmasa resim nefes alamazdı. Üst tarafta yoğunluk, altta sükûnet; klasik bir denge.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Uzaktaki figürler zemin daha nemliyken konmuş, bu yüzden kenarları yumuşak. Öndekiler kâğıt kuruduktan sonra eklenmiş ve keskin duruyor.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 05</span>
+    <span class="plate-date">Tarihsiz</span>
+    <h4>Karlı Ormanda Geyik</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="figen-5.jpg" alt="Karlı Ormanda Geyik" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>Tarihsiz</b></span>
+      </div>
+      <div class="analysis">
+        <p>Tarihsiz. Işık kaynağının doğrudan resmin merkezine yerleştirildiği tek çalışma.</p>
+        <p>Kompozisyon bir tünel gibi kurulmuş. İki yandaki koyu mor ağaç kütleleri ortadaki sarı ışığa doğru daralıyor, dere de aynı yöne akıyor. Bakış zorunlu olarak merkeze gidiyor.</p>
+        <p>Kar beyaz boyayla değil, büyük ölçüde kâğıdın kendisiyle yapılmış. Ama üstüne opak beyaz da eklenmiş; karın parlayan kenarlarında guaj kullanımı görülüyor. Saf suluboya geleneğinde bu tartışmalı bir tercihtir, burada işe yaramış çünkü kar dokusu bunu kaldırıyor.</p>
+        <p>Geyik küçük ve sol altta. Merkeze konsaydı resim bir hayvan portresine dönerdi. Şimdi olduğu yerde ölçek veriyor ve ormanın büyüklüğünü kuruyor. Doğru karar.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Merkezdeki ışık, kâğıt ıslakken boyanın temiz suyla itilmesiyle açılmış. Kenarların yumuşaklığı bu yöntemin imzasıdır.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 06</span>
+    <span class="plate-date">Tarihsiz</span>
+    <h4>Kız Kulesi</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="figen-6.jpg" alt="Kız Kulesi" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>Tarihsiz</b></span>
+      </div>
+      <div class="analysis">
+        <p>Tarihsiz. Grubun en soğuk paletli ve en atmosferik işi.</p>
+        <p>Neredeyse tümüyle gri, mavi ve soluk mor. İçinde iki kırmızı var: kuledeki bayrak ve öndeki teknedeki bayrak. İki nokta, resmin iki ucunu birbirine bağlayan görünmez bir eksen kuruyor.</p>
+        <p>Uzaktaki siluet kasten çözünmemiş. Camiler, kubbeler, minareler tanınıyor ama hiçbiri tarif edilmiyor. Sis burada bir hava durumu değil, bir kompozisyon aracı; arka planı susturuyor ki kule ve tekne konuşabilsin.</p>
+        <p>Bir risk alınmış: kule neredeyse tam ortada. Merkezî yerleşim genelde durağanlık üretir. Burada öndeki teknenin sola kaydırılmış olması dengeyi kurtarıyor. Tekne olmasaydı resim ikiye bölünürdü.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Suyun yüzeyindeki yansımalar dikey ıslak hamlelerle, kenarlarındaki kırık beyazlar ise kuru fırçayla. Aynı alanda iki teknik.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 07</span>
+    <span class="plate-date">2024</span>
+    <h4>Sisli Limanda Tekne</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="figen-7.jpg" alt="Sisli Limanda Tekne" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya · 2024</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>2024</b></span>
+      </div>
+      <div class="analysis">
+        <p>Değer aralığının en dar tutulduğu çalışma ve tam da bu yüzden en dingin olanı.</p>
+        <p>Gökyüzü ve uzak yelkenliler neredeyse aynı tonda. Fark yalnızca birkaç ton koyulukla veriliyor. Suluboyada bu tehlikelidir; aralık daralınca resim cansızlaşabilir. Burada kurtarıcı öğe teknedeki kırmızı şerit ve turuncu şamandıralar. Üç küçük sıcak leke, bütün soğuk alanı ayakta tutuyor.</p>
+        <p>Su yüzeyi aşağı indikçe koyulaşıyor ve mavileşiyor. Bu geçiş derinlik değil, dikkat üretiyor: göz yukarıdaki sisten aşağıdaki somut suya iniyor.</p>
+        <p>Teknenin gövdesindeki yansıma dalgalı çizgilerle çözülmüş. Suluboyada yansıma resmetmenin en yaygın hatası simetrik kopyalamaktır. Burada yansıma kırılmış ve bozulmuş; doğru olan bu.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Sis, kâğıt tümüyle ıslakken sürülen tek bir gri yıkamayla kurulmuş. Yelkenliler o yıkama henüz nemliyken konmuş, o yüzden kenarları erimiş.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 08</span>
+    <span class="plate-date">2024</span>
+    <h4>Kıyıdaki Mavi Tekne</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="figen-8.jpg" alt="Kıyıdaki Mavi Tekne" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya · 2024</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>2024</b></span>
+      </div>
+      <div class="analysis">
+        <p>Yedinci levhanın karşı kutbu. Orada sis ve sessizlik vardı, burada doygun renk ve doğrudan ışık.</p>
+        <p>Tekne gövdesindeki ultramarin grubun en yüksek doygunluktaki alanı. Karşısına konan sıcak kum ve turuncu gökyüzü tamamlayıcı çifti tamamlıyor. Mavi turuncu karşıtlığı resim boyunca tekrarlanıyor: gövde ile kum, bayrak ile yelken, uzaktaki tekneler ile bulutlar.</p>
+        <p>Halatlar ve direk ipleri opak beyazla, en son aşamada çekilmiş. İnce ve kesintisiz çizgiler; suluboyada bu detay ancak kâğıt tamamen kuruduktan sonra ve tek hamlede yapılabilir.</p>
+        <p>Kum bölgesi biraz kalabalık. Serpilen lekeler dokuyu zenginleştiriyor ama teknenin altındaki gölgeyi zayıflatıyor. O gölge biraz daha koyu olsaydı tekne kuma daha sağlam otururdu.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Deniz yüzeyindeki beyaz kırıklar kuru fırçayla, kâğıdın dokusundan yararlanılarak elde edilmiş. Fırça hafif tutulup yüzeye sürtülünce boya yalnızca tümseklere değer.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 09</span>
+    <span class="plate-date">Tarihsiz</span>
+    <h4>Kış Sokağı</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="figen-9.jpg" alt="Kış Sokağı" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>Tarihsiz</b></span>
+      </div>
+      <div class="analysis">
+        <p>Tarihsiz. Kompozisyonun tümüyle bir ağaca emanet edildiği tek çalışma.</p>
+        <p>Soldaki çıplak ağaç gövdesi ve dalları resmin iskeletini kuruyor. Dallar üst kenardan girip sağa doğru uzanıyor ve sokağın derinliğini çerçeveliyor. Ağaç olmasaydı elde yalnızca bir cadde perspektifi kalırdı.</p>
+        <p>Palet neredeyse tek renkli: kahve, gri, sıcak bej. İçine serpilmiş birkaç mavi ve kırmızı nokta var. Kırmızı dur işareti tam kaçış noktasında duruyor ve gözü sokağın sonuna çekiyor. Küçük bir leke, bütün derinliği taşıyor.</p>
+        <p>Figürler yine leke hâlinde ama bu kez ayak izleri de düşünülmüş. Kaldırımdaki yansımalar ıslak zemini bildiriyor. Kış sokağının ıslaklığı hiçbir yerde tarif edilmeden anlatılmış.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Ağaç gövdesi kuru fırçayla, neredeyse boyasız denecek kadar az suyla çalışılmış. Dallardaki kesintiler bu tekniğin doğal sonucu ve düzeltilmemiş.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 10</span>
+    <span class="plate-date">2024</span>
+    <h4>Beyaz Şapkalı Kadın</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="figen-10.jpg" alt="Beyaz Şapkalı Kadın" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya · 2024</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>2024</b></span>
+      </div>
+      <div class="analysis">
+        <p>Grubun tek portresi ve teknik olarak en riskli işi. Suluboyada ten geçişleri bağışlamaz; bir kez fazla su ya da fazla boya, yüz kaybolur.</p>
+        <p>Yüz bölgesinde çalışma inanılmaz ölçülü. Yanaktaki pembe, alındaki soluk sarı ve gözaltındaki gri birbirine akıyor ama hiçbiri diğerini boğmuyor. Islak ıslak üstüne çalışmanın en zor uygulaması budur.</p>
+        <p>Şapka neredeyse tümüyle kâğıdın beyazı. Üstüne yalnızca gölgeler konmuş. Bir nesneyi boyamadan var etmek suluboyanın en özgün imkânıdır ve burada kullanılmış.</p>
+        <p>Sağdaki koyu arka plan yüzü öne itiyor. Ama sert bir sınırla bitiyor ve şapkanın kenarında biraz keskin duruyor. O geçiş yumuşatılsaydı figür mekâna daha iyi otururdu. Yine de resmin bütününü zedelemiyor.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Dudaklardaki koyu kırmızı ve gözbebekleri en son, kâğıt kuruyken konmuş. Portrede sıralama şudur: önce en açık, en sonda en koyu. Geri dönüş yok.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 11</span>
+    <span class="plate-date">2023</span>
+    <h4>Karda Yürüyüş</h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="figen-11.jpg" alt="Karda Yürüyüş" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine suluboya · 2023</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine suluboya</b></span>
+        <span>Tarih <b>2023</b></span>
+      </div>
+      <div class="analysis">
+        <p>Grubun tarihi bilinen en eski çalışması ve ötekilerden farklı bir yerde duruyor. Daha yumuşak, daha az iddialı, daha sakin.</p>
+        <p>Neredeyse tümüyle açık değerlerle çalışılmış. Karın beyazı, gökyüzünün soluk mavisi, uzaktaki sarı çalılar. Koyu tek alan yolun üzerindeki iki figür ve köpek. Bu kadar dar bir değer aralığında resim ancak o küçük koyu kütle sayesinde ayakta duruyor.</p>
+        <p>Kırmızı bere resmin tek doygun noktası. Beş milimetrelik bir leke ve tüm kompozisyonun odağı. Sonraki yıllarda bu strateji tekrarlanacak: soğuk bir alan, içinde tek bir sıcak işaret.</p>
+        <p>Yol izleri perspektifi taşıyor. Öndeki tekerlek izleri geniş, uzakta birleşiyor. Manzarada yol kullanmak kolaydır ama izleyiciyi resmin içine sokmak bu kadar doğrudan başka türlü olmuyor.</p>
+        <p>Kar bu resimde sonrakiler kadar dramatik değil. Ama tam da bu yüzden gündelik; bir olay değil, bir öğleden sonra.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Karlı yüzeyler neredeyse tümüyle boyasız. Gölgeler soluk mavi ve mor yıkamalarla, tek katmanda konmuş. Üstüne ikinci kez gidilmemiş.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+
+
+</body>
+</html>
