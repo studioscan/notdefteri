@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Vincent van Gogh — Kronolojik Katalog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Spectral:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light only;forced-color-adjust:none;
+  --paper:#ffffff; --field:#f6f5f2; --rule:#e3e1da; --ink:#16161a; --muted:#6e6b66;
+  --accent:#003153;
+  --display:"Bodoni Moda","Didot",Georgia,serif;
+  --body:"Spectral",Georgia,"Times New Roman",serif;
+  --util:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --rail:84px; --maxw:1180px;
+}
+*{box-sizing:border-box}
+h1,h2,h3,h4,h5,.cover h1,.era h3,.plate h4{
+  font-optical-sizing:none;font-variation-settings:"opsz" 28;
+}
+html{scroll-behavior:smooth;background:var(--field);color:var(--ink);color-scheme:light only}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--field);color:var(--ink);
+  font-family:var(--body);font-weight:300;font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased}
+
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;padding:.7rem clamp(1rem,4vw,2.4rem);background:var(--paper);
+  border-bottom:1px solid var(--rule)}
+.tb-title{font-family:var(--display);font-size:14px}
+.tb-title em{font-style:italic;color:var(--accent)}
+.tb-title a{color:var(--muted);text-decoration:none;font-family:var(--util);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;margin-right:1rem}
+.tb-title a:hover{color:var(--accent)}
+.tb-nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+.tb-nav button{background:none;border:0;cursor:pointer;font-family:var(--util);font-size:10.5px;
+  letter-spacing:.16em;color:var(--muted);padding:.2rem 0;transition:color .2s ease}
+.tb-nav button:hover,.tb-nav button.on{color:var(--accent)}
+.tb-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:760px){.tb-nav{display:none}}
+
+.cover{background:var(--paper);display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(3.5rem,11vh,6.5rem) clamp(1.4rem,5vw,4rem);border-bottom:1px solid var(--rule)}
+.cover>*{max-width:var(--maxw);width:100%;margin-left:auto;margin-right:auto}
+.cover .eyebrow{font-family:var(--util);font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:#55524d;margin-bottom:2.4rem}
+.cover h1{font-family:var(--display);font-weight:500;font-size:clamp(2.6rem,7vw,5rem);line-height:.94;color:var(--ink);
+  margin:0;letter-spacing:-.015em}
+.cover h1 em{font-style:italic;display:block}
+.cover .life{font-family:var(--display);font-weight:500;font-size:clamp(1.05rem,2vw,1.4rem);color:var(--accent);
+  margin-top:1.6rem;letter-spacing:.06em}
+.cover .sub{margin-top:2.6rem;max-width:48ch;font-size:1.06rem;color:#2c2c30;
+  border-top:1px solid var(--rule);padding-top:1.6rem}
+.cover .meta{margin-top:3rem;font-family:var(--util);font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#55524d;font-weight:500;display:flex;flex-wrap:wrap;gap:.6rem 2.4rem}
+
+.intro{background:var(--paper);padding:4.5rem clamp(1.4rem,5vw,4rem);border-bottom:1px solid var(--rule)}
+.intro-inner{max-width:720px;margin:0 auto}
+.intro-inner.with-portrait{max-width:980px}
+.artist-portrait{margin:0 0 2rem;float:right;width:230px;margin-left:2.4rem}
+.artist-portrait img{width:100%;display:block;background:var(--paper);
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 26px -16px rgba(0,0,0,.35)}
+.artist-portrait .tomb{text-align:left;margin-top:.7rem;font-size:10.5px;line-height:1.5}
+.intro h2{font-family:var(--util);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 2rem}
+.intro p{margin:0 0 1.5rem}
+.intro .note{font-family:var(--util);font-size:13px;line-height:1.65;color:var(--muted);
+  border-left:2px solid var(--rule);padding-left:1.2rem;margin-top:3rem;clear:both}
+@media (max-width:760px){.artist-portrait{float:none;width:180px;margin:0 auto 2rem}
+  .artist-portrait .tomb{text-align:center}}
+
+.body-wrap{display:grid;grid-template-columns:var(--rail) 1fr;align-items:start}
+.rail{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:2rem 0 2rem 1.6rem;border-right:1px solid var(--rule)}
+.rail-item{font-family:var(--util);font-size:10.5px;letter-spacing:.14em;color:#b6b2aa;padding:.42rem 0;
+  position:relative;cursor:pointer;background:none;border:0;text-align:left;transition:color .25s ease}
+.rail-item::before{content:"";position:absolute;left:-1.62rem;top:50%;width:10px;height:1px;
+  background:#dedbd3;transition:width .25s ease,background .25s ease}
+.rail-item.on{color:var(--accent)}
+.rail-item.on::before{width:20px;background:var(--accent)}
+.plates{min-width:0;max-width:var(--maxw);margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem);width:100%}
+
+.era{padding:4rem 0 1.2rem;background:var(--field)}
+.era-num{font-family:var(--display);font-size:clamp(3.5rem,9vw,6rem);line-height:1;color:#e6e3db;
+  display:block;margin-bottom:-.4rem}
+.era h3{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.3rem);margin:0 0 .8rem}
+.era .years{font-family:var(--util);font-size:11px;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:1.2rem}
+.era p{max-width:62ch;color:#45454a;margin:0}
+
+.plate{background:var(--paper);margin:1.6rem 0 0;padding:2.4rem clamp(1.2rem,2.6vw,2.6rem);
+  border:1px solid var(--rule)}
+.plate-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.plate-no{font-family:var(--util);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:#fff;background:var(--ink);padding:.34rem .6rem}
+.plate-date{font-family:var(--display);font-size:1.15rem;color:var(--accent);letter-spacing:.04em}
+.plate h4{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.12;
+  margin:0;flex-basis:100%;letter-spacing:-.012em}
+.plate h4 span{display:block;font-style:italic;font-size:.58em;color:var(--muted);margin-top:.45rem}
+.plate-yer{flex-basis:100%;font-family:var(--util);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--accent);margin-top:.6rem}
+
+.plate-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2.4rem;align-items:start}
+.plate.portrait .plate-main{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.plate .analysis{grid-template-columns:1fr;gap:1.3rem}
+.plate .figure{position:sticky;top:70px}
+@media (max-width:900px){
+  .plate-main,.plate.portrait .plate-main{grid-template-columns:1fr;gap:1.6rem}
+  .plate .figure{position:static}
+}
+
+.figure{background:var(--paper);text-align:center;margin:0}
+.figure img{max-width:100%;max-height:76vh;height:auto;display:block;margin:0 auto;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 34px -18px rgba(0,0,0,.35)}
+.plate.portrait .figure img{max-height:82vh}
+.tomb{font-family:var(--util);font-size:10.5px;letter-spacing:.05em;color:#9b968d;margin-top:.7rem;
+  text-align:center}
+
+.specs{display:flex;flex-wrap:wrap;gap:.35rem 1.6rem;font-family:var(--util);font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.75rem 0;margin:0 0 1.5rem}
+.specs b{font-weight:500;color:var(--ink)}
+
+.mektup{border-left:2px solid var(--accent);padding:.2rem 0 .2rem 1.1rem;margin:0 0 1.6rem}
+.mektup q{font-family:var(--body);font-style:italic;font-size:1.05rem;color:#2a2a2e;quotes:"“" "”"}
+.mektup cite{display:block;font-family:var(--util);font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-style:normal;margin-top:.6rem}
+
+.analysis{display:grid;grid-template-columns:1fr 220px;gap:2.2rem;align-items:start}
+.analysis p{margin:0 0 1.15rem;max-width:66ch}
+.analysis p:last-child{margin-bottom:0}
+.teknik{border-top:2px solid var(--accent);padding-top:.9rem;font-family:var(--util);font-size:12.5px;
+  line-height:1.6;color:#4a4a4e}
+.teknik b{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);
+  margin-bottom:.5rem;font-weight:600}
+@media (max-width:1000px){.analysis{grid-template-columns:1fr;gap:1.6rem}
+  .teknik{border-top:1px solid var(--rule);border-left:2px solid var(--accent);
+    border-top-color:transparent;padding:.2rem 0 .2rem 1rem}}
+
+/* ---------- fırça merceği ---------- */
+.firca{margin:2rem 0 0;border-top:1px solid var(--rule);padding-top:1.4rem}
+.firca-label{font-family:var(--util);font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 .3rem}
+.firca-yardim{font-family:var(--util);font-size:11px;color:var(--muted);margin:0 0 1rem}
+.firca-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1.2rem;align-items:start}
+@media (max-width:760px){.firca-grid{grid-template-columns:1fr}}
+.firca-map{position:relative;cursor:crosshair;touch-action:none;line-height:0;
+  border:1px solid var(--rule);background:#fafaf8;overflow:hidden;isolation:isolate}
+.firca-map img{width:100%;display:block}
+.firca-box{position:absolute;border:1.5px solid var(--accent);
+  box-shadow:0 0 0 100vmax rgba(255,255,255,.45);pointer-events:none;z-index:1}
+.firca-view{width:100%;aspect-ratio:4/3;background-repeat:no-repeat;background-color:#fafaf8;
+  border:1px solid var(--rule);image-rendering:auto}
+.firca-btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;grid-column:1/-1}
+.firca-btns button{font-family:var(--util);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  background:none;border:1px solid var(--rule);color:var(--muted);padding:.4rem .7rem;cursor:pointer;
+  transition:all .2s ease}
+.firca-btns button:hover,.firca-btns button.on{border-color:var(--accent);color:var(--accent)}
+.firca-btns .zoom{margin-left:auto;border:0;color:var(--muted)}
+
+/* ---------- okuma dizisi ---------- */
+.dizi{background:var(--paper);border-top:1px solid var(--rule);padding:4.5rem clamp(1.4rem,5vw,4rem)}
+.dizi-inner{max-width:var(--maxw);margin:0 auto}
+.dizi h2{font-family:var(--util);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 1.2rem}
+.dizi .lead{max-width:66ch;margin:0 0 1rem;color:#45454a}
+.bolum{border-top:1px solid var(--rule);padding:2.6rem 0 .6rem}
+.bolum-bas{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.7rem}
+.bolum-no{font-family:var(--display);font-size:2.4rem;line-height:1;color:#e6e3db}
+.bolum-bas h3{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,3vw,1.9rem);margin:0}
+.bolum-yil{font-family:var(--util);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--accent)}
+.bolum p.aciklama{max-width:66ch;margin:0 0 1.6rem;color:#3a3a3d}
+.kareler{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.kare{border:1px solid var(--rule);background:none;padding:0;cursor:pointer;text-align:left;
+  font:inherit;color:inherit;display:flex;flex-direction:column;transition:border-color .2s ease}
+.kare:hover{border-color:var(--accent)}
+.kare:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kare .tam{width:100%;height:190px;object-fit:contain;display:block;background:var(--paper);
+  padding:.7rem .7rem .2rem}
+.kare .etiket{font-family:var(--util);font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);padding:.55rem .8rem .35rem;display:block;border-top:1px solid var(--rule);
+  margin-top:.5rem}
+.kare .yakin{width:100%;aspect-ratio:16/9;background:#f2f1ec no-repeat;display:block;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.kare .satir{display:block;padding:.7rem .8rem .3rem}
+.kare .bilgi{min-width:0}
+.kare .ad{font-family:var(--util);font-size:11px;font-weight:500;line-height:1.35;display:block}
+.kare .yil{font-family:var(--util);font-size:10px;color:var(--muted);display:block;margin-top:.1rem}
+.kare .not{font-family:var(--body);font-style:italic;font-size:12.5px;line-height:1.5;
+  color:#4a4a4e;padding:0 .8rem .9rem;margin:0}
+.dizi-durum{font-family:var(--util);font-size:12.5px;color:var(--muted);padding:1.5rem 0}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(246,245,242,.97);display:none;overflow:auto;
+  padding:clamp(1rem,4vw,3rem)}
+.modal.acik{display:block}
+.modal-inner{max-width:1100px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);
+  padding:clamp(1.2rem,3vw,2.4rem)}
+.modal-kapat{float:right;background:none;border:1px solid var(--rule);cursor:pointer;
+  font-family:var(--util);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);padding:.4rem .8rem}
+.modal-kapat:hover{border-color:var(--accent);color:var(--accent)}
+.modal h3{font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,3vw,2rem);margin:0 0 .3rem}
+.modal .alt{font-family:var(--util);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 1.4rem}
+.modal .firca{border-top:0;padding-top:0}
+
+/* ---------- otoportre galerisi ---------- */
+.oto{background:var(--paper);border-top:1px solid var(--rule);padding:4.5rem clamp(1.4rem,5vw,4rem)}
+.oto-inner{max-width:var(--maxw);margin:0 auto}
+.oto h2{font-family:var(--util);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 1.2rem}
+.oto .lead{max-width:66ch;margin:0 0 2.6rem;color:#2c2c30}
+.oto-donem{font-family:var(--display);font-size:1.35rem;color:var(--accent);
+  margin:2.6rem 0 1rem;border-bottom:1px solid var(--rule);padding-bottom:.45rem}
+.oto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.8rem}
+.oto-kart{display:flex;flex-direction:column}
+.oto-kart img{width:100%;height:300px;object-fit:contain;background:var(--paper);display:block;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 26px -18px rgba(0,0,0,.35)}
+.oto-kart .ad{font-family:var(--util);font-size:11.5px;font-weight:500;margin-top:.8rem;display:block}
+.oto-kart .kur{font-family:var(--util);font-size:10.5px;color:var(--muted);display:block;margin-top:.15rem}
+.oto-kart .palet{display:flex;gap:3px;margin-top:.6rem}
+.oto-kart .palet i{width:22px;height:9px;display:block;border:1px solid rgba(0,0,0,.08)}
+.oto-kart p{font-family:var(--body);font-size:13.5px;line-height:1.62;color:#3a3a3d;margin:.7rem 0 0}
+@media (max-width:760px){.oto-kart img{height:240px}}
+
+.colophon{background:var(--paper);margin-top:3rem;padding:4rem clamp(1.4rem,5vw,4rem);
+  border-top:1px solid var(--rule)}
+.colophon-inner{max-width:720px;margin:0 auto;font-family:var(--util);font-size:13px;line-height:1.75;
+  color:var(--muted)}
+.colophon h5{font-family:var(--util);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 1.4rem;font-weight:600}
+.colophon a{color:var(--ink)}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .body-wrap{grid-template-columns:1fr}
+  .rail{display:none}
+  .plate{margin:1.4rem 0 0;padding:1.8rem 1.2rem}
+}
+@media print{
+  body{background:#fff}
+  .rail,.cover .meta,.topbar,.firca{display:none}
+  .plate{page-break-inside:avoid;break-inside:avoid;border:0;margin:0;padding:1.2cm 0}
+  .body-wrap,.plate.portrait .plate-main{grid-template-columns:1fr}
+  .figure img{max-height:14cm;box-shadow:none}
+}
+
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:light only}
+  html,body{background:var(--field);color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="tb-title"><a href="index.html">← Not Defteri</a>Vincent van <em>Gogh</em></span>
+  <span class="tb-nav" id="tb-nav"></span>
+</nav>
+
+<header class="cover">
+  <div class="eyebrow">Kronolojik Katalog · Küratöryel Seçki</div>
+  <h1>Vincent van<em>Gogh</em></h1>
+  <div class="life">Zundert 1853 — Auvers-sur-Oise 1890</div>
+  <p class="sub">On yıllık bir resim hayatından kırk üç çözümlü levha, ve yetmiş yapıttan alınmış yakın çekimlerle kurulmuş dokuz bölümlük bir okuma dizisi. Her levhanın altında biçimsel çözümleme, Theo'ya yazılmış mektuplardan alıntılar otuz beş otoportrelik bir palet tarihi ve Auvers'ın yetmiş gününe ayrılmış genişletilmiş bir bölüm.</p>
+  <div class="meta">
+    <span>43 Çözümlü Levha</span><span>9 Bölümlük Okuma Dizisi</span><span>Otoportre Galerisi</span><span>Mektuplardan Alıntılarla</span>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="intro-inner with-portrait">
+    <figure class="artist-portrait">
+      <img id="portre" alt="Vincent van Gogh otoportresi">
+      <figcaption class="tomb">Otoportre, 1889. Musée d'Orsay, Paris.</figcaption>
+    </figure>
+    <div class="intro-text">
+      <h2>Küratörün Notu</h2>
+      <p>Van Gogh on yıl resim yaptı ve geride 860'ın üzerinde yağlıboya bıraktı. Bu katalogda o külliyatın ivmesini gösteren kırk üç durak ayrıntılı olarak çözümleniyor; sayfa sonundaki okuma dizisi ise fırça darbesinin on yıllık dönüşümünü yetmiş yapıt üzerinden izliyor. Yol şudur: Hollanda'nın toprak renklerinden Arles'ın sarısına, oradan Saint-Rémy'nin burgulu göğüne ve Auvers'ın yarılmış tarlalarına.</p>
+      <p>Seçkinin omurgası üç eksende kurulur. Birincisi <b>renk</b>: Nuenen'de neredeyse tek renkli olan palet, Paris'te Empresyonizm ve Japon baskılarıyla temas edince patlar, Arles'ta tamamlayıcı renk çiftlerinin sistemli kullanımına dönüşür. İkincisi <b>fırça darbesi</b>: başlangıçta biçimi tanımlayan hamle, giderek biçimden bağımsızlaşır ve resmin yüzeyinde kendi başına bir enerji alanı hâline gelir. Üçüncüsü <b>mektuplar</b>: Van Gogh, kardeşi Theo'ya yazdığı yaklaşık 650 mektupta ne yaptığını neredeyse gün gün anlatır. Sanat tarihinde bu ölçüde belgelenmiş ikinci bir üretim yoktur.</p>
+      <p>Her levhada ilgili mektuptan bir cümle yer alıyor. Bunlar süs değil, kanıt: rengin neden o renk olduğunu, hangi etkiyi hedeflediğini çoğu zaman ressamın kendisi açıklamıştır. Alıntılar Hollandaca ve Fransızca özgün metinlerden Türkçeye kısaltılarak aktarıldı; mektup numaraları Van Gogh Museum'un standart numaralandırmasına göredir.</p>
+      <p>Katalog üç bölümden oluşur. <b>Levhalar</b> kronolojik omurgadır; her yapıtın künyesi, Theo'ya yazılmış bir mektuptan alıntı ve biçimsel çözümleme içerir. <b>Otoportreler</b> bölümü aynı yüzün on yıl boyunca nasıl değiştiğini değil, paletin nasıl değiştiğini izler. Van Gogh'un renk tarihi en iyi orada okunur. <b>Okuma dizisi</b> ise fırça darbesinin biçimden nasıl koptuğunu yakın çekimlerle anlatır. Auvers bölümü, yetmiş günde yetmişten fazla tablo üretilen o son döneme ayrılmış on üç levhayla katalogun en yoğun kısmıdır.</p>
+    </div>
+  </div>
+</section>
+
+<div class="body-wrap">
+  <nav class="rail" id="rail" aria-label="Dönem seçimi"></nav>
+  <main class="plates" id="plates"></main>
+</div>
+
+<section class="oto" id="otoportreler">
+  <div class="oto-inner">
+    <h2>Otoportreler — Bir Paletin Tarihi</h2>
+    <p class="lead">Van Gogh otuz beşin üzerinde otoportre yaptı ve bunların neredeyse tamamı iki yıla, 1886–1889 arasına sıkışır. Sebep kısmen maddidir: model tutacak parası yoktu. Ama sonuç, sanat tarihinde eşi az bulunan bir belgedir. Aynı yüz, aynı elden, palet değişirken otuz beş kez. Aşağıdaki dizi kronolojiktir ve her kartın altında o tablonun hâkim renk ailesi şeritler hâlinde verilmiştir. Nuenen'in kahverengisinden Paris'in ayrık vuruşuna, oradan Saint-Rémy'nin mavi-yeşil burgusuna geçiş, yüzden çok fonda okunur.</p>
+    <div id="oto-liste"></div>
+  </div>
+</section>
+
+<section class="dizi" id="dizi">
+  <div class="dizi-inner">
+    <h2>Okuma Dizisi — Fırça Darbesinin On Yılı</h2>
+    <p class="lead">Bu bölüm bir liste değil, bir okuma. Van Gogh'un on yılı boyunca fırça darbesi üç aşamadan geçer: önce biçimi tarif eder, sonra rengi taşır, en sonunda ikisinden de kopup kendi başına bir kuvvet olur. Aşağıdaki dokuz bölümde, her tablodan tek bir yakın çekim alınmış ve arka arkaya dizilmiştir. Ekranı yukarıdan aşağı okuyun; dönüşüm kelimelerle değil, boyanın kendisiyle anlatılıyor. Herhangi bir kareye tıklarsanız o tablo mercekle açılır ve istediğiniz noktaya gidebilirsiniz.</p>
+    <div id="dizi-liste"></div>
+  </div>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Eser inceleme">
+  <div class="modal-inner">
+    <button class="modal-kapat" id="modal-kapat" type="button">Kapat ✕</button>
+    <h3 id="modal-ad"></h3>
+    <p class="alt" id="modal-alt"></p>
+    <div id="modal-govde"></div>
+  </div>
+</div>
+
+<footer class="colophon">
+  <div class="colophon-inner">
+    <h5>Kolofon</h5>
+    <p>Otoportre galerisindeki renk şeritleri, o tablonun hâkim renk ailesini temsil eden yaklaşık değerlerdir; ölçüm değil okuma kolaylığı için konmuştur. Kartlar kronolojiktir ve Van Gogh'un bilinen otoportrelerinin bir bölümünü kapsar.</p>
+    <p>Mektup alıntıları: <em>Vincent van Gogh. The Letters</em>, Van Gogh Museum / Huygens ING dijital edisyonu (vangoghletters.org). Numaralandırma bu edisyona göredir; Türkçeleştirme ve kısaltmalar bu kataloğa aittir.</p>
+    <p>Başlıca kaynakça: Jan Hulsker, <em>The Complete Van Gogh</em> (1980); Ronald Pickvance, <em>Van Gogh in Arles</em> (1984) ve <em>Van Gogh in Saint-Rémy and Auvers</em> (1986); Steven Naifeh &amp; Gregory White Smith, <em>Van Gogh: The Life</em> (2011); Van Gogh Museum koleksiyon kayıtları. F ve JH numaraları Faille ve Hulsker kataloglarına aittir.</p>
+  </div>
+</footer>
+
+<script>
+const ERAS = [
+  { num:"I", years:"1885 — 1886", title:"Nuenen ve Antwerpen",
+    text:"Toprak renkleriyle çalışılan, ışığı içeriden değil dışarıdan alan bir dönem. Van Gogh köylüyü idealize etmeden, elin ve yüzün deformasyonuyla birlikte resmeder; palet kahverengi, zeytin yeşili ve kirli beyazla sınırlıdır." },
+  { num:"II", years:"1886 — 1888", title:"Paris",
+    text:"Theo'nun yanına taşınma, iki yıl içinde paleti tümüyle değiştirir. Empresyonizm, Neo-Empresyonizm ve Japon ağaç baskıları arka arkaya sindirilir; fırça darbesi kısalır, renk saflaşır, kontur kaybolur." },
+  { num:"III", years:"1888 — 1889", title:"Arles",
+    text:"Güneyin ışığı altında geçen on beş ay, külliyatın en yoğun ve en üretken dönemidir. Tamamlayıcı renk çiftleri sistemli biçimde kullanılır, sarı bir program rengine dönüşür; Gauguin'le kurulan ve çöken ortak atölye hayali bu dönemi kapatır." },
+  { num:"IV", years:"1889 — 1890", title:"Saint-Rémy",
+    text:"Saint-Paul-de-Mausole'de gönüllü olarak kaldığı yıl. Kompozisyonlar burgulanır, fırça darbesi biçimi taşımaktan çıkıp kendi başına bir akıntıya dönüşür. Doğa artık gözlemlenen değil, içeriden yaşanan bir güçtür." },
+  { num:"V", years:"1890", title:"Auvers-sur-Oise",
+    text:"Yetmiş gün, yetmişten fazla tablo. Format yatay ve gergindir; ufuk yükselir, gökyüzü basınç uygular. Bu dönemin resimleri bir sona doğru koşan değil, olağanüstü bir hızla çalışan bir ressamın işleridir." }
+];
+
+const PORTRE = [
+  "Vincent van Gogh - Self-Portrait - Google Art Project (454045).jpg",
+  "Vincent van Gogh - Self-portrait with grey felt hat - Google Art Project.jpg"
+];
+
+/* -------------------------------------------------------------------
+   img   : Commons dosya adayları (sırayla denenir)
+   mektup: {m:"alıntı", k:"kaynak"}
+   odak  : fırça merceği hazır noktaları {ad, x, y, k}  (x,y = %; k = büyütme)
+--------------------------------------------------------------------*/
+const WORKS = [
+{era:0, date:"Nisan 1885", title:"Patates Yiyenler", it:"De aardappeleters", en:"The Potato Eaters",
+ kat:"F82 · JH764", mal:"Tuval üzerine yağlıboya", olcu:"82 × 114 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent Van Gogh - The Potato Eaters - Google Art Project (5776925).jpg",
+      "Vincent van Gogh - The potato eaters - Google Art Project (3096267).jpg",
+      "Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg"],
+ mektup:{m:"Bu insanların, lambanın ışığında patates yiyen ellerinin, toprağı kazan eller olduğu görülsün istedim.", k:"Theo'ya, Nuenen, Nisan 1885 · mektup 497"},
+ text:["Van Gogh'un ilk büyük kompozisyonu. Kendi ölçütüne göre de sınavı: Nuenen'de iki yıl köylü portresi çalıştıktan sonra hepsini tek tuvalde toplamayı denedi.",
+  "Beş kişi, tek bir petrol lambası. Işık kaynağı resmin içinde duruyor ve her yüzeyi kendi mesafesine göre biçimlendiriyor. Yakındaki eller sarıya kaçıyor, uzaktaki duvar kahverengiye gömülüyor.",
+  "Palet kasten kirli. Van Gogh Theo'ya yazarken tozlu patates rengi diyor buna. Kahverengi, zeytin yeşili ve gri arasındaki o dar aralık güzel değil, doğru olmak istiyor. Renk burada bir estetik seçim sayılmaz, bir iddiadır.",
+  "Asıl konu ellerdir. Eklemleri şişkin, orantısız büyük, anatomik olarak abartılmış. Bunu bir kusur diye savunmadı, gereklilik saydı. Akademik doğruluk yerine emeğin izini seçmesi, bütün kariyerinin ahlaki temelini kuruyor.",
+  "Bugün resme bakınca ilk göze çarpan şey karanlığı. Ama bu karanlık kötü aydınlatmadan gelmiyor. Van Gogh o odaya gerçekten girdi, akşam yemeklerinde oturdu ve gördüğünü boyadı."],
+ teknik:"Koyu zemin üzerine katman katman çalışılmış. Işık alan yerlerde boya kalınlaşıyor, gölgede incelip zemini gösteriyor. Yüzeyin genel matlığı, dört yıl sonraki Arles tuvallerinin yanında ölçü veriyor.",
+ odak:[{ad:"Eller",x:44,y:62,k:5},{ad:"Lamba",x:52,y:22,k:4.5},{ad:"Yüzler",x:26,y:40,k:5}]},
+
+{era:0, date:"1885", title:"Beyaz Başlıklı Köylü Kadın Portresi", it:"Kop van een vrouw met witte muts", en:"Head of a Woman with White Cap",
+ kat:"F146 · JH745", mal:"Tuval üzerine yağlıboya", olcu:"43 × 34 cm", yer:"Van Gogh Museum, Amsterdam",
+
+ img:["Vincent van Gogh - Head of a woman - Google Art Project.jpg","Vincent van Gogh - Head of a peasant - Google Art ProjectFXD.jpg"],
+ mektup:{m:"Kırk baş resmetmek istiyorum, hepsi köylü; bunlar benim çıraklığım olacak.", k:"Theo'ya, Nuenen, 1884-85 kışı · mektup 469"},
+ text:["Patates Yiyenler'e hazırlık olarak yapılan onlarca portreden biri. Van Gogh bu seride kişi resmetmiyor, tip çalışıyor. Amaç kişiyi tanıtmak değildi, bir sınıfın yüzünü kavramaktı.",
+  "Işık tek yönden ve keskin bir açıyla geliyor, yüzün yarısını gölgede bırakıyor. Beyaz başlık bu karanlıkta tek yüksek değer. Kompozisyonun bütün dengesi o parlaklığa asılı duruyor.",
+  "Fırça hâlâ biçimin emrinde. Yanak boyunca eğrilen darbeler hacmi döndürüyor, kumaşın kıvrımını kumaş gibi anlatıyor. Paris'ten sonra bu ilişki tersine dönecek ve darbe biçimden özerkleşecek. Şimdilik itaatkâr."],
+ teknik:"Ten geçişleri ıslak boya üzerine ıslak boyayla kurulmuş, kısa ve karışık darbelerle. Başlığın beyazı ise tek katmanda ve kalın.",
+ odak:[{ad:"Başlık",x:50,y:20,k:4},{ad:"Gözler",x:48,y:42,k:5}]},
+
+{era:0, date:"Ekim 1885", title:"Açık İncil ile Natürmort", it:"Stilleven met bijbel", en:"Still Life with Bible",
+ kat:"F117 · JH946", mal:"Tuval üzerine yağlıboya", olcu:"65 × 78 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - Still life with Bible - Google Art Project.jpg"],
+ mektup:{m:"Bunu tek oturuşta, bir günde yaptım.", k:"Theo'ya, Nuenen, Ekim 1885 · mektup 535"},
+ text:["Babasının ölümünden aylar sonra yapıldı ve katalogun en açık otobiyografik yapıtı sayılır.",
+  "Büyük aile İncili açık duruyor. Sayfa Yeşaya 53, yani acı çeken kul bölümü. Hemen yanında, sönmüş bir mumun dibinde Zola'nın La joie de vivre romanı var. Sarı kapaklı, ucuz, yıpranmış.",
+  "İki kitap iki dünya. Babanın otoritesi ve oğlun seçtiği çağdaş edebiyat. Ölçü farkı polemiğin kendisi: İncil devasa ve açık, roman küçük ve elden düşme. Van Gogh kavgayı tartışmıyor, masaya diziyor.",
+  "Tek günde bitirdiğini yazıyor ve boyanın hızı bunu doğruluyor. Sarı ile mor arasındaki karşıtlık burada ilk kez ciddi biçimde deneniyor. Arles'ta sistemleşecek şeyin taslağı bu tuvalde duruyor."],
+ teknik:"Sayfaların beyazı kalın impastoyla sürülmüş, ışığı fiziksel yükseklikle taşıyor. Zemin ise ince ve hızlı.",
+ odak:[{ad:"Roman",x:76,y:72,k:5},{ad:"Mum",x:22,y:38,k:5},{ad:"Sayfalar",x:50,y:56,k:4}]},
+
+{era:0, date:"Ocak 1886", title:"Sigara İçen İskelet", it:"Kop van een skelet met brandende sigaret", en:"Head of a Skeleton with a Burning Cigarette",
+ kat:"F212 · JH999", mal:"Tuval üzerine yağlıboya", olcu:"32 × 25 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - Head of a skeleton with a burning cigarette - Google Art Project.jpg"],
+ mektup:{m:"Akademide anatomi çiziyorum, ama bu bana pahalıya mal oluyor — yine de öğreniyorum.", k:"Theo'ya, Antwerpen, Ocak 1886 · mektup 552"},
+ text:["Antwerpen Akademisi'ndeki anatomi derslerinden çıkmış bir şaka. Öğrenci iskeletine bir sigara yerleştirilmiş, siyah zemin üzerinde afiş gibi kurgulanmış.",
+  "Hem vanitas geleneğine hem akademik eğitime aynı anda gönderme yapıyor. Van Gogh'un mizahının belgelenmiş az sayıdaki örneğinden biri. Kariyerin geri kalanının ağırlığı düşünülünce bu küçük tuval şaşırtıcı derecede hafif duruyor.",
+  "Teknik açıdan dönüm noktası sayılmaz. Ama zemin ile figür arasındaki sert değer karşıtlığı, Paris'te öğreneceği düz renk alanı mantığını önceliyor."],
+ teknik:"Siyah zemin ince, kemik yapısı kalın ve kuru fırçayla. Sigara dumanı tek bir sürtme hareketiyle bırakılmış.",
+ odak:[{ad:"Sigara",x:44,y:64,k:5}]},
+
+{era:1, date:"1887", title:"Gri Keçe Şapkalı Otoportre", it:"Zelfportret met grijze vilthoed", en:"Self-Portrait with a Grey Felt Hat",
+ kat:"F344 · JH1353", mal:"Karton üzerine yağlıboya", olcu:"44 × 37 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - Self-portrait with grey felt hat - Google Art Project.jpg"],
+ mektup:{m:"Model tutacak param yok; bu yüzden kendi yüzümü çalışıyorum.", k:"Kız kardeşi Wil'e, Paris, 1887 · mektup W1"},
+ text:["Paris'te yapılan otuzdan fazla otoportreden biri ve Neo-Empresyonist tekniğin en açık uygulandığı örnek.",
+  "Zemine dikkat edin. Yüzün etrafında merkezden dışa doğru yayılan kısa çizgilerle örülmüş. Bu çizgiler hiçbir şeyi tarif etmiyor, sadece ritim kuruyor. Van Gogh'un fonu ilk kez bu kadar açıkça bağımsız bir alan olarak ele alışı.",
+  "Renk artık paletle karışmıyor, tuvalde yan yana konuyor. Turuncu ile mavi, sarı ile mor hem yüzde hem zeminde tekrarlanıyor ve birleştirme işi göze bırakılıyor. Seurat'nın kuramı Van Gogh'un elinde metodik bir noktalamadan çok gergin, yönlü bir dokuya dönüşmüş.",
+  "Bakış izleyiciyi buluyor ama davet etmiyor. Paris otoportreleri sonraki yılların kriz belgelerinden farklıdır: bunlar öncelikle teknik denemelerdir. Kendini model olarak kullanması da romantik bir tercih değil, para meselesiydi."],
+ teknik:"Zemindeki ışınsal darbelerle yanaktaki kısa, yön değiştiren darbeleri karşılaştırın. Aynı fırça, iki ayrı iş yapıyor.",
+ odak:[{ad:"Zemin dokusu",x:14,y:24,k:6},{ad:"Yüz",x:52,y:48,k:5},{ad:"Sakal",x:50,y:70,k:6}]},
+
+{era:1, date:"1887", title:"Çiçek Açan Erik Ağacı (Hiroshige'den)", it:"Bloeiende pruimenboomgaard (naar Hiroshige)", en:"Flowering Plum Orchard (after Hiroshige)",
+ kat:"F371 · JH1296", mal:"Tuval üzerine yağlıboya", olcu:"55 × 46 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - Bloeiende pruimenboomgaard- naar Hiroshige - Google Art Project.jpg","Vincent van Gogh - Flowering plum orchard (after Hiroshige) - Google Art Project.jpg"],
+ mektup:{m:"Japon sanatını inceleyerek daha neşeli ve daha mutlu oluyoruz.", k:"Theo'ya, Arles, Eylül 1888 · mektup 686"},
+ text:["Hiroshige'nin bir ağaç baskısından doğrudan kopya. Ama kopya demek haksızlık olur, çünkü neredeyse hiçbir şey aynı kalmamış.",
+  "Van Gogh kenarlara, anlamını bilmediği Japonca karakterler eklemiş. Kırmızı çerçeve tümüyle onun icadı. Yeşili turuncuya, griyi kırmızıya çevirmiş. Elinde bir alıştırma değil, bir çeviri denemesi var.",
+  "Japon baskısının ona öğrettiği şey burada bir arada duruyor: keskin kesilmiş kompozisyon, konturlu düz renk alanları, derinliği perspektifle değil üst üste binmeyle kurma. Bu üçü Arles manzaralarının iskeletini oluşturacak.",
+  "Çiçekler düz kırmızı zeminin üstüne tek tek kondurulmuş beyaz noktalar. Ara ton yok. Bir yıl sonra Provence'ın meyve bahçelerinde aynı yöntemi açık havada uygulayacak."],
+ teknik:"Gövde konturları koyu ve kesintisiz. Çiçekler ise kalın, noktasal vuruşlarla yüzeyin üstüne oturtulmuş.",
+ odak:[{ad:"Çiçekler",x:34,y:30,k:6},{ad:"Kenar yazısı",x:8,y:50,k:5}]},
+
+{era:1, date:"1887 sonbaharı", title:"Père Tanguy Portresi", it:"Portret van père Tanguy", en:"Portrait of Pere Tanguy",
+ kat:"F363 · JH1351", mal:"Tuval üzerine yağlıboya", olcu:"92 × 75 cm", yer:"Musée Rodin, Paris",
+ img:["Vincent van Gogh - Portrait of Pere Tanguy 1887-8.JPG",
+      "Van Gogh - Portrait of Pere Tanguy 1887-8.JPG"],
+ mektup:{m:"Tanguy'nin dükkânında boya karşılığı resim bırakıyoruz; adam bize inanıyor.", k:"Theo'ya, Paris dönemi notlarından"},
+ text:["Julien Tanguy boya satıcısıydı ve parası olmayan ressamlara malzeme verip karşılığında tablo kabul ediyordu. Van Gogh onu bir azize gibi resmetmiş: tam cepheden, elleri kucağında, simetrik.",
+  "Arka plan duvar değil. Altı Japon baskısından oluşan bir kolaj. Portre böylece iki katmanlı oluyor: önde Batılı bir emekçi, arkada Doğu'nun düz renk dünyası. O fon aynı zamanda Van Gogh'un o yıl neye baktığının envanteri.",
+  "İki ayrı boya rejimi tek tuvalde çarpışıyor. Fondaki baskılar ince, düz, dokusuz. Ceket ve şapka kalın, yönlü darbelerle. Bir yüzey resmediliyor, öteki inşa ediliyor.",
+  "Figürün kütlesi mavi ceketle sabitlenirken fon sıcak sarı ve kırmızılarla titreşiyor. Portrenin dinginliği ile arkaplanın hareketi arasındaki gerilim, kompozisyonun asıl konusu."],
+ teknik:"Ceketin mavisinde fırçanın yön değiştirdiği yerlere bakın. Aynı renk, üç ayrı dokuda tekrarlanıyor.",
+ odak:[{ad:"Japon baskıları",x:20,y:20,k:5},{ad:"Eller",x:50,y:78,k:5},{ad:"Yüz",x:50,y:26,k:5}]},
+
+{era:1, date:"Ocak-Şubat 1887", title:"Le Tambourin'de Agostina Segatori", it:"In het café: Agostina Segatori in Le Tambourin", en:"Agostina Segatori in the Cafe du Tambourin",
+ kat:"F370 · JH1208", mal:"Tuval üzerine yağlıboya", olcu:"56 × 47 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - In the café - Agostina Segatori in Le Tambourin - Google Art Project.jpg","Agostina Segatori Sitting in the Cafe du Tambourin.jpg"],
+ mektup:{m:"Tambourin'de bir sergi düzenledim; Japon baskılarımı astım.", k:"Theo'ya, Paris, 1887"},
+ text:["Boulevard de Clichy'deki kafenin sahibi Agostina Segatori, tef biçimli masalardan birinde tek başına oturuyor. Van Gogh bir dönem ona yakındı.",
+  "Konu Degas ve Manet'nin kafe sahnelerinden geliyor ama duygu bambaşka. Figür merkezden kaydırılmış, masalar kompozisyonu çaprazlama kesiyor. Boşluk kasten bırakılmış. Yalnızlık ifadeyle değil yerleşimle anlatılıyor.",
+  "Palet Paris'in ara tonlarında: soluk pembe, kirli mavi, gri. Van Gogh henüz Arles'ın saf renklerine geçmemiş. Ten hâlâ modellenmiş, ama arka plan çoktan ayrık vuruşlara geçmiş. İkisi aynı tuvalde yan yana duruyor ve geçiş dönemini tam olarak bu gerilim tanımlıyor."],
+ teknik:"Zemin geniş ve düz sürülmüş. Kürk yaka ile şapka ise kısa, karışık yönlü darbelerle canlandırılmış.",
+ odak:[{ad:"Yüz",x:44,y:34,k:5},{ad:"Masa",x:70,y:66,k:5}]},
+
+{era:2, date:"Mayıs 1888", title:"Langlois Köprüsü", it:"De brug van Langlois", en:"The Langlois Bridge at Arles",
+ kat:"F397 · JH1368", mal:"Tuval üzerine yağlıboya", olcu:"49,5 × 64 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - The Langlois Bridge at Arles with Women Washing - Google Art Project.jpg"],
+ mektup:{m:"Burada doğa öyle olağanüstü güzel ki; gökyüzü inanılmaz bir mavi, güneş soluk kükürt rengi.", k:"Theo'ya, Arles, Mart 1888 · mektup 590"},
+ text:["Arles'a varışından haftalar sonra yapıldı ve güneyin ilk büyük keşfi sayılır. Köprüyü dört kez resmedecek, her seferinde su biraz daha maviye kayacak.",
+  "Kompozisyonda Hollanda anısı var. Kanal, açılır köprü, çamaşır yıkayan kadınlar. Ama renk artık kuzeyli değil: gökyüzü kobalt, toprak turuncu, su yeşil. Van Gogh Theo'ya kendi Japonya'sını bulduğunu yazıyor.",
+  "Köprünün karşı ağırlıkları ve ahşap dikmeleri resmin geometrik iskeletini kuruyor. Manzara serbest, mimari kesin. Arles'ın ilk aylarındaki o dinginlik büyük ölçüde bu ikisinin uyumundan geliyor."],
+ teknik:"Su yüzeyi kısa, yatay, birbirine bindirilmiş darbelerle. Gökyüzü ise geniş ve düz. İkisinin sınırında fırçanın ritmi tamamen değişiyor.",
+ odak:[{ad:"Su yansıması",x:30,y:78,k:5},{ad:"Köprü mekanizması",x:56,y:34,k:5}]},
+
+{era:2, date:"Haziran 1888", title:"Hasat (La Crau Ovası)", it:"De oogst", en:"The Harvest La Crau",
+ kat:"F412 · JH1440", mal:"Tuval üzerine yağlıboya", olcu:"73 × 92 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - De oogst - Google Art Project.jpg"],
+ mektup:{m:"Bu manzara beni Hollanda'nın düz tarlaları kadar sakinleştiriyor, ama rengi bambaşka.", k:"Theo'ya, Arles, Haziran 1888"},
+ text:["Van Gogh kendi ölçütüne göre Arles döneminin en iyi manzarası sayıyordu bunu. Haklıydı da.",
+  "Ufuk çizgisi yukarı alınmış, gökyüzüne dar bir şerit kalmış. Resmin neredeyse tamamı toprak ve ekin. Derinlik perspektifle değil, renk katmanlarının üst üste dizilmesiyle kuruluyor. Japon baskısı mantığı, düz bir ovaya uygulanmış.",
+  "Sarının onlarca tonu tek tuvalde deneniyor: krom sarısı, hardal, saman, kavrulmuş turuncu. Arabası, çitleri, saman yığınlarıyla ova bir harita gibi açılıyor ama hiçbir kaçış noktası yok. Uzaktaki mavi tepeler bütün o sıcaklığın karşı ağırlığı."],
+ teknik:"Ön plandaki ekin kısa ve dik darbelerle, uzaktaki tarlalar geniş ve düz. Yakından uzağa gidildikçe darbe boyu kısalıyor.",
+ odak:[{ad:"Ön plan ekin",x:30,y:82,k:6},{ad:"At arabası",x:44,y:52,k:6},{ad:"Uzak tepeler",x:60,y:20,k:5}]},
+
+{era:2, date:"Ağustos 1888", title:"Ayçiçekleri", it:"Zonnebloemen", en:"Sunflowers",
+ kat:"F454 · JH1562", mal:"Tuval üzerine yağlıboya", olcu:"92 × 73 cm", yer:"National Gallery, Londra",
+ img:["Vincent Willem van Gogh, Dutch - Sunflowers - Google Art Project.jpg",
+      "Vincent van Gogh - Sunflowers - VGM F458.jpg"],
+ mektup:{m:"Gauguin'in odasını süslemek için ayçiçeklerinden başka bir şey yapmıyorum, bir tür kilise camı gibi.", k:"Theo'ya, Arles, Ağustos 1888 · mektup 666"},
+ text:["Sarı Ev'de Gauguin'i beklerken, onun odasını süslemek için yapıldı. Van Gogh bu diziye kilise camı diyor.",
+  "Tek renk ailesi üzerine kurulu bir deneme: sarı zemin, sarı vazo, sarı çiçek. Tamamlayıcı karşıtlık yok, ton içi ayrım var. Bunu yapmak karşıtlık kurmaktan çok daha zordur.",
+  "On beş çiçek üç ayrı evrede gösteriliyor: tomurcuk, tam açık, tohuma kaçmış. Natürmort böylece zamanı içeren bir kompozisyona dönüşüyor. Vanitas geleneği modern bir dille yeniden kuruluyor ve kimse ölüm sembolü koymak zorunda kalmıyor.",
+  "İmza vazonun üzerindeki sarı bandın içinde. Van Gogh yalnızca beğendiği tabloları imzalardı. Bu diziyi kendi başarısı saydığı belgelidir."],
+ teknik:"Taç yaprakları tüpten çıkar çıkmaz, neredeyse hiç inceltilmeden sürülmüş. Tohum diskleri kalın ve dairesel hareketlerle örülü.",
+ odak:[{ad:"Tohum diski",x:46,y:34,k:7},{ad:"Kurumuş çiçek",x:76,y:44,k:6},{ad:"İmza",x:40,y:82,k:6},{ad:"Vazo çizgisi",x:48,y:74,k:5}]},
+
+{era:2, date:"Eylül 1888", title:"Gece Kafe Terası", it:"Caféterras bij nacht", en:"Cafe Terrace at Night",
+ kat:"F467 · JH1580", mal:"Tuval üzerine yağlıboya", olcu:"80,7 × 65,3 cm", yer:"Kröller-Müller Museum, Otterlo",
+ img:["Van Gogh - Terrace of a Café at Night (Place du Forum) 1888.jpg","Van Gogh - Terrasse des Caféhauses am Abend.jpeg"],
+ mektup:{m:"Siyah kullanmadan bir gece resmi yapmak beni çok eğlendiriyor.", k:"Kız kardeşi Wil'e, Arles, Eylül 1888 · mektup 678"},
+ text:["Van Gogh'un gece resimleri programının açılışı. Kız kardeşine yazarken siyah kullanmadan bir gece resmi yapmanın kendisini eğlendirdiğini söylüyor.",
+  "Bu cümle teknik bir manifesto aslında. Karanlık siyahla değil, koyu mavi ve mora yaklaşan saf renklerle kurulacak. Deneyin sonucu ortada: resimde tek bir siyah alan yok ama gece var.",
+  "İki ışık rejimi karşı karşıya. Terasın gaz lambası sarısı ve gökyüzünün yıldızlı mavisi. Aralarındaki sınırı kaldırımın turuncu dili çiziyor.",
+  "Perspektif keskin ama zorlanmış. Kaldırım taşları sizi içeri çekiyor, sokak karanlığa doğru daralıyor. Van Gogh sehpasını Place du Forum'un köşesine kurmuş ve doğrudan gece, açık havada çalışmış."],
+ teknik:"Gökyüzündeki yıldızlar kalın beyaz ve sarı noktalar hâlinde. Tente ise düz ve ince. Her yıldızın ayrı bir boya yığını olduğu yakından bakınca görülüyor.",
+ odak:[{ad:"Yıldızlar",x:56,y:14,k:6},{ad:"Tente ışığı",x:32,y:36,k:5},{ad:"Kaldırım",x:40,y:82,k:5}]},
+
+{era:2, date:"Eylül 1888", title:"Gece Kafe", it:"Het nachtcafé", en:"The Night Cafe",
+ kat:"F463 · JH1575", mal:"Tuval üzerine yağlıboya", olcu:"72,4 × 92,1 cm", yer:"Yale University Art Gallery, New Haven",
+ img:["Vincent Willem van Gogh - The Night Café.jpg","Vincent van Gogh - The Night Cafe.jpg"],
+ mektup:{m:"Kırmızı ve yeşille insanın korkunç tutkularını anlatmaya çalıştım.", k:"Theo'ya, Arles, Eylül 1888 · mektup 676"},
+ text:["Katalogun en açık sözlü renk kuramı uygulaması. Van Gogh kırmızı ve yeşille insanın korkunç tutkularını anlatmaya çalıştığını yazıyor.",
+  "Bu iki rengi birbirini yok eden değil, birbirini rahatsız eden bir çift olarak kullanıyor. Mekân bu yüzden hoş değil, sıkıntılı. Uzun bakınca gözünüz yorulur ve bu kasıtlıdır.",
+  "Bilardo masası merkeze konmuş ama tam merkeze değil. Zemin izleyiciye doğru dikleşiyor. Perspektif bilinçli olarak bozulmuş, ayakta durmayı zorlaştıran bir eğim var.",
+  "Dört gaz lambası etraflarında sarı turuncu haleler oluşturuyor. Resmin tek yumuşak öğesi bunlar ve mekânın sertliğini daha da belirgin kılıyorlar. Van Gogh burayı insanın kendini mahvedebileceği bir yer diye tarif ediyor."],
+ teknik:"Zemin geniş süpürme darbeleriyle, lamba haleleri eşmerkezli halkalar hâlinde. Kırmızı duvarda fırçanın yön değiştirdiği yerlere bakın.",
+ odak:[{ad:"Lamba halesi",x:36,y:22,k:6},{ad:"Bilardo masası",x:48,y:60,k:5},{ad:"Zemin",x:24,y:84,k:5}]},
+
+{era:2, date:"Eylül 1888", title:"Rhône Üzerinde Yıldızlı Gece", it:"Sterrennacht boven de Rhône", en:"Starry Night Over the Rhone",
+ kat:"F474 · JH1592", mal:"Tuval üzerine yağlıboya", olcu:"72,5 × 92 cm", yer:"Musée d'Orsay, Paris",
+ img:["Starry Night Over the Rhone.jpg",
+      "Vincent van Gogh - Starry Night - Google Art Project.jpg"],
+ mektup:{m:"Yıldızlı gökyüzünü nihayet resmettim, gazın ışığı suda yansıyordu.", k:"Theo'ya, Arles, Eylül 1888"},
+ text:["Saint-Rémy'deki ünlü Yıldızlı Gece'den bir yıl önce yapıldı ve gözleme çok daha bağlı.",
+  "Büyük Ayı takımyıldızı tanınabilir biçimde duruyor. Gökyüzü henüz burgulanmamış. Van Gogh gördüğünü resmediyor, henüz yorumlamıyor.",
+  "Kompozisyon üç yatay banda ayrılıyor: gökyüzü, karşı kıyının gaz lambaları, suyun içindeki yansımalar. Yansımalar dikey sarı sütunlar hâlinde iniyor ve iki bandı birbirine dikiyor.",
+  "Ön plandaki çift ölçek veriyor ve resmi manzaradan sahneye çeviriyor. Van Gogh gece resmini romantik bir yalnızlık teması olarak değil, teknik bir renk problemi olarak ele alıyor. Ama insanı da dışarıda bırakmıyor."],
+ teknik:"Su yüzeyi kısa, yatay, birbirine bindirilmiş darbelerle. Yıldızlar ise noktasal impasto. Geçişi gökyüzü ile su sınırında izleyin.",
+ odak:[{ad:"Yıldızlar",x:30,y:16,k:6},{ad:"Su yansıması",x:44,y:66,k:6},{ad:"Çift",x:78,y:84,k:5}]},
+
+{era:2, date:"Ekim 1888", title:"Arles'ta Yatak Odası", it:"De slaapkamer", en:"The Bedroom",
+ kat:"F482 · JH1608", mal:"Tuval üzerine yağlıboya", olcu:"72 × 90 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - De slaapkamer - Google Art Project.jpg",
+      "Vincent van Gogh - The Bedroom - Google Art Project.jpg"],
+ mektup:{m:"Burada rengin her şeyi yapması gerekiyor; sadeliğiyle dinlenmeyi anlatmalı.", k:"Theo'ya, Arles, Ekim 1888 · mektup 705"},
+ text:["Van Gogh'un mektuplarında en ayrıntılı açıkladığı tablo. Amacı açık: renk yoluyla mutlak dinlenme duygusu vermek.",
+  "Bunun için gölgeyi neredeyse tamamen kaldırmış. Her nesnenin kendi düz rengi var. Odada hiçbir yerde modelleme yok, sadece renk alanları ve konturlar.",
+  "Perspektif odanın gerçek geometrisini izlemiyor. Sağ duvar keskin bir açıyla kaçıyor, zemin yükseliyor, mobilyalar hafifçe eğriliyor. Bunlar hata değil. Oda ölçülen değil, yaşanan mekân olarak resmedilmiş.",
+  "Nesneler çifter çifter dizili: iki yastık, iki sandalye, iki kapı. Yalnız yaşayan bir adamın odasında bu ikilikler, Gauguin'in gelişine hazırlanan Sarı Ev'in beklentisini taşıyor."],
+ teknik:"Renk alanları geniş ve konturlu, boya nispeten düz sürülmüş. Kırmızı yorgan ile mavi duvarın birleştiği kenarda kontur kalınlığını görebilirsiniz.",
+ odak:[{ad:"Yatak başı",x:66,y:44,k:5},{ad:"Sandalye",x:22,y:66,k:5},{ad:"Duvardaki resimler",x:60,y:20,k:5}]},
+
+{era:2, date:"Kasım 1888", title:"Van Gogh'un Sandalyesi", it:"Van Goghs stoel", en:"Van Gogh's Chair",
+ kat:"F498 · JH1635", mal:"Tuval üzerine yağlıboya", olcu:"91,8 × 73 cm", yer:"National Gallery, Londra",
+ img:[
+"Vincent van Gogh - Van Gogh's Chair - Google Art Project.jpg"],
+ mektup:{m:"Boş sandalye, orada olmayan biri demektir.", k:"Arles dönemi notlarından"},
+ text:["Boş bir sandalye, üzerinde pipo ve tütün kesesi. Van Gogh'un kendi portresi yerine geçen bir nesne portresi.",
+  "Gauguin'in koyu, süslü koltuğuyla çift oluşturuyor ve malzeme farkı programın kendisi. Burada kaba tahta, hasır oturak, gündüz ışığı. Ötekinde koltuk, kitaplar, mum. İki sandalye iki sanat anlayışı demek ve aralarındaki uyuşmazlık aralık ayındaki kopuşu önceliyor.",
+  "Zeminin kırmızı turuncu karolarıyla sandalyenin sarısı arasındaki karşıtlık resmi neredeyse tek bir renk problemine indirgiyor. Nesnenin sıradanlığı bu yoğunlukla dengeleniyor."],
+ teknik:"Hasır oturak, örgüyü izleyen kısa çapraz darbelerle dokunmuş. Zemin ise geniş ve düz. Merceği olsaydı oturakta gezdirirdim.",
+ odak:[{ad:"Hasır örgü",x:48,y:52,k:7},{ad:"Pipo",x:50,y:48,k:6},{ad:"Zemin karosu",x:20,y:82,k:5}]},
+
+{era:2, date:"Kasım 1888", title:"Gauguin'in Koltuğu", it:"De stoel van Gauguin", en:"Gauguin's Chair", sabit:"Vincent van Gogh - De stoel van Gauguin - Google Art Project.jpg",
+ kat:"F499 · JH1636", mal:"Tuval üzerine yağlıboya", olcu:"90,5 × 72,5 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - De stoel van Gauguin - Google Art Project.jpg"],
+ mektup:{m:"Gauguin'in koltuğunu da yaptım; kırmızı ve yeşil, gece etkisi.", k:"Theo'ya, Arles, Kasım 1888"},
+ text:["Çiftin ikinci yarısı ve karşıtlığın kanıtı. Aynı motif, bu kez geceye ve yapay ışığa taşınmış.",
+  "Koltuğun üzerinde iki kitap ve yanan bir mum var. Kitap Gauguin'in hayalgücüne dayalı sanat anlayışına gönderme, mum ise hem ışık kaynağı hem geçicilik işareti.",
+  "Van Gogh iki tabloyu birlikte sergilemeyi düşünmüştü. Çift olarak okununca ortaya çıkan şey bir kavga değil, iki yöntemin dürüst bir karşılaştırması."],
+ teknik:"Halının deseni kısa ve dolambaçlı darbelerle, mum alevi tek bir kalın vuruşla. Yeşil duvarda fırçanın yönü sürekli değişiyor.",
+ odak:[{ad:"Mum",x:64,y:30,k:6},{ad:"Kitaplar",x:48,y:46,k:6},{ad:"Halı deseni",x:26,y:80,k:6}]},
+
+{era:3, date:"Şubat 1890", title:"L'Arlésienne (Madame Ginoux)",
+ it:"L'Arlésienne", en:"A Arlesiana",
+ sabit:"Van Gogh - A Arlesiana.jpg",
+ yer:"Museu de Arte de São Paulo (MASP)",
+ kat:"F543 · JH1892", mal:"Tuval üzerine yağlıboya", olcu:"65 × 54 cm",
+ img:["Van Gogh - A Arlesiana.jpg"],
+ mektup:{m:"Gauguin'in Arles'ta yaptığı karakalem çalışmadan yola çıkıyorum; bu bir sentez, benim katkım renk.", k:"Theo'ya, Saint-Rémy, Şubat 1890"},
+ text:["Bu tablonun bir öncesi var. Gauguin, Arles'ta 1888 sonbaharında Marie Ginoux'nun karakalem bir eskizini yapmıştı. Van Gogh o kâğıdı Saint-Rémy'ye götürdü ve bir buçuk yıl sonra, hastanedeyken beş ayrı yağlıboyaya çevirdi. Bu onlardan biri.",
+  "Yani karşınızda modelden değil, bir çizimden yapılmış bir portre var. Van Gogh mektupta bunu sentez diye adlandırıyor ve katkısının renk olduğunu söylüyor. Gauguin çizgiyi verdi, o rengi koydu.",
+  "Zemin pembe. Düz bir pembe değil, çapraz paralel darbelerle dokunmuş bir pembe. Masa yeşil, giysi siyaha yakın koyu mavi, yaka kirli beyaz. Dört büyük renk alanı ve aralarında hiç ara ton yok. Arles'ta öğrendiği düz alan mantığı burada en sade hâlinde.",
+  "Masadaki iki kitap dikkat ister. Dickens'in Christmas Books'u ve Harriet Beecher Stowe'un Uncle Tom's Cabin'i. Van Gogh ikisini de defalarca okumuştu ve ikisi de yoksulluk ile insanlık üzerine kitaplardır. Madame Ginoux'nun önüne kendi kütüphanesini koymuş sayılır.",
+  "Yüz Met'teki 1888 versiyonundan daha yorgun. Elin çeneye dayanması aynı ama ifade sertleşmiş. Aradan geçen bir buçuk yılda Van Gogh iki kez krize girdi. Portrenin melankolisi modelin değil, ressamın."],
+ teknik:"Zemindeki çapraz paralel darbelere bakın: pembe tek renk değil, üst üste binmiş iki üç ton. Giysi ise geniş ve neredeyse düz sürülmüş. Aynı tuvalde iki ayrı hız.",
+ odak:[{ad:"Yüz",x:44,y:34,k:5},{ad:"El",x:52,y:66,k:5},{ad:"Kitaplar",x:76,y:74,k:5}]},
+
+{era:2, date:"Ağustos 1888", title:"Postacı Joseph Roulin", it:"Portret van Joseph Roulin", en:"Portrait of Joseph Roulin postman",
+ kat:"F432 · JH1522", mal:"Tuval üzerine yağlıboya", olcu:"81,2 × 65,3 cm", yer:"Museum of Fine Arts, Boston",
+ img:["Vincent van Gogh - Portrait of Joseph Roulin - Google Art Project.jpg"],
+ mektup:{m:"Roulin ateşli bir cumhuriyetçi; sakalı Sokrates'inkine benziyor.", k:"Theo'ya, Arles, Ağustos 1888"},
+ text:["Van Gogh'un Arles'taki en yakın dostu ve tek düzenli modeli. Postacı üniformasıyla, cepheden, iki elini masaya koymuş oturuyor. Duruş resmî fotoğraf geleneğini bilerek taklit ediyor.",
+  "Mavi üniforma ile sarı yeşil zemin arasındaki karşıtlık portreyi sabitliyor. Şapkadaki POSTES yazısı kimliği doğrudan resmin içine yazıyor. Van Gogh figürün toplumsal yerini gizlemiyor, ilan ediyor.",
+  "Sakal resmin en çok çalışılmış bölgesi. Kıvrım kıvrım, birbirine dolanan darbeler. Van Gogh onu Sokrates'e benzetiyor ve portre böylece bir tip incelemesinden çıkıp saygı jestine dönüşüyor."],
+ teknik:"Sakal ve saç uzun, birbirine dolanan darbelerle. Üniforma düz ve geniş. Aynı elden çıkan iki ayrı hız.",
+ odak:[{ad:"Sakal",x:50,y:56,k:6},{ad:"Şapka yazısı",x:48,y:18,k:6},{ad:"Eller",x:52,y:88,k:5}]},
+
+{era:2, date:"Eylül 1888", title:"Eugène Boch Portresi (Şair)",
+ it:"Eugène Boch (De dichter)", en:"Eugene Boch", yer:"Musée d'Orsay, Paris",
+ kat:"F462 · JH1574", mal:"Tuval üzerine yağlıboya", olcu:"60 × 45 cm",
+ img:["Vincent van Gogh - Eugene Boch - Google Art Project.jpg"],
+ mektup:{m:"Başın arkasına, sıradan bir duvar yerine sonsuzluğu resmediyorum — en zengin, en yoğun maviden basit bir fon.", k:"Theo'ya, Arles, Eylül 1888 · mektup 673"},
+ text:["Belçikalı ressam Eugène Boch, Arles'ta Van Gogh'un birkaç haftalığına yakınlaştığı meslektaşıydı. Portre bir kişiyi değil bir tipi resmediyor: mektupta ona şair diyor.",
+  "Alıntı katalogun en açık teknik beyanı. Başın arkasına sıradan bir duvar yerine sonsuzluğu resmettiğini yazıyor. Fon bir mekân değil, bir kavram. Sonsuzluk mümkün olan en yoğun ultramarinle karşılanıyor.",
+  "Sarı turuncu saç ile mavi fon arasındaki karşıtlık Arles renk sisteminin doruğu. Yüz neredeyse maskeleşiyor, ten tonları abartılarak turuncuya çekiliyor. Çünkü mesele benzerlik değil parlaklık.",
+  "Van Gogh bu portreyi Sarı Ev'de kendi yatak odasına astı. Yatak Odası tablosunda duvarda görünen portrelerden biri odur."],
+ teknik:"Fon tek yönde, geniş ve düz. Saç ve sakal kısa, birbirini kesen vuruşlarla. İkisinin sınırı yüz hattında.",
+ odak:[{ad:"Fon mavisi",x:80,y:20,k:7},{ad:"Saç",x:48,y:20,k:7},{ad:"Gözler",x:48,y:40,k:6}]},
+{era:2, date:"Ocak 1889", title:"Sargılı Kulakla Otoportre", it:"Zelfportret met verbonden oor", en:"Self-Portrait with Bandaged Ear",
+ kat:"F527 · JH1657", mal:"Tuval üzerine yağlıboya", olcu:"60 × 49 cm", yer:"Courtauld Gallery, Londra",
+ img:["Vincent van Gogh - Self-Portrait with Bandaged Ear 1889 - Google Art Project.jpg"],
+ mektup:{m:"Sağlığım yerine geliyor; çalışıyorum ve bu bana iyi geliyor.", k:"Theo'ya, Arles, Ocak 1889 · mektup 736"},
+ text:["Aralık 1888 krizinden birkaç hafta sonra yapıldı. Katalogun en doğrudan belgesel yapıtı.",
+  "Van Gogh kendini sargıyla, kürk şapkayla ve paltoyla, çalışma odasında gösteriyor. Arkada iki nesne var: bir şövale ve bir Japon baskısı. İkisi de mesajın parçası. Çalışmaya devam ediyorum ve estetik programım değişmedi demek istiyor. Portre bir acı beyanı değil, bir süreklilik beyanı.",
+  "Renk düzeni soğuğu sıcaktan ayırıyor. Sağda turuncu kırmızı duvar, solda yeşil palto ve mavi. Yüz tam bu sınırda duruyor. Sargı ise resmin en yüksek değerli alanı, gözünüz oraya gitmeden edemiyor."],
+ teknik:"Palto ve şapka kalın, kısa darbelerle. Duvar dikey uzun hamlelerle. Sargının beyazı neredeyse pürüzsüz ve çevresindeki dokuyla tam karşıtlık kuruyor.",
+ odak:[{ad:"Sargı",x:38,y:52,k:6},{ad:"Japon baskısı",x:74,y:26,k:5},{ad:"Gözler",x:46,y:36,k:6}]},
+
+{era:2, date:"Ocak 1889", title:"La Berceuse (Augustine Roulin)", it:"La berceuse", en:"Madame Roulin Rocking the Cradle La Berceuse",
+ kat:"F508 · JH1671", mal:"Tuval üzerine yağlıboya", olcu:"92,7 × 73,8 cm", yer:"Art Institute of Chicago",
+ img:["Vincent van Gogh - La Berceuse (Portrait of Madame Roulin) - Google Art Project.jpg"],
+ mektup:{m:"Denizcilerin kamarasına asılacak, onlara ninni söylenmiş gibi hissettirecek bir resim istedim.", k:"Theo'ya, Arles, Ocak 1889"},
+ text:["Postacının eşi Augustine Roulin, elinde bir beşiğin ipini tutarak oturuyor. Beşik resmin dışında. Başlık hem ninni söyleyen hem sallayan anlamına geliyor.",
+  "Van Gogh bu kompozisyonu beş kez tekrarladı ve bir üçlü pano ortasında, iki Ayçiçekleri arasında sergilenmesini önerdi. Amaç dinsel değil ama dinsel yapıyı ödünç alan bir teselli düzeneği. Denizcilerin kamarasına asılsın istiyordu.",
+  "Arka plandaki çiçekli duvar kâğıdı figürü sarıyor ve düzlemselleştiriyor. Kırmızı yeşil karşıtlığı burada Gece Kafe'deki gerilimin tersine çevrilmiş hâli. Aynı çift, bu kez yatıştırmak için kullanılıyor."],
+ teknik:"Duvar kâğıdı desenleri ince fırçayla, düz zemin üzerine tek tek konmuş. Giysi ise geniş ve düz. Desenin ritmi resmin en dikkat isteyen yeri.",
+ odak:[{ad:"Duvar deseni",x:20,y:24,k:6},{ad:"Eller ve ip",x:50,y:78,k:5},{ad:"Yüz",x:48,y:30,k:5}]},
+
+{era:2, date:"Mayıs 1888", title:"Süsenlerle Arles Manzarası",
+ it:"Gezicht op Arles met irissen", en:"View of Arles with Irises", yer:"Van Gogh Museum, Amsterdam",
+ kat:"F409 · JH1416", mal:"Tuval üzerine yağlıboya", olcu:"54 × 65 cm",
+ img:["Vincent van Gogh - View of Arles - Google Art Project.jpg"],
+ mektup:{m:"Burada doğa öyle güzel ki; kırlar mavi süsenlerle dolu.", k:"Theo'ya, Arles, Mayıs 1888"},
+ text:["Arles'ın ilk baharı. Kentin kuzeyindeki tarlalardan, alçak bir noktadan bakılmış.",
+  "Ön planı bir hendek boyunca açmış mavi süsenler kaplıyor. Arkada sarı karahindiba, onun ötesinde kentin silueti: kule, çatılar, fabrika bacası. Üç renk bandı üst üste biniyor ve derinlik bu dizilişten doğuyor.",
+  "Süsenler tuvalin alt kenarından kesilerek giriyor, yani siz de hendeğin içindesiniz. Kent uzakta, neredeyse ulaşılmaz bir şerit hâlinde kalıyor.",
+  "Mavi ile sarı arasındaki karşıtlık burada manzara ölçeğinde deneniyor. Aynı yıl Ayçiçekleri ve Gece Kafe Terası'nda sistemleşecek programın saha çalışması bu tuval."],
+ teknik:"Süsenler kısa ve dik vuruşlarla, karahindiba yatay ve geniş, kent silueti ince ve düz. Üç ayrı fırça ritmi tek tuvalde.",
+ odak:[{ad:"Süsenler",x:30,y:82,k:7},{ad:"Karahindiba",x:50,y:60,k:6},{ad:"Kent silueti",x:60,y:38,k:6}]},
+{era:3, date:"Haziran 1889", title:"Yıldızlı Gece", it:"De sterrennacht", en:"The Starry Night",
+ kat:"F612 · JH1731", mal:"Tuval üzerine yağlıboya", olcu:"73,7 × 92,1 cm", yer:"Museum of Modern Art, New York",
+ img:["Van Gogh - Starry Night - Google Art Project.jpg",
+      "Van Gogh - Starry Night.jpg",
+      "VanGogh-starry night ballance1.jpg"],
+ mektup:{m:"Bu sabah, gün doğmadan çok önce, pencereden uzun süre kırları seyrettim; sabah yıldızından başka bir şey yoktu.", k:"Theo'ya, Saint-Rémy, Haziran 1889 · mektup 777"},
+ text:["Katalogun en çok bilinen tablosu ve Van Gogh'un gözlemden en çok saptığı resim.",
+  "Manzara akıl hastanesinin doğuya bakan penceresinden görülene dayanıyor. Ama köy ve kilise kulesi hayali, Hollanda anısı. Yani gördüğü şeyin üstüne hatırladığı şeyi koymuş.",
+  "Gökyüzü artık arka plan değil, kompozisyonun ana kütlesi. On bir yıldız, hilal ve iki büyük burgu tuvalin üst üçte ikisini kaplıyor. Sarmalların yönü birbirine karşıt. Gökyüzü bu yüzden akmıyor, kaynıyor.",
+  "Servi, yeri göğe bağlayan tek dikey. Akdeniz'de mezarlık ağacıdır ama Van Gogh onu alev gibi yukarı çekmiş. Altta köy duruyor, üstte gökyüzü kaynıyor. Resmi ayakta tutan şey bu ikisi arasındaki gerilim.",
+  "Bir de şunu bilmek gerek: Van Gogh bu tabloyu başarısızlık saydı ve mektuplarında ondan kuşkuyla söz etti. Yıldızlı Gece'nin sonradan kazandığı merkezî konum, ressamın kendi hiyerarşisiyle örtüşmüyor."],
+ teknik:"Gökyüzündeki her burgu, boyanın tüpten neredeyse doğrudan sürülmesiyle oluşmuş kabartma bir kanal. Serviye ve aya yakından bakarsanız impastonun yüksekliğinin kendi gölgesini ürettiğini görürsünüz.",
+ odak:[{ad:"Büyük burgu",x:44,y:30,k:7},{ad:"Ay",x:84,y:20,k:6},{ad:"Servi",x:14,y:52,k:6},{ad:"Köy ve kule",x:56,y:74,k:5}]},
+
+{era:3, date:"Mayıs 1889", title:"Süsenler", it:"Irissen", en:"Irises",
+ kat:"F608 · JH1691", mal:"Tuval üzerine yağlıboya", olcu:"71 × 93 cm", yer:"J. Paul Getty Museum, Los Angeles",
+ img:["Irises-Vincent van Gogh.jpg",
+      "Vincent van Gogh - Irises - Google Art Project.jpg"],
+ mektup:{m:"Hastalığa karşı çalışmak bir korunma; bahçede resim yapıyorum.", k:"Theo'ya, Saint-Rémy, Mayıs 1889"},
+ text:["Saint-Rémy'ye girişinin ilk haftasında, hastanenin bahçesinde yapıldı. Van Gogh çalışmayı hastalığa karşı bir yıldırım siperi diye tanımlıyor.",
+  "Kompozisyonun kenarları kesilmiş. Çiçekler tuvalin dışında da devam ediyormuş gibi duruyor. Japon baskılarından öğrenilen çerçeveleme, bir bahçe köşesine uygulanmış.",
+  "Sol kenardaki tek beyaz süsen, mavi kütlenin içinde bir kırılma noktası. Van Gogh simetriden kaçınıyor ve dengeyi tekrarla değil istisnayla kuruyor. Bu küçük ayrıntı olmasa resim çok daha sıradan olurdu.",
+  "Mavi çiçeklerin çevresindeki turuncu toprak, tamamlayıcı çiftin en dolaysız kullanımı. Yeşil yapraklar iki kutup arasında dolaşıyor."],
+ teknik:"Yapraklar tek ve uzun darbelerle, kesintisiz çekilmiş. Çiçek taçları kısa ve dönerek. Toprak zemin kalın ve karışık.",
+ odak:[{ad:"Beyaz süsen",x:10,y:44,k:6},{ad:"Yaprak darbeleri",x:40,y:76,k:6},{ad:"Çiçek tacı",x:62,y:38,k:7}]},
+
+{era:3, date:"Eylül 1889", title:"Servili Buğday Tarlası", it:"Korenveld met cipressen", en:"Wheat Field with Cypresses",
+ kat:"F615 · JH1755", mal:"Tuval üzerine yağlıboya", olcu:"72,1 × 90,9 cm", yer:"National Gallery, Londra",
+ img:["Vincent van Gogh - Wheat Field with Cypresses (National Gallery version).jpg",
+      "Vincent van Gogh - Wheat Field with Cypresses - Google Art Project.jpg"],
+ mektup:{m:"Serviler beni hâlâ meşgul ediyor; çizgileri ve oranları bir Mısır dikilitaşı kadar güzel.", k:"Theo'ya, Saint-Rémy, Haziran 1889 · mektup 783"},
+ text:["Van Gogh serviyi bir Mısır dikilitaşı kadar güzel buluyor ve çizgileriyle oranlarını övüyor. Bu cümle resmi doğrudan açıklıyor.",
+  "Ağaç, yatay tarla ve bulut bantlarını kesen tek dikey aks. Onu çıkarın, resim dağılır.",
+  "Gökyüzündeki bulutlar Yıldızlı Gece'deki burguların gündüz karşılığı. Ama hareket dairesel değil yatay. Bulutlar sağa doğru sürükleniyor ve resme rüzgârın yönünü veriyor.",
+  "Üç renk bandı arka arkaya diziliyor: sarı ekin, yeşil çalılık, mavi beyaz gök. Alpilles dağları ufku kapatıyor ve derinliği durduruyor. Manzara açık değil, kapalı bir kutu gibi."],
+ teknik:"Buğday alanında darbeler ekinin eğilme yönünü izliyor, bulutlarda ise kıvrılarak yayılıyor. İki alanın sınırında fırçanın karakteri tümüyle değişiyor.",
+ odak:[{ad:"Bulut burgusu",x:30,y:18,k:6},{ad:"Servi",x:72,y:44,k:6},{ad:"Buğday",x:36,y:82,k:6}]},
+
+{era:3, date:"Kasım 1889", title:"Zeytinlikler", it:"Olijfgaard", en:"Olive Trees",
+ kat:"F585 · JH1758", mal:"Tuval üzerine yağlıboya", olcu:"72,6 × 91,4 cm", yer:"Metropolitan Museum of Art, New York",
+ img:["Vincent van Gogh - Olive Trees - Google Art Project.jpg","Van Gogh The Olive Trees.jpg"],
+ mektup:{m:"Zeytin ağaçları çok karakterli; onları yakalamaya çalışıyorum, gümüş ile mavi arasında değişiyorlar.", k:"Theo'ya, Saint-Rémy, 1889"},
+ text:["Saint-Rémy'de on beş zeytinlik resmi yaptı. Bunları Gauguin ve Bernard'ın hayalgücüne dayalı dinsel sahnelerine karşı bir cevap sayıyordu: kutsallık doğanın kendisinde aranmalıydı.",
+  "Gövdeler burgulu, dallar kıvrımlı. Toprak ve gökyüzü aynı hareketi sürdürüyor. Resimde durağan tek bir yüzey yok. Bütün alan tek bir dalgalanmanın parçası.",
+  "Renk gümüş yeşil ile pembe turuncu arasında salınıyor. Zeytin yaprağının iki yüzü arasındaki gerçek renk farkı burada resmin ana teması hâline getirilmiş. Bunu görmek için ağacın altında durmuş olmak gerekir."],
+ teknik:"Toprak ve gökyüzü aynı kıvrımlı darbelerle işlenmiş, yalnızca renk değişiyor. Gözünüzü gökten toprağa kaydırırsanız fırçanın hiç durmadığını fark edersiniz.",
+ odak:[{ad:"Gövde",x:34,y:56,k:6},{ad:"Toprak",x:60,y:84,k:6},{ad:"Gökyüzü",x:70,y:14,k:6}]},
+
+{era:3, date:"Eylül 1889", title:"Otoportre", it:"Zelfportret", en:"Self-Portrait 1889",
+ kat:"F627 · JH1772", mal:"Tuval üzerine yağlıboya", olcu:"65 × 54 cm", yer:"Musée d'Orsay, Paris",
+ img:["Vincent van Gogh - Self-Portrait - Google Art Project (454045).jpg"],
+ mektup:{m:"Kendi portremi yapmak zor; ama bir insanın kendini tanıması da zor.", k:"Theo'ya, Saint-Rémy, Eylül 1889"},
+ text:["Bilinen son otoportrelerden biri ve teknik olarak en tutarlısı.",
+  "Zemin, giysi ve yüz tek bir mavi yeşil ailede tutulmuş. Yalnızca saç ve sakal turuncuyla ayrılıyor. Bütün resim iki renkle çözülmüş sayılır.",
+  "Zemindeki burgular Yıldızlı Gece'nin göğüyle aynı dilde. Figürün etrafındaki bu hareket portreyi bir kimlik kaydı olmaktan çıkarıp gerilim alanına yerleştiriyor.",
+  "Bakış son derece sabit. Van Gogh bu resmi Theo'ya gönderdi ve kardeşi onu, hastalık döneminde yapılmış olmasına rağmen sakin buldu. Dönemin en güvenilir tanıklığı bu."],
+ teknik:"Zemin burguları ince ve sık, yüz daha düz ve kontrollü. İki dokunun sınırı omuz hattında.",
+ odak:[{ad:"Zemin burgusu",x:16,y:22,k:7},{ad:"Gözler",x:50,y:38,k:6},{ad:"Sakal",x:50,y:64,k:6}]},
+
+{era:3, date:"Şubat 1890", title:"Badem Çiçeği", it:"Amandelbloesem", en:"Almond Blossom",
+ kat:"F671 · JH1891", mal:"Tuval üzerine yağlıboya", olcu:"73,3 × 92,4 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - Almond blossom - Google Art Project.jpg"],
+ mektup:{m:"Yeğenim için yaptım; yatak odalarına asacakları, mavi gökyüzüne karşı beyaz badem çiçekleri.", k:"Theo'ya, Saint-Rémy, Şubat 1890"},
+ text:["Theo'nun oğlu doğduğunda ona armağan olarak yapıldı. Çocuğa Vincent Willem adı verilmişti.",
+  "Katalogun en dingin ve en açıkça sevinçli yapıtı. Kompozisyon tümüyle Japon baskısı mantığında: ufuk yok, zemin yok, gökyüzü düz bir turkuaz alan. Dallar tuvalin kenarlarından girip çıkıyor, ağacın bütünü hiçbir zaman görünmüyor.",
+  "Beyaz çiçekler kalın ve kabartma hâlinde sürülmüş, dalların koyu konturuyla çevrelenmiş. Çiçek burada bahar değil doğum işareti. Bugün de Van Gogh Museum'un en çok ziyaret edilen tablolarından biri ve sebebi bence bu sadeliği."],
+ teknik:"Gökyüzü düz ve neredeyse fırça izsiz, çiçekler ise en kalın impasto. Bu karşıtlık yakından bakınca çarpıcı.",
+ odak:[{ad:"Çiçek",x:36,y:34,k:7},{ad:"Dal konturu",x:60,y:60,k:6},{ad:"Düz gökyüzü",x:84,y:14,k:6}]},
+
+{era:3, date:"Mayıs 1890", title:"Servi ve Yıldızlı Yol", it:"Weg met cipres en ster", en:"Road with Cypress and Star",
+ kat:"F683 · JH1982", mal:"Tuval üzerine yağlıboya", olcu:"92 × 73 cm", yer:"Kröller-Müller Museum, Otterlo",
+ img:["Vincent van Gogh - Country road in Provence by night - Google Art Project.jpg","Road with Cypress and Star.jpg"],
+ mektup:{m:"Hâlâ güneyin bir hatırasını taşıyorum, servili ve yıldızlı.", k:"Saint-Rémy'den ayrılış dönemi"},
+ text:["Saint-Rémy'de yapılan son tablolardan biri.",
+  "Servi tam ortada, gökyüzünü ikiye bölerek yükseliyor. Yıldızlı Gece'deki yan konumundan merkeze taşınmış.",
+  "Gökyüzünde hem bir yıldız hem bir hilal aynı anda görünüyor. Astronomik olarak imkânsız bir düzenleme bu. Van Gogh gözlemi tümüyle bırakmış ve bir bileşim kurmuş.",
+  "Yolda iki yürüyen figür ve bir at arabası var. Ölçekleri küçük ama işlevleri büyük: manzarayı insanileştiriyor ve serviyi anıtsallaştırıyorlar."],
+ teknik:"Servinin gövdesi yukarı çekilen uzun, alev benzeri darbelerle. Yol yatay ve geniş. Gökyüzü sarmalları serviyi sarıyor.",
+ odak:[{ad:"Servi tepesi",x:50,y:16,k:6},{ad:"Yıldız",x:28,y:24,k:6},{ad:"Figürler",x:44,y:82,k:5}]},
+
+{era:4, date:"Haziran 1890", title:"Doktor Gachet'nin Portresi", it:"Portret van dokter Gachet", en:"Portrait of Dr. Gachet",
+ kat:"F754 · JH2014", mal:"Tuval üzerine yağlıboya", olcu:"68 × 57 cm", yer:"Musée d'Orsay, Paris",
+ img:["Portrait of Dr. Gachet.jpg",
+      "Vincent van Gogh - Portrait of Dr. Gachet - Google Art Project.jpg"],
+ mektup:{m:"Onda, çağımızın hüzünlü ifadesi var; onu böyle resmetmek istiyorum.", k:"Theo'ya, Auvers, Haziran 1890 · mektup 879"},
+ text:["Auvers'ta ona bakan hekimin portresi. Van Gogh onda çağımızın hüzünlü ifadesini gördüğünü yazıyor ve onu böyle resmetmek istediğini söylüyor. Bu cümle modern portrenin en kısa tanımlarından biri sayılabilir: konu bir kişi değil, bir çağın ifadesi.",
+  "Gachet dirseğine yaslanmış, başı elinde. Melankoli ikonografisinin klasik jesti burada tıbbi bir bağlama taşınıyor. Masada iki kitap ve bir yüksükotu dalı var. O bitki kalp ilacı digitalisin kaynağı, yani hekimin mesleğine gönderme.",
+  "Zemin mavi burgularla dolu ve figürü sarıyor. Saint-Rémy'de geliştirdiği hareketli fon burada psikolojik bir işlev üstleniyor. Kişinin iç durumu çevresindeki boyaya taşınmış.",
+  "Yapıtın iki versiyonu var. Burada gösterilen ikinci versiyon Orsay'da; Gachet ailesinin 1949 bağışıyla Fransız devletine geçti. Daha bilinen birinci versiyon 1990'da rekor bir bedelle özel bir koleksiyona satıldı ve o tarihten sonra sergilenmedi. İki versiyon arasındaki en görünür fark masadaki kitaplar: birincide var, ikincide yok."],
+ teknik:"Yüz nispeten düz ve kontrollü, fon ise dalga dalga. Ceketin mavisi ile fonun mavisi ancak yakından bakınca ayrılıyor.",
+ odak:[{ad:"Yüksükotu",x:26,y:80,k:6},{ad:"Yüz",x:46,y:36,k:5},{ad:"Fon burgusu",x:78,y:20,k:6}]},
+
+{era:4, date:"Haziran 1890", title:"Auvers'daki Kilise", it:"De kerk van Auvers", en:"The Church at Auvers",
+ kat:"F789 · JH2006", mal:"Tuval üzerine yağlıboya", olcu:"93 × 74,5 cm", yer:"Musée d'Orsay, Paris",
+ img:["Vincent van Gogh - The Church in Auvers-sur-Oise, View from the Chevet - Google Art Project.jpg"],
+ mektup:{m:"Köyün kilisesinin büyük bir resmini yaptım; binanın mor, gökyüzünün derin mavi olduğu.", k:"Kız kardeşi Wil'e, Auvers, Haziran 1890 · mektup 890"},
+ text:["Nuenen'de babasının kilisesini resmeden ressam, altı yıl sonra bir kiliseye geri dönüyor. Ama bu kez içeri bakmıyor.",
+  "Yapı apsis tarafından, yani girişin tam tersinden görülüyor. Kapı yok. İçeri girmenin bir yolu gösterilmiyor.",
+  "Gökyüzü koyu ultramarin ama saat gündüzü gösteriyor. Bu çelişki bilinçli. Işık binanın içinden değil, dışından ve altından geliyor. Pencereler aydınlanmıyor, kara delikler gibi duruyor.",
+  "Duvarlar dalgalanıyor, çatı çizgileri eğriliyor. Yapı sağlam durmuyor. Bu bir mimari tarif değil, bir hâl tasviri. Ön plandaki yol kilisenin iki yanından geçiyor ve size bir seçim bırakıyor."],
+ teknik:"Gökyüzü sık ve paralel darbelerle örülü, duvarlar geniş ve dalgalı, çim kısa ve dik vuruşlarla. Üç ayrı doku rejimi tek tuvalde.",
+ odak:[{ad:"Pencereler",x:52,y:44,k:6},{ad:"Gökyüzü dokusu",x:20,y:14,k:7},{ad:"Yol ayrımı",x:44,y:86,k:5}]},
+
+{era:4, date:"Haziran 1890", title:"Cordeville'de Sazdan Damlı Evler",
+ it:"Rietgedekte huizen in Cordeville", en:"Thatched Cottages at Cordeville",
+ yer:"Musée d'Orsay, Paris", kat:"F792 · JH1987",
+ mal:"Tuval üzerine yağlıboya", olcu:"73 × 92 cm",
+ img:["Vincent van Gogh - Thatched Cottages at Cordeville - Google Art Project.jpg"],
+ mektup:{m:"Burada sazdan damlı eski evler var; onları resmetmek istiyorum, kaybolmadan önce.", k:"Theo'ya, Auvers, Haziran 1890"},
+ text:["Auvers'a varışından haftalar sonra yapıldı. Van Gogh'un Hollanda'daki köy evlerine duyduğu bağlılığın son yankısı. Kuzeyde bıraktığı sazdan damlar Fransa'nın kuzeyinde yeniden karşısına çıkıyor.",
+  "Kompozisyonda durağan hiçbir yüzey yok. Damlar, ağaçlar, gökyüzü ve ön plandaki çalılık aynı kıvrımlı hareketle işlenmiş. Saint-Rémy'de kurulan dil Auvers'ta mimariye uygulanıyor. Evler yerinde durmuyor, dalgalanıyor.",
+  "Renk yeşil mavi ile turuncu kiremit arasında salınıyor. Damların koyu kütlesi göğün açık burgusuna karşı bir ağırlık oluşturuyor ve manzarayı yere bağlıyor."],
+ teknik:"Sazdan damlar kısa ve paralel vuruşlarla dokunmuş, gökyüzü geniş ve kıvrımlı hamlelerle. Çatı ile gök sınırı en okunaklı yer.",
+ odak:[{ad:"Sazdan dam",x:38,y:46,k:7},{ad:"Gökyüzü burgusu",x:70,y:16,k:6},{ad:"Ön plan çalılık",x:30,y:84,k:7}]},
+{era:4, date:"Mayıs 1890", title:"Auvers'ta Merdivenli Sokak",
+ it:"Dorpsstraat met trap in Auvers", en:"Village Street and Steps in Auvers with Figures",
+ yer:"Saint Louis Art Museum", kat:"F795 · JH2111",
+ mal:"Tuval üzerine yağlıboya", olcu:"49,8 × 70,1 cm",
+ img:[],
+ mektup:{m:"Auvers çok güzel; her yerde sazdan damlar, gerçek kırsal.", k:"Theo'ya, Auvers, 20 Mayıs 1890 · mektup 873"},
+ text:["Auvers'a varışının ilk günlerinde yapıldı. Van Gogh köye vardığında Paris'in gerginliğinden ve Saint-Rémy'nin kapalılığından çıkmış, yeniden sokakta çalışmaya başlamıştı.",
+  "Kompozisyonu iki merdiven ikiye bölüyor, aralarındaki yol yukarı kıvrılıyor. Figürler küçük ve sırtı dönük. Van Gogh'un Auvers manzaralarında insan hep ölçek verir, hikâye anlatmaz.",
+  "Renk düzeni bu dönemin karakteristiği: yeşilin onlarca tonu, aralarında mor mavi gölgeler, kiremit kırmızısı çatılar. Gölge artık siyahla değil tümüyle renkle kuruluyor."],
+ teknik:"Merdiven basamakları kısa yatay vuruşlarla, ağaç kütleleri kıvrılan darbelerle. İki ritim yolun ekseninde karşılaşıyor.",
+ odak:[]},
+{era:4, date:"Haziran 1890", title:"Auvers'ta Evler",
+ it:"Huizen in Auvers", en:"Houses at Auvers",
+ yer:"Toledo Museum of Art", kat:"F759 · JH1988",
+ mal:"Tuval üzerine yağlıboya", olcu:"60,6 × 73 cm",
+ img:[],
+ mektup:{m:"Burada renk için çok şey var; damlar mavi-mor, tarlalar yeşil.", k:"Theo'ya, Auvers, Haziran 1890"},
+ text:["Auvers'ın eski köy dokusu Van Gogh'a Hollanda'yı hatırlatıyor. Sazdan damlar, kireç badanalı duvarlar, meyve bahçeleri. Ama palet artık kuzeyli değil.",
+  "Damların mavi moru ile tarlaların yeşili arasındaki karşıtlık bütün yapıyı taşıyor. Van Gogh çatıyı gölge olarak değil, kendi rengi olan bir yüzey olarak ele alıyor. Arles'ta kurduğu sistemin kuzey ışığına uyarlanması bu.",
+  "Ufuk yüksek, gökyüzüne dar bir şerit kalıyor. Auvers manzaralarının çoğunda görülen bu tercih izleyiciyi köyün içine bastırıyor."],
+ teknik:"Duvarlar geniş ve düz, çatılar kısa ve yönlü vuruşlarla. En kalın boyayı bitki örtüsü taşıyor.",
+ odak:[]},
+{era:4, date:"Haziran 1890", title:"Bahçede Marguerite Gachet",
+ it:"Marguerite Gachet in de tuin", en:"Marguerite Gachet in the Garden",
+ yer:"Musée d'Orsay, Paris", kat:"F756 · JH2005",
+ mal:"Tuval üzerine yağlıboya", olcu:"46 × 55,5 cm",
+ img:[],
+ mektup:{m:"Doktorun kızı için bir figür yaptım, beyaz elbiseyle bahçede.", k:"Theo'ya, Auvers, Haziran 1890"},
+ text:["Gachet'nin on dokuz yaşındaki kızı, babasının bahçesinde beyaz elbisesiyle. Figür küçük tutulmuş, neredeyse bitki kütlesinin içinde kayboluyor.",
+  "Portre ile manzara arasındaki sınır burada bilerek siliniyor. Beyaz elbise bir figürden çok, yeşil kütlenin içindeki tek yüksek değer. Kompozisyon renk mantığıyla kurulmuş, anlatı mantığıyla değil.",
+  "Aynı modeli birkaç hafta sonra piyanoda resmedecek. İki tabloyu yan yana koyunca Van Gogh'un aynı kişiyi iki farklı formatta nasıl çözdüğü görülüyor: yatay bahçe, dikey iç mekân."],
+ teknik:"Bitki örtüsü kısa, dik ve birbirini kesen vuruşlarla. Elbise ise geniş ve neredeyse düz.",
+ odak:[]},
+{era:4, date:"Haziran 1890", title:"Adeline Ravoux Portresi",
+ it:"Portret van Adeline Ravoux", en:"Portrait of Adeline Ravoux",
+ yer:"Cleveland Museum of Art", kat:"F786 · JH2036",
+ mal:"Tuval üzerine yağlıboya", olcu:"52 × 52 cm",
+ img:[],
+ mektup:{m:"Ev sahibimin kızının portresini yaptım; on üç yaşında.", k:"Theo'ya, Auvers, Haziran 1890"},
+ text:["Van Gogh'un kaldığı Ravoux Hanı'nın işletmecisinin kızı. Üç versiyonu var, bu karesel formatlı olanı.",
+  "Mavi zemin üzerinde mavi elbise. Van Gogh burada tamamlayıcı karşıtlığı bırakıp tek renk ailesi içinde çalışıyor. Ayrımı değer ve doku sağlıyor. Ten ve saç, mavi kütlenin içindeki tek sıcak alan.",
+  "Profil duruşu ve ifadesiz bakış portreyi kişilik incelemesinden çıkarıp neredeyse ikonik bir düzleme taşıyor. Auvers portreleri Arles'takilerin sıcaklığını taşımaz. Daha mesafeli, daha sert bir gözlem var burada."],
+ teknik:"Zemin dikey uzun hamlelerle, elbise ve saç kısa vuruşlarla. Aynı mavi üç ayrı dokuda tekrarlanıyor.",
+ odak:[]},
+{era:4, date:"Haziran 1890", title:"Auvers'ta Bağlar",
+ it:"Wijngaarden in Auvers", en:"Vineyards at Auvers",
+ yer:"Saint Louis Art Museum", kat:"F762 · JH2020",
+ mal:"Tuval üzerine yağlıboya", olcu:"64,2 × 79,5 cm",
+ img:[],
+ mektup:{m:"Bağlar ve tarlalar arasında çalışıyorum; günde bir tuval.", k:"Theo'ya, Auvers, Haziran 1890"},
+ text:["Auvers'ın yamaçlarındaki bağlar Van Gogh'a yeni bir doku sorunu veriyor: düzenli aralıklı asma sıraları, yani doğal manzaranın içindeki insan yapımı bir örgü.",
+  "Bu örgü fırçaya doğrudan yansıyor. Asmalar kısa ve düzenli vuruşlar hâlinde diziliyor, aralarındaki toprak daha serbest bırakılıyor. Düzen ile serbestlik aynı tuvalde yan yana duruyor.",
+  "Renk yeşilin içinde kalıyor ama tekdüze değil. Sarı yeşil, mavi yeşil ve zeytin arasında sürekli geçişler var. Auvers'ın yaz paleti Arles'ın sarısı kadar tok değil, çok daha ayrışık."],
+ teknik:"Asma sıraları neredeyse mekanik bir tekrarla, gökyüzü ve uzak tepeler geniş hamlelerle.",
+ odak:[]},
+{era:4, date:"Temmuz 1890", title:"Fırtına Bulutları Altında Buğday Tarlası",
+ it:"Korenveld onder onweerslucht", en:"Wheatfield under Thunderclouds",
+ yer:"Van Gogh Museum, Amsterdam", kat:"F778 · JH2097",
+ mal:"Tuval üzerine yağlıboya", olcu:"50,4 × 101,3 cm",
+ img:[],
+ mektup:{m:"Fırtınalı gökler altında uçsuz bucaksız buğday tarlaları resmettim; sağlık ve güç bulduğumu anlatmaya çalıştım.", k:"Theo ve Jo'ya, Auvers, Temmuz 1890 · mektup 898"},
+ text:["Kargalı Buğday Tarlası ile aynı mektupta anılıyor ve aynı geniş formatta yapılmış. İkisi de elli yüz santim civarında ve Auvers'ın on iki geniş formatlı tarlasının parçası.",
+  "Mektuptaki cümle çok alıntılanır ama çoğu zaman yarısı kesilir. Van Gogh hüzünden söz ettiği aynı paragrafta kırlarda bulduğu sağlıktan ve güçten de söz ediyor. Bu tablo o cümlenin ikinci yarısı.",
+  "Kompozisyon ikiye bölünmüş: altta yeşil sarı ekin, üstte ağır mavi gri bulut kütlesi. Ufuk tam ortada. Hiçbir yol, hiçbir figür yok. Manzara iki bandın basıncına indirgenmiş."],
+ teknik:"Bulutlar yatay, geniş ve birbirine bindirilmiş hamlelerle. Ekin kısa ve dik. İki bandın sınırı resmin en gergin yeri.",
+ odak:[]},
+{era:4, date:"Temmuz 1890", title:"Kargalı Buğday Tarlası", it:"Korenveld met kraaien", en:"Wheatfield with Crows",
+ kat:"F779 · JH2117", mal:"Tuval üzerine yağlıboya", olcu:"50,2 × 103 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - Wheatfield with crows - Google Art Project.jpg",
+      "Vincent Van Gogh - Wheatfield with Crows.jpg"],
+ mektup:{m:"Fırtınalı gökler altında uçsuz bucaksız buğday tarlaları; hüznü ve aşırı yalnızlığı anlatmaya çalıştım.", k:"Theo ve Jo'ya, Auvers, 10 Temmuz 1890 civarı · mektup 898"},
+ text:["Van Gogh'un son tablosu olduğu yaygın biçimde söylenir. Doğru değil. Son yapıtı büyük olasılıkla Ağaç Kökleri. Efsane 1956 tarihli bir filmden geliyor.",
+  "Format alışılmadık biçimde geniş: elliye yüz üç santim, yani neredeyse iki kare. Bu oran ufku uzatıyor ve sizi yanlardan kuşatıyor.",
+  "Üç yol ön plandan giriyor ve hiçbiri bir yere varmıyor. Ortadaki tarlada kayboluyor, ikisi kenarlardan çıkıyor. Perspektif çözümsüz ve bu çözümsüzlük kasıtlı.",
+  "Karga sürüsü ufuktan size doğru geliyor. Siyah, Van Gogh'un neredeyse hiç kullanmadığı bir renk. Burada kısa, kırık vuruşlarla, gökyüzünün mavisini delerek kullanılmış."],
+ teknik:"Buğday kesişen sarı turuncu darbelerin dokusuyla, gökyüzü ağır ve koyu mavi hamlelerle. Kargalar tek tek, iki üç vuruşla kondurulmuş.",
+ odak:[{ad:"Kargalar",x:44,y:26,k:6},{ad:"Orta yol",x:50,y:76,k:6},{ad:"Fırtına göğü",x:20,y:18,k:6},{ad:"Buğday dokusu",x:76,y:72,k:7}]},
+
+{era:4, date:"Temmuz 1890", title:"Ağaç Kökleri", it:"Boomwortels", en:"Tree Roots",
+ kat:"F816 · JH2113", mal:"Tuval üzerine yağlıboya", olcu:"50,3 × 100,1 cm", yer:"Van Gogh Museum, Amsterdam",
+ img:["Vincent van Gogh - Tree Roots and Trunks (F816).jpg",
+      "Vincent van Gogh - Tree roots - Google Art Project.jpg"],
+ mektup:{m:"Bir ağacın köklerini, toprağa tutunma mücadelesini anlatmak istedim.", k:"Van Rappard'a yazılmış erken bir mektuptan"},
+ text:["2020'de yapılan bir arşiv araştırması resmin Auvers'taki Rue Daubigny'de bir yol yarmasını gösterdiğini ve büyük olasılıkla Van Gogh'un son çalışması olduğunu ortaya koydu.",
+  "Kompozisyon neredeyse soyut. Kökler, gövdeler ve toprak birbirine geçmiş, mekân okunaksız hâle gelmiş. Ne ufuk var ne gökyüzü. Tuval tümüyle bir yüzeyle doldurulmuş.",
+  "Renk düzeni mavi, yeşil, turuncu ve beyaz arasında salınıyor ve biçimleri ayırmak yerine birbirine karıştırıyor. Yirminci yüzyıl soyutlamasının habercisi sayılmasının sebebi bu.",
+  "Yapıt bitmemiş. Tuvalin bazı yerlerinde astar görünüyor. Resim bir ara verilmiş olarak, olduğu gibi kalmış."],
+ teknik:"Konturlar kalın ve koyu, iç alanlar hızlı ve yer yer astarı açıkta bırakan darbelerle. Bitmemişliğin izleri açıkça görülüyor.",
+ odak:[{ad:"Kök düğümü",x:34,y:52,k:6},{ad:"Açıkta kalan astar",x:76,y:30,k:7},{ad:"Kontur",x:18,y:70,k:6}]},
+
+{era:4, date:"Haziran 1890", title:"Piyanoda Marguerite Gachet", it:"Marguerite Gachet aan de piano", en:"Marguerite Gachet at the Piano",
+ kat:"F772 · JH2048", mal:"Tuval üzerine yağlıboya", olcu:"102,6 × 50 cm", yer:"Kunstmuseum Basel",
+ img:["Vincent van Gogh - Marguerite Gachet at the piano - Google Art Project.jpg","Marguerite Gachet at the Piano.jpg"],
+ mektup:{m:"Doktorun kızını piyanoda çalışırken resmettim; pembe duvara karşı, yeşil noktalı bir figür.", k:"Theo'ya, Auvers, Haziran 1890"},
+ text:["Kargalı Buğday Tarlası'nın tam tersi bir format: yüz ikiye elli santim, dikey ve dar. Auvers'ta Van Gogh formatı konunun doğasına göre radikal biçimde değiştiriyor.",
+  "Duvar pembe, zemin turuncu noktalarla dokunmuş. Figürün beyaz elbisesi bu iki alan arasında dikey bir sütun oluşturuyor. Kompozisyon neredeyse tümüyle desen ve renk üzerine kurulu.",
+  "Müzik, Van Gogh'un mektuplarında resimle sık sık karşılaştırdığı sanat. Rengin müzikteki nota gibi çalıştığını savunuyor. Bu portre o düşüncenin doğrudan görsel karşılığı."],
+ teknik:"Duvar ve zemin düzenli aralıklı kısa vuruşlarla, neredeyse bir dokuma. Elbise ise düz ve geniş.",
+ odak:[{ad:"Zemin noktaları",x:40,y:88,k:7},{ad:"Duvar dokusu",x:80,y:24,k:7},{ad:"Eller",x:52,y:52,k:6}]},
+
+{era:4, date:"Temmuz 1890", title:"Daubigny'nin Bahçesi", it:"De tuin van Daubigny", en:"Daubigny's Garden",
+ kat:"F776 · JH2104", mal:"Tuval üzerine yağlıboya", olcu:"56 × 101,5 cm", yer:"Kunstmuseum Basel",
+ img:["Vincent van Gogh - Daubigny's garden - Google Art Project.jpg","Daubigny's Garden (Van Gogh).jpg"],
+ mektup:{m:"Daubigny'nin bahçesini yaptım; en çok düşündüğüm resimlerden biri.", k:"Theo'ya, Auvers, Temmuz 1890"},
+ text:["Barbizon ressamı Charles-François Daubigny'nin dul eşinin bahçesi. Van Gogh saygı duyduğu bir öncelin mekânını konu alarak kendini bir gelenek içine yerleştiriyor.",
+  "Geniş yatay format Auvers döneminin imzası. Bahçe bantlar hâlinde düzenlenmiş: çimen, çiçek tarhı, ağaçlar, ev, gökyüzü. Her bant kendi renk ve doku rejimini taşıyor.",
+  "Kompozisyon dingin ama boş değil. Ön plandaki kedi ve arka plandaki figür ölçek ve yaşam işareti olarak konmuş. Van Gogh bu resmi son haftalarının en düşünülmüş işi sayıyordu."],
+ teknik:"Çimen dik ve kısa vuruşlarla, ağaç kütleleri yuvarlanan darbelerle. Ev cephesi neredeyse düz.",
+ odak:[{ad:"Çiçek tarhı",x:30,y:62,k:6},{ad:"Ağaç kütlesi",x:62,y:36,k:6},{ad:"Ev cephesi",x:78,y:44,k:5}]}
+];
+
+/* ---------------- render ---------------- */
+const COMMONS = "https://commons.wikimedia.org/wiki/Special:FilePath/";
+const fp = (name, w) =>
+  COMMONS + encodeURIComponent(name.replace(/ /g, "_")) + "?width=" + w;
+
+/* ==================================================================
+   IIIF — müze görsel sunucuları
+   Art Institute of Chicago: anahtarsız API, CORS açık, IIIF Image API 2.0.
+   Bölge isteği sunucuda kırpılır: CSS ile büyütmek yerine gerçek piksel gelir.
+   ================================================================== */
+const AIC_ARA = "https://api.artic.edu/api/v1/artworks/search?q=";
+const AIC_IIIF = "https://www.artic.edu/iiif/2/";
+const IIIF_BELLEK = new Map();
+
+/* Kurum adlarinda ayirt edici olmayan kelimeler.
+   Bunlar sayilirsa "Van Gogh Museum" ile "Kröller-Müller Museum" eslesmis gorunur. */
+const KURUM_DURAK = new Set(["the","a","an","de","het","of","and","in","at","on",
+  "museum","museums","musee","museo","muzesi","gallery","galleries","galerie",
+  "galleria","art","arts","collection","collections","institute","institut",
+  "foundation","fondation","stichting","national","nationale","nasjonal","state",
+  "city","kunstmuseum","kunsthalle","center","centre","fine","museet","building"]);
+
+function kurumParcala(t){
+  return (t || "").toLowerCase()
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);
+}
+function kurumUyuyor(a, b){
+  if (!a || !b) return true;                 // bilgi yoksa engel olma
+  const A = kurumParcala(a).filter(k => !KURUM_DURAK.has(k));
+  const B = kurumParcala(b).filter(k => !KURUM_DURAK.has(k));
+  if (!A.length || !B.length){
+    const gA = kurumParcala(a).filter(k => KURUM_DURAK.has(k));
+    const gB = kurumParcala(b).filter(k => KURUM_DURAK.has(k));
+    return gA.length > 0 && gA.join(" ") === gB.join(" ");
+  }
+  return A.some(x => B.includes(x));
+}
+
+/* Başlıkları karşılaştırmak için sadeleştirir */
+function sadelestir(t){
+  return (t || "").toLowerCase()
+    .replace(/[''`’]/g)
+    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/\b(the|a|an|de|het|een|of|and|in|at|on|van|gogh|vincent|portrait|self)\b/g, " ")
+    .trim().split(/\s+/).filter(Boolean);
+}
+/* İki başlık yeterince örtüşüyor mu? Yanlış eşleşme, yanlış görsel demektir. */
+function baslikUyuyor(a, b){
+  const A = sadelestir(a), B = sadelestir(b);
+  if (!A.length || !B.length) return false;
+  const ortak = A.filter(k => B.includes(k)).length;
+  const oran = ortak / Math.min(A.length, B.length);
+  return ortak >= 2 ? oran >= 0.6 : (A.length === 1 && B.length === 1 && A[0] === B[0]);
+}
+
+async function iiifBul(baslik){
+  if (!baslik) return null;
+  if (IIIF_BELLEK.has(baslik)) return IIIF_BELLEK.get(baslik);
+  const u = AIC_ARA + encodeURIComponent(baslik + " van gogh") +
+    "&limit=8&fields=id,title,image_id,artist_title,date_display";
+  let sonuc = null;
+  try {
+    const r = await fetch(u);
+    if (r.ok){
+      const j = await r.json();
+      /* Sanatçı Van Gogh OLACAK ve başlık gerçekten uyacak.
+         Aksi hâlde arama motoru rastgele bir eser döndürür ve levhaya yanlış tablo düşer. */
+      const uygun = (j.data || []).find(a =>
+        a.image_id && /gogh/i.test(a.artist_title || "") && baslikUyuyor(baslik, a.title));
+      if (uygun) sonuc = {
+        taban: AIC_IIIF + uygun.image_id,
+        kurum: "Art Institute of Chicago",
+        kayit: "https://www.artic.edu/artworks/" + uygun.id,
+        baslik: uygun.title
+      };
+    }
+  } catch(e){ /* ağ yoksa sessizce Commons'ta kal */ }
+  IIIF_BELLEK.set(baslik, sonuc);
+  return sonuc;
+}
+
+const iiifTam   = (t, g) => t + "/full/" + g + ",/0/default.jpg";
+const iiifBolge = (t, x, y, gen, yuk, cikis) => {
+  /* Bölge tuvalin dışına taşarsa sunucu 400 döner ve panel boş kalır. */
+  const g = Math.max(1, Math.min(100, gen)), h = Math.max(1, Math.min(100, yuk));
+  const x0 = Math.max(0, Math.min(100 - g, x)), y0 = Math.max(0, Math.min(100 - h, y));
+  return t + "/pct:" + [x0, y0, g, h].map(v => v.toFixed(2)).join(",") +
+         "/" + cikis + ",/0/default.jpg";
+};
+
+/* Commons'ta ada göre arayıp gerçek dosya adını bulur (sonuç önbelleğe alınır) */
+const ARAMA_BELLEK = new Map();
+/* Serbest metin araması kapalı: alakasız tablo döndürüp levhaya yanlış görsel
+   düşürüyordu. Görsel yalnızca Wikidata kaydından ya da elle doğrulanmış
+   dosya adından gelir; ikisi de yoksa kare gösterilmez. */
+const SERBEST_ARAMA = false;
+async function commonsAra(sorgu){
+  if (!SERBEST_ARAMA) return null;
+  if (ARAMA_BELLEK.has(sorgu)) return ARAMA_BELLEK.get(sorgu);
+  const u = "https://commons.wikimedia.org/w/api.php?action=query&generator=search" +
+    "&gsrsearch=" + encodeURIComponent(sorgu) +
+    "&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&format=json&origin=*";
+  const r = await fetch(u);
+  if (!r.ok) throw new Error("Commons " + r.status);
+  const j = await r.json();
+  const sayfalar = (j.query && j.query.pages) ? Object.values(j.query.pages) : [];
+  sayfalar.sort((a,b) => (a.index||99) - (b.index||99));
+  const iyi = sayfalar.find(pg => /\.(jpe?g|png|tiff?)$/i.test(pg.title));
+  const ad = iyi ? iyi.title.replace(/^File:/) : null;
+  ARAMA_BELLEK.set(sorgu, ad);
+  return ad;
+}
+
+/* Adaylar sırayla denenir; hepsi düşerse Commons araması devreye girer */
+function imgWithFallback(img, adaylar, genislik, bitince, sorgu){
+  let i = 0, aranmis = false, secili = adaylar[0];
+  img.src = fp(adaylar[0], genislik);
+  img.addEventListener("error", async () => {
+    i++;
+    if (i < adaylar.length){ secili = adaylar[i]; img.src = fp(secili, genislik); return; }
+    if (sorgu && !aranmis){
+      aranmis = true;
+      try {
+        const bulunan = await commonsAra(sorgu);
+        if (bulunan){ secili = bulunan; adaylar.push(bulunan); img.src = fp(bulunan, genislik); return; }
+      } catch(e){ /* ağ yoksa sessizce düş */ }
+    }
+    if (bitince) bitince();
+  });
+  return () => secili;
+}
+
+(() => {
+  const im = document.getElementById("portre");
+  if (!im) return;
+  imgWithFallback(im, PORTRE, 600, () => {
+    const f = im.parentNode;
+    if (f && f.parentNode) f.parentNode.removeChild(f);
+  }, "Van Gogh self-portrait 1889 Orsay");
+})();
+
+const sorgu = w => "Vincent van Gogh " + (w.en || w.it) + " painting";
+
+/* Google Art Project dosyaları çoğu zaman "Vincent van Gogh - {başlık} - Google Art Project.jpg"
+   kalıbındadır. Van Gogh Museum eserlerinde başlık FELEMENKÇE olur (De slaapkamer,
+   De stoel van Gauguin), diğer kurumlarda İngilizce. İkisini de aday listesine ekliyoruz. */
+/* ==================================================================
+   WIKIDATA ÇÖZÜMLEYİCİ
+   Tek sorguda Van Gogh'un görselli tüm tablo kayıtları gelir; her kayıtta
+   yetkili Commons dosyası (P18), koleksiyon (P195) ve yıl (P571) bulunur.
+   Dosya adını tahmin etmek yerine kaynaktan okuyoruz.
+   ================================================================== */
+/* ------------------------------------------------------------------
+   DONDURULMUŞ MOD
+   dondur.py çalıştırıldığında bu bayrak true olur ve her yapıta
+   doğrulanmış dosya adı (sabit) yazılır. O andan sonra sayfa hiçbir
+   arama yapmaz: görseller her açılışta birebir aynıdır.
+   ------------------------------------------------------------------ */
+const DONDURULDU = false;
+
+const WDQS = "https://query.wikidata.org/sparql?format=json&query=";
+const WD_SORGU = `
+SELECT ?item ?en ?nl ?img ?yil ?kurum WHERE {
+  ?item wdt:P170 wd:Q5582 ; wdt:P18 ?img .
+  OPTIONAL { ?item wdt:P571 ?t . BIND(YEAR(?t) AS ?yil) }
+  OPTIONAL { ?item wdt:P195 ?k . ?k rdfs:label ?kurum . FILTER(lang(?kurum)="en") }
+  OPTIONAL { ?item rdfs:label ?en . FILTER(lang(?en)="en") }
+  OPTIONAL { ?item rdfs:label ?nl . FILTER(lang(?nl)="nl") }
+}`;
+
+let WD_SOZ = null;
+function wdYukle(){
+  if (WD_SOZ) return WD_SOZ;
+  WD_SOZ = fetch(WDQS + encodeURIComponent(WD_SORGU),
+                 { headers: { Accept: "application/sparql-results+json" } })
+    .then(r => r.ok ? r.json() : Promise.reject(0))
+    .then(j => j.results.bindings.map(b => ({
+      en: b.en ? b.en.value : "",
+      nl: b.nl ? b.nl.value : "",
+      dosya: decodeURIComponent(b.img.value.split("/").pop()).replace(/_/g, " "),
+      yil: b.yil ? b.yil.value : "",
+      kurum: b.kurum ? b.kurum.value : ""
+    })))
+    .catch(() => []);
+  return WD_SOZ;
+}
+
+/* Başlık tek başına yetmez: Van Gogh kırktan fazla "Head of a Peasant Woman"
+   yapmıştır ve Wikidata'da hepsi aynı etiketi taşır. Bu yüzden aday listesi
+   önce başlıkla süzülür, sonra YIL ve KOLEKSİYON ile doğrulanır. */
+async function wdBul(en, nl, yil, yer){
+  const dizin = await wdYukle();
+  if (!dizin.length) return null;
+
+  /* Muze kayitlari cogu zaman daha uzun etiket kullanir
+     ("Madame Roulin Rocking the Cradle (La Berceuse)"). Kisa basligin butun
+     ayirt edici kelimeleri uzun basligin icindeyse tam eslesme sayilir. */
+  const basOran = (a, b) => {
+    const A = sadelestir(a), B = sadelestir(b);
+    if (!A.length || !B.length) return 0;
+    const kisa = A.length <= B.length ? A : B, uzun = A.length <= B.length ? B : A;
+    if (kisa.length >= 2 && kisa.every(x => uzun.includes(x))) return 1;
+    const ortak = A.filter(x => B.includes(x)).length;
+    return ortak / Math.max(A.length, B.length);
+  };
+
+  let adaylar = [];
+  for (const k of dizin){
+    const p = Math.max(basOran(en, k.en), basOran(nl, k.nl));
+    if (p >= 0.85) adaylar.push({ k, puan: p });
+  }
+  if (!adaylar.length) return null;
+
+  /* Koleksiyonu celisen adaylar elenir: ayni konunun farkli muzelerdeki
+     versiyonlari yil eslesmesiyle karistirilabiliyor. */
+  if (yer){
+    const uyan = adaylar.filter(a => kurumUyuyor(yer, a.k.kurum));
+    if (uyan.length) adaylar = uyan;
+    else return null;
+  }
+  if (adaylar.length === 1) return adaylar[0].k;
+
+  /* Birden çok aynı adlı yapıt var: yıl ve koleksiyonla ayır. */
+  const hedefYil = (String(yil || "").match(/\b(18\d\d)\b/) || [])[1];
+  const yerK = sadelestir(yer || "");
+  const puanla = a => {
+    let s = a.puan;
+    if (hedefYil && a.k.yil){
+      const fark = Math.abs(parseInt(a.k.yil, 10) - parseInt(hedefYil, 10));
+      s += fark === 0 ? 1.5 : (fark === 1 ? 0.4 : -1);
+    }
+    if (yer && a.k.kurum && kurumUyuyor(yer, a.k.kurum)) s += 1.2;
+    return s;
+  };
+  adaylar.sort((x, y) => puanla(y) - puanla(x));
+  /* Ayırt edilemiyorsa (yıl da koleksiyon da eşleşmiyorsa) hiçbirini seçme. */
+  const en_iyi = adaylar[0];
+  return puanla(en_iyi) > en_iyi.puan ? en_iyi.k : null;
+}
+
+const gapAdi = t => t ? "Vincent van Gogh - " + t + " - Google Art Project.jpg" : null;
+const adaylar = w => [...w.img, gapAdi(w.it), gapAdi(w.en)]
+  .filter((v, i, a) => v && a.indexOf(v) === i);
+
+/* Bir yapıtın görseli TEK yerde çözülür; levha da mercek de aynı dosyayı kullanır.
+   Önceden ikisi ayrı zincir yürütüyor ve mercek yanlış yedeğe düşebiliyordu. */
+/* Ayni yapit levhada, okuma dizisinde ve otoportre galerisinde ayri ayri
+   gecebilir. Bir kez cozulen dosyayi hepsi paylassin diye ortak bellek. */
+const ESER_BELLEK = new Map();
+const eserAnahtar = (en, nl) => (sadelestir(en || nl || []).join(" ") || null);
+
+function eserKaydet(en, nl, dosya){
+  const a = eserAnahtar(en, nl);
+  if (a && dosya && !ESER_BELLEK.has(a)) ESER_BELLEK.set(a, dosya);
+}
+function eserAra(en, nl){
+  const a = eserAnahtar(en, nl);
+  return a ? ESER_BELLEK.get(a) : undefined;
+}
+
+function cozumleW(w){
+  if (w._soz) return w._soz;
+  w._soz = (async () => {
+    /* Dondurulmuş kayıt varsa hiçbir sorgu yapılmaz. */
+    if (w.sabit){ eserKaydet(w.en, w.it, w.sabit); return { dosya: w.sabit, kurum: w.yer || "", yil: "" }; }
+    const hazir = eserAra(w.en, w.it);
+    if (hazir) return { dosya: hazir, kurum: w.yer || "", yil: "" };
+    if (DONDURULDU) return null;
+    /* kilit:true -> aynı adlı onlarca varyantı olan yapıtlarda otomatik eşleşme
+       güvenilmez; elle doğrulanmış dosya kullanılır. */
+    const k = w.kilit ? null : await wdBul(w.en, w.it, w.date, w.yer);
+    if (k){ eserKaydet(w.en, w.it, k.dosya); return { dosya: k.dosya, kurum: k.kurum, yil: k.yil }; }
+    for (const ad of adaylar(w)){
+      const tamam = await new Promise(r => {
+        const t = new Image();
+        t.onload = () => r(true); t.onerror = () => r(false);
+        t.src = fp(ad, 320);
+      });
+      if (tamam) return { dosya: ad, kurum: "", yil: "" };
+    }
+    return null;
+  })();
+  return w._soz;
+}
+
+function figureFor(w){
+  const fig = document.createElement("figure");
+  fig.className = "figure";
+  const img = document.createElement("img");
+  img.alt = w.title + " — " + w.it;
+  img.loading = "lazy";
+  const yedekZinciri = () => imgWithFallback(img, adaylar(w), 1600, () => {
+    const box = document.createElement("div");
+    box.style.cssText = "border:1px dashed #e3e1da;padding:3rem 1rem;font-family:var(--util);font-size:13px;color:#6e6b66";
+    box.innerHTML = "Bu yapıtın doğrulanmış görseli yüklenemedi. " +
+      '<a target="_blank" rel="noopener" href="https://commons.wikimedia.org/w/index.php?search=' +
+      encodeURIComponent("Van Gogh " + w.it) + '&title=Special:MediaSearch&type=image">Commons\u2019ta ara →</a>';
+    img.replaceWith(box);
+  }, sorgu(w));
+
+  cozumleW(w).then(k => {
+    if (k) img.src = fp(k.dosya, 1600);
+    else yedekZinciri();
+  });
+  img.addEventListener("load", () => {
+    if (img.naturalHeight / img.naturalWidth > 1.15){
+      const p = fig.closest(".plate");
+      if (p) p.classList.add("portrait");
+    }
+  });
+  fig.appendChild(img);
+  const cap = document.createElement("figcaption");
+  cap.className = "tomb";
+  cap.textContent = w.title + " (" + w.it + "), " + w.date + " · " + w.yer + " · " + w.kat;
+  fig.appendChild(cap);
+  return fig;
+}
+
+/* ---------- fırça merceği ---------- */
+/* Ekrana giren merceği açar, çıkanı kapatır — bellek ve katman kontrolü */
+const mercekIO = ("IntersectionObserver" in window)
+  ? new IntersectionObserver(gr => gr.forEach(g => {
+      if (g.isIntersecting){ if (g.target._ac) g.target._ac(); }
+      else { if (g.target._kapat) g.target._kapat(); }
+    }), { rootMargin: "300px 0px" })
+  : { observe(el){ if (el._ac) el._ac(); } };
+
+function mercek(w){
+  const kok = document.createElement("div");
+  kok.className = "firca";
+
+  const lbl = document.createElement("p");
+  lbl.className = "firca-label";
+  lbl.textContent = "Fırça Darbesi Merceği";
+  kok.appendChild(lbl);
+
+  const yardim = document.createElement("p");
+  yardim.className = "firca-yardim";
+  yardim.textContent = "Soldaki tuval üzerinde bir noktaya tıklayın veya parmağınızı sürükleyin; sağdaki panel o bölgeyi büyütür.";
+  kok.appendChild(yardim);
+
+  const grid = document.createElement("div");
+  grid.className = "firca-grid";
+
+  const map = document.createElement("div");
+  map.className = "firca-map";
+  const mi = document.createElement("img");
+  mi.alt = w.title + " — konum seçici";
+  mi.loading = "lazy";
+  const kutu = document.createElement("span");
+  kutu.className = "firca-box";
+  map.appendChild(mi);
+  map.appendChild(kutu);
+
+  const view = document.createElement("div");
+  view.className = "firca-view";
+
+  grid.appendChild(map);
+  grid.appendChild(view);
+
+  const btns = document.createElement("div");
+  btns.className = "firca-btns";
+  grid.appendChild(btns);
+  kok.appendChild(grid);
+
+  let cozulmus = null;
+  const kaynakDosya = () => cozulmus;
+  cozumleW(w).then(k => {
+    if (!k){ kok.remove(); return; }
+    cozulmus = k.dosya;
+    mi.src = fp(k.dosya, 700);
+    goster(sonX, sonY);
+  });
+
+  let k = (w.odak && w.odak[0] && w.odak[0].k) || 4;
+  let aktif = false, sonX = 50, sonY = 50;
+  let iiif = null, zamanlayici = null;
+
+  const kaynakEtiket = document.createElement("span");
+  kaynakEtiket.style.cssText = "font-family:var(--util);font-size:10px;letter-spacing:.1em;" +
+    "text-transform:uppercase;color:var(--muted);align-self:center;margin-left:.4rem";
+  kaynakEtiket.textContent = "Kaynak: Wikimedia Commons";
+  kaynakEtiket.title = "IIIF yalnızca Art Institute of Chicago koleksiyonundaki " +
+    "yapıtlarda kullanılabilir; diğerlerinde Commons taraması büyütülür.";
+
+  /* Duraklayınca keskin görüntü:
+     IIIF varsa sunucudan bölge kırpımı, yoksa Commons'ın tam çözünürlüklü
+     taramasından CSS büyütmesi (3000 px kaynak, ekranda gerçek doku görünür). */
+  function keskinlestir(){
+    if (!aktif) return;
+    const gen = 100 / k;
+    if (iiif){
+      const x0 = sonX - gen / 2, y0 = sonY - gen / 2;
+      const on = new Image();
+      on.onload = () => {
+        if (!aktif) return;
+        view.style.backgroundImage = "url('" + on.src + "')";
+        view.style.backgroundSize = "cover";
+        view.style.backgroundPosition = "center";
+      };
+      on.src = iiifBolge(iiif.taban, x0, y0, gen, gen, 1200);
+    } else {
+      const dosya = kaynakDosya();
+      if (!dosya) return;
+      const oran = 1 - 1 / k;
+      const pf = v => oran <= 0 ? 50 : Math.max(0, Math.min(100, ((v/100) - 0.5/k)/oran*100));
+      const on = new Image();
+      on.onload = () => {
+        if (!aktif) return;
+        view.style.backgroundImage = "url('" + on.src + "')";
+        view.style.backgroundSize = (k * 100) + "% auto";
+        view.style.backgroundPosition = pf(sonX) + "% " + pf(sonY) + "%";
+      };
+      /* Wikimedia, dosya aslından küçükse özgün boyutu döndürür; en yükseğini isteriz. */
+      on.src = fp(dosya, 5000);
+    }
+  }
+
+  /* Mercek yalnızca ekrana yaklaştığında dokuyu yükler, uzaklaşınca bırakır.
+     Aksi hâlde onlarca büyütülmüş katman aynı anda bellekte kalır. */
+  kok._ac = () => {
+    aktif = true;
+    goster(sonX, sonY);
+    if (iiif === null && w.iiif){
+      iiif = { taban: AIC_IIIF + w.iiif, kurum: "Art Institute of Chicago",
+               kayit: "https://www.artic.edu/artworks/" + (w.aicId || "") };
+      kaynakEtiket.innerHTML = 'Yakınlaştırma: <a href="' + iiif.kayit +
+        '" target="_blank" rel="noopener" style="color:var(--accent)">' +
+        iiif.kurum + '</a> · IIIF';
+      goster(sonX, sonY);
+    } else if (iiif === null && !DONDURULDU && w.en){
+      iiifBul(w.en).then(sonuc => {
+        if (!sonuc) return;
+        iiif = sonuc;
+        kaynakEtiket.innerHTML = 'Yakınlaştırma: <a href="' + sonuc.kayit +
+          '" target="_blank" rel="noopener" style="color:var(--accent)">' + sonuc.kurum + '</a> · IIIF';
+        /* Harita görseli değiştirilmez: yanlış eşleşmede levhaya başka tablo düşerdi. */
+        goster(sonX, sonY);
+      });
+    }
+  };
+  kok._kapat = () => { aktif = false; view.style.backgroundImage = "none"; };
+
+  function goster(cx, cy, yeniK){
+    if (yeniK) k = yeniK;
+    sonX = cx; sonY = cy;
+    const oran = 1 - 1 / k;
+    const p = v => oran <= 0 ? 50 : Math.max(0, Math.min(100, ((v/100) - 0.5/k) / oran * 100));
+    const px = p(cx), py = p(cy);
+    /* anında geri bildirim: CSS ile büyütülmüş orta boy görsel */
+    if (aktif && (iiif || kaynakDosya())){
+      const orta = iiif ? iiifTam(iiif.taban, 1600) : fp(kaynakDosya(), 2000);
+      view.style.backgroundImage = "url('" + orta + "')";
+      view.style.backgroundSize = (k * 100) + "% auto";
+      view.style.backgroundPosition = px + "% " + py + "%";
+      /* duraklayınca sunucudan keskin kırpım iste */
+      clearTimeout(zamanlayici);
+      zamanlayici = setTimeout(keskinlestir, 280);
+    }
+    kutu.style.width  = (100 / k) + "%";
+    kutu.style.height = (100 / k) + "%";
+    kutu.style.left = (px * oran) + "%";
+    kutu.style.top  = (py * oran) + "%";
+  }
+
+  function konumdan(e){
+    const r = map.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    const x = Math.max(0, Math.min(100, (t.clientX - r.left) / r.width * 100));
+    const y = Math.max(0, Math.min(100, (t.clientY - r.top) / r.height * 100));
+    goster(x, y);
+    [...btns.querySelectorAll("button")].forEach(b => b.classList.remove("on"));
+  }
+
+  let basili = false;
+  map.addEventListener("pointerdown", e => { basili = true; map.setPointerCapture(e.pointerId); konumdan(e); });
+  map.addEventListener("pointermove", e => { if (basili) konumdan(e); });
+  map.addEventListener("pointerup", () => { basili = false; });
+  map.addEventListener("pointercancel", () => { basili = false; });
+
+  (w.odak || [{ad:"Merkez", x:50, y:50, k:4}]).forEach((o, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = o.ad;
+    b.addEventListener("click", () => {
+      goster(o.x, o.y, o.k);
+      [...btns.querySelectorAll("button")].forEach(x => x.classList.remove("on"));
+      b.classList.add("on");
+    });
+    btns.appendChild(b);
+    if (i === 0) b.classList.add("on");
+  });
+
+  const artir = document.createElement("button");
+  artir.type = "button";
+  artir.className = "zoom";
+  artir.textContent = "+ büyüt";
+  artir.addEventListener("click", () => {
+    const cx = parseFloat(kutu.style.left) / (1 - 1/k) || 50;
+    const cy = parseFloat(kutu.style.top) / (1 - 1/k) || 50;
+    goster(cx, cy, Math.min(9, k + 2));
+  });
+  btns.appendChild(artir);
+  btns.appendChild(kaynakEtiket);
+
+  const ilk = (w.odak && w.odak[0]) || {x:50, y:50, k:4};
+  mi.addEventListener("load", () => goster(ilk.x, ilk.y, ilk.k), {once:true});
+  mercekIO.observe(kok);
+
+  return kok;
+}
+
+const platesEl = document.getElementById("plates");
+const railEl = document.getElementById("rail");
+let plateNo = 0;
+
+ERAS.forEach((era, ei) => {
+  const sec = document.createElement("section");
+  sec.className = "era";
+  sec.id = "donem-" + ei;
+  sec.innerHTML =
+    '<span class="era-num">' + era.num + '</span>' +
+    '<div class="years">' + era.years + '</div>' +
+    '<h3>' + era.title + '</h3><p>' + era.text + '</p>';
+  platesEl.appendChild(sec);
+
+  WORKS.filter(w => w.era === ei).forEach(w => {
+    const art = document.createElement("article");
+    art.className = "plate";
+
+    const head = document.createElement("div");
+    head.className = "plate-head";
+    head.innerHTML =
+      '<span class="plate-no">Levha ' + String(++plateNo).padStart(2,"0") + '</span>' +
+      '<span class="plate-date">' + w.date + '</span>' +
+      '<h4>' + w.title +
+        '<span>' + w.it + (w.en && w.en !== w.it ? ' &nbsp;·&nbsp; ' + w.en : '') + '</span>' +
+      '</h4>' +
+      '<span class="plate-yer">' + w.yer + '</span>';
+    art.appendChild(head);
+
+    const ana = document.createElement("div");
+    ana.className = "plate-main";
+    ana.appendChild(figureFor(w));
+    const metin = document.createElement("div");
+    ana.appendChild(metin);
+    art.appendChild(ana);
+
+    const specs = document.createElement("div");
+    specs.className = "specs";
+    specs.innerHTML =
+      '<span>Tarih <b>' + w.date + '</b></span>' +
+      '<span>Teknik <b>' + w.mal + '</b></span>' +
+      '<span>Ölçü <b>' + w.olcu + '</b></span>' +
+      '<span>Koleksiyon <b>' + w.yer + '</b></span>' +
+      '<span>Katalog <b>' + w.kat + '</b></span>';
+    metin.appendChild(specs);
+
+    if (w.mektup){
+      const m = document.createElement("blockquote");
+      m.className = "mektup";
+      m.innerHTML = "<q>" + w.mektup.m + "</q><cite>" + w.mektup.k + "</cite>";
+      metin.appendChild(m);
+    }
+
+    const an = document.createElement("div");
+    an.className = "analysis";
+    const col = document.createElement("div");
+    col.innerHTML = w.text.map(p => "<p>" + p + "</p>").join("");
+    an.appendChild(col);
+    const yan = document.createElement("aside");
+    yan.className = "teknik";
+    yan.innerHTML = "<b>Fırça Notu</b>" + (w.teknik || "");
+    an.appendChild(yan);
+    metin.appendChild(an);
+
+    platesEl.appendChild(art);
+  });
+
+  const btn = document.createElement("button");
+  btn.className = "rail-item";
+  btn.textContent = era.years.split(" — ")[0];
+  btn.addEventListener("click", () =>
+    document.getElementById("donem-" + ei).scrollIntoView({block:"start"}));
+  railEl.appendChild(btn);
+});
+
+const tbNav = document.getElementById("tb-nav");
+ERAS.forEach((era, ei) => {
+  const b = document.createElement("button");
+  b.textContent = era.num;
+  b.title = era.title;
+  b.addEventListener("click", () =>
+    document.getElementById("donem-" + ei).scrollIntoView({block:"start"}));
+  tbNav.appendChild(b);
+});
+const ob = document.createElement("button");
+ob.textContent = "Otoportreler";
+ob.addEventListener("click", () =>
+  document.getElementById("otoportreler").scrollIntoView({block:"start"}));
+tbNav.appendChild(ob);
+const db = document.createElement("button");
+db.textContent = "Okuma Dizisi";
+db.addEventListener("click", () =>
+  document.getElementById("dizi").scrollIntoView({block:"start"}));
+tbNav.appendChild(db);
+const tbBtns = [...tbNav.querySelectorAll("button")].slice(0, ERAS.length);
+const railBtns = [...railEl.querySelectorAll(".rail-item")];
+const eraSecs = ERAS.map((_, i) => document.getElementById("donem-" + i));
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting){
+      const idx = eraSecs.indexOf(e.target);
+      railBtns.forEach((b, i) => b.classList.toggle("on", i === idx));
+      tbBtns.forEach((b, i) => b.classList.toggle("on", i === idx));
+    }
+  });
+}, { rootMargin: "-45% 0px -50% 0px" });
+eraSecs.forEach(s => io.observe(s));
+if (railBtns[0]) railBtns[0].classList.add("on");
+
+/* ==================================================================
+   OTOPORTRELER — kronolojik palet tarihi
+   palet: o tabloda hakim renk ailesi (sirit olarak gosterilir)
+   ================================================================== */
+const OTO = [
+{donem:"Paris. Karanlıktan çıkış · 1886", kartlar:[
+ {en:"Self-Portrait with Dark Felt Hat", nl:"Zelfportret met donkere vilthoed", yil:"1886",
+  yer:"Van Gogh Museum", palet:["#3b3227","#6b5c44","#8a8071","#2c2a26"],
+  not:"Paris'e varışından aylar sonra. Palet hâlâ Nuenen'in toprak rengindedir; fon kahverengi, ten grileşmiş. Bu tablo dizinin sıfır noktasıdır. Bundan sonrası bir renk hikâyesidir."},
+ {en:"Self-Portrait", nl:"Zelfportret", yil:"1886", yer:"Kröller-Müller Museum",
+  palet:["#4a4034","#7d6f57","#9a9282","#33302b"],
+  not:"Aynı yılın ikinci yarısı. Fırça kısalmaya başlamış ama renk henüz ayrışmamış; geçiş dönemi tuvallerinin tipik örneği."}]},
+
+{donem:"Paris. Neo-Empresyonizm ile temas · 1887", kartlar:[
+ {en:"Self-Portrait with Straw Hat", nl:"Zelfportret met strohoed", yil:"1887",
+  yer:"Van Gogh Museum", palet:["#e0b64a","#7fa8c9","#c9723a","#f0e2c0"],
+  not:"Sarı hasır şapka ile mavi fon: tamamlayıcı çift ilk kez bir otoportrede sistemli olarak kullanılıyor. Vuruşlar kısa, ayrık ve yönlü."},
+ {en:"Self-Portrait", nl:"Zelfportret", yil:"1887", yer:"Art Institute of Chicago",
+  palet:["#8fb4d6","#d97b3f","#e8d9a8","#4a6f95"],
+  not:"Neo-Empresyonizm'in en metodik uygulaması. Fon, yüzden dışa doğru ışınlanan noktasal vuruşlarla örülmüş; renkler paletle değil tuvalde karışıyor."},
+ {en:"Self-Portrait with Grey Felt Hat", nl:"Zelfportret met grijze vilthoed", yil:"1887",
+  yer:"Van Gogh Museum", palet:["#2e5f8a","#d98a3d","#c9c2a8","#1d3f5e"],
+  not:"Paris döneminin doruğu. Turuncu-mavi ve sarı-mor çiftleri hem yüzde hem fonda tekrarlanır; göz darbeleri kendisi birleştirir."},
+ {en:"Self-Portrait as a Painter", nl:"Zelfportret als schilder", yil:"1888",
+  yer:"Van Gogh Museum", palet:["#c94f2e","#3f6ea3","#e6c46a","#8a4a2a"],
+  not:"Arles'a gitmeden hemen önce, paletiyle birlikte. Van Gogh bunu kendi teknik durum raporu sayar; mektubunda 'yüzümde ölümün rengi vardı' diye yazar."}]},
+
+{donem:"Arles ve Saint-Rémy. Kriz ve dönüş · 18881889", kartlar:[
+ {en:"Self-Portrait Dedicated to Paul Gauguin", nl:"Zelfportret opgedragen aan Paul Gauguin",
+  yil:"1888", yer:"Harvard Art Museums", palet:["#8fae8a","#c9a86a","#5c7a5c","#e0d6b8"],
+  not:"Gauguin'e armağan. Van Gogh kendini bir Japon rahibi gibi resmettiğini yazar: kafa traşlı, gözler çekik, fon soluk yeşil. Ortak atölye hayalinin en umutlu belgesi."},
+ {en:"Self-Portrait with Bandaged Ear", nl:"Zelfportret met verbonden oor", yil:"1889",
+  yer:"Courtauld Gallery", palet:["#c9502e","#2e6b52","#e8e0d0","#1f4a3a"],
+  not:"Krizden haftalar sonra. Sağda turuncu-kırmızı duvar, solda yeşil palto; yüz tam bu sınırda durur. Arkada bir Japon baskısı ve bir şövale. Estetik programın değişmediği beyanı."},
+ {en:"Self-Portrait with Bandaged Ear and Pipe", nl:"Zelfportret met verbonden oor en pijp",
+  yil:"1889", sabit:"Van Gogh - Selbstbildnis mit verbundenem Ohr und Pfeife.jpeg", yer:"Niarchos Collection", palet:["#d94f2a","#e8c04a","#3f6b8a","#2a2620"],
+  not:"Aynı haftaların ikinci versiyonu. Kürk şapka, pipo, kırmızı-turuncu fon. Daha az mesafeli, daha doğrudan; hastalığı bir konu değil bir durum olarak gösterir."},
+ {en:"Self-Portrait", nl:"Zelfportret", yil:"1889", yer:"National Gallery of Art",
+  palet:["#6b8fa8","#c98a5c","#8aa8b8","#3f5f75"],
+  not:"Saint-Rémy'nin ilk aylarından. Fon burgulanmaya başlamış ama henüz Eylül otoportresindeki yoğunluğa varmamıştır."},
+ {en:"Self-Portrait", nl:"Zelfportret", yil:"1889", yer:"Musée d'Orsay",
+  palet:["#5a8a8a","#c9a86a","#2e5f5f","#a8c4bc"],
+  not:"Bilinen son otoportre ve dizinin kapanışı. Zemin, giysi ve yüz tek bir mavi-yeşil ailede tutulmuş; yalnızca saç ve sakal turuncuyla ayrılmış. Fondaki burgular Yıldızlı Gece'nin göğüyle aynı dildedir."},
+ ]}
+];
+
+(() => {
+  const kok = document.getElementById("oto-liste");
+  if (!kok) return;
+  /* Ayni tabloyu iki kartta gostermeyiz: Wikidata'da bircok otoportre
+     ayni etiketi tasidigi icin eslesme cakisabiliyor. */
+  const kullanilan = new Set();
+  OTO.forEach(grup => {
+    const b = document.createElement("h3");
+    b.className = "oto-donem";
+    b.textContent = grup.donem;
+    kok.appendChild(b);
+    const grid = document.createElement("div");
+    grid.className = "oto-grid";
+    kok.appendChild(grid);
+
+    grup.kartlar.forEach(k => {
+      const kart = document.createElement("div");
+      kart.className = "oto-kart";
+      const im = document.createElement("img");
+      im.alt = k.en + ", " + k.yil;
+      im.loading = "lazy";
+      kart.appendChild(im);
+      const ad = document.createElement("span");
+      ad.className = "ad";
+      ad.textContent = k.en + ", " + k.yil;
+      kart.appendChild(ad);
+      const kur = document.createElement("span");
+      kur.className = "kur";
+      kur.textContent = k.yer;
+      kart.appendChild(kur);
+      const pal = document.createElement("span");
+      pal.className = "palet";
+      (k.palet || []).forEach(c => {
+        const i = document.createElement("i");
+        i.style.background = c;
+        pal.appendChild(i);
+      });
+      kart.appendChild(pal);
+      const p = document.createElement("p");
+      p.textContent = k.not;
+      kart.appendChild(p);
+      grid.appendChild(kart);
+
+      const yerlestir = dosya => {
+        if (!dosya || kullanilan.has(dosya)){ kart.remove(); return; }
+        kullanilan.add(dosya);
+        im.src = fp(dosya, 700);
+      };
+      if (k.sabit) yerlestir(k.sabit);
+      else wdBul(k.en, k.nl, k.yil, k.yer).then(w => yerlestir(w && w.dosya));
+    });
+  });
+})();
+
+
+
+
+/* ==================================================================
+   OKUMA DİZİSİ — fırça darbesinin on yılı
+   Her kare: bir tablodan alınmış tek bir yakın çekim.
+   x,y = odak noktası (%), k = büyütme
+   ================================================================== */
+const DIZI = [
+{no:"I", yil:"1884 — 1885", bas:"Darbe biçimin hizmetinde",
+ aciklama:"Nuenen'de fırça, gördüğünü tarif etmek için vardır. Darbe yanağın eğrisini, elin kemiğini, kumaşın kıvrımını izler; kendi başına görünmek istemez. Palet dar tutulmuştur, çünkü mesele renk değil hacimdir. Aşağıdaki dört yakın çekimde fırçanın hep bir yüzeyin yönünü izlediğine dikkat edin.",
+ kareler:[
+  {ad:"Patates Yiyenler", en:"The Potato Eaters", yil:"1885", yer:"Van Gogh Museum", x:44, y:62, k:6,
+   img:["Vincent Van Gogh - The Potato Eaters - Google Art Project (5776925).jpg","Vincent van Gogh - The potato eaters - Google Art Project (3096267).jpg","Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg","Vincent van Gogh - The Potato Eaters - Google Art Project.jpg"],
+   ara:"Van Gogh Potato Eaters 1885 painting",
+   not:"Eller. Darbe parmak eklemlerinin üzerinden geçer; boya biçimi taklit eder, ona eklenmez."},
+  {ad:"Beyaz Başlıklı Köylü Kadın", en:"Head of a Peasant Woman with White Cap", nl:"Kop van een vrouw met witte muts", yer:"Van Gogh Museum", yil:"1885", x:48, y:42, k:6,
+   img:["Kop van een vrouw met witte muts (Head of a Woman with White Cap) - s0164V1962 - Van Gogh Museum.jpg","Vincent van Gogh - Head of a woman - Google Art Project.jpg","Vincent van Gogh - Kop van een vrouw met witte muts - Google Art Project.jpg","Vincent van Gogh - Head of a Peasant Woman with White Cap - Google Art Project.jpg","Vincent van Gogh - Head of a peasant woman with white cap - Google Art Project.jpg"],
+   ara:"Van Gogh head peasant woman white cap 1885",
+   not:"Yanak. Kısa darbeler hacmi döndürür; ten geçişleri ıslak boya üzerine ıslak boyayla kurulmuş."},
+  {ad:"Dokumacı", en:"Weaver", yer:"Museum of Fine Arts, Boston", yil:"1884", x:40, y:52, k:6,
+   img:["Vincent van Gogh - Weaver - Google Art Project.jpg"],
+   ara:"Van Gogh weaver loom 1884 painting",
+   not:"Tezgâh. Ahşabın doğrusal yapısı fırçayı da doğrusallaştırır; nesne, darbenin yönünü dikte eder."},
+  {ad:"Nuenen'de Eski Kule", en:"The Old Church Tower at Nuenen", nl:"Het oude kerkje te Nuenen", yil:"1885", x:50, y:60, k:6,
+   img:["Vincent van Gogh - Het oude kerkje te Nuenen - Google Art Project.jpg","Vincent van Gogh - The Old Church Tower at Nuenen - Google Art Project.jpg","Vincent van Gogh - The old church tower at Nuenen - Google Art Project.jpg"],
+   ara:"Van Gogh old church tower Nuenen peasant churchyard 1885",
+   not:"Duvar. Taş dokusu kalın ve düzensiz boyayla verilmiş. Ama hâlâ taşı anlatmak için."}
+ ]},
+
+{no:"II", yil:"1886 — 1887", bas:"Darbe kısalır, renk ayrışır",
+ aciklama:"Paris'te iki yıl içinde her şey değişir. Empresyonizm ve Neo-Empresyonizm'le temas, uzun tarif edici hamleyi kısa ve ayrık bir vuruşa böler. Renk artık paletle karıştırılmaz, tuvalde yan yana konur ve birleştirme işi göze bırakılır. Fırça burada ilk kez kendini göstermeye başlar.",
+ kareler:[
+  {ad:"Gri Keçe Şapkalı Otoportre", en:"Self-Portrait with Grey Felt Hat", yil:"1887", yer:"Van Gogh Museum", x:14, y:24, k:8,
+   img:["Vincent van Gogh - Self-Portrait with Grey Felt Hat - Google Art Project.jpg","Vincent van Gogh - Self-portrait with grey felt hat - Google Art Project.jpg"],
+   ara:"Van Gogh self portrait grey felt hat 1887",
+   not:"Zemin. Yüzden dışa doğru ışınlanan çizgiler; artık hiçbir şeyi tarif etmiyorlar, ritim kuruyorlar."},
+  {ad:"Montmartre'da Sebze Bahçeleri", en:"Montmartre: Mills and Vegetable Gardens", yil:"1887", yer:"Van Gogh Museum", x:44, y:70, k:7,
+   img:["Vincent van Gogh - Montmartre- molens en moestuinen - Google Art Project.jpg","Vincent van Gogh - Montmartre: Mills and Vegetable Gardens - Google Art Project.jpg","Vincent van Gogh - Vegetable Gardens in Montmartre - Google Art Project.jpg"],
+   ara:"Van Gogh vegetable gardens Montmartre 1887",
+   not:"Toprak. Yan yana konmuş yeşil, pembe ve mavi vuruşlar; hiçbiri karıştırılmamış."},
+  {ad:"Ayçiçekleri (natürmort)", en:"Four Cut Sunflowers", nl:"Vier uitgebloeide zonnebloemen", yer:"Kröller-Müller Museum", yil:"1887", x:46, y:48, k:7,
+   img:["Van Gogh - Vier verblühte Sonnenblumen.jpeg","Vincent van Gogh - Vier uitgebloeide zonnebloemen - Google Art Project.jpg","Vincent van Gogh - Four Cut Sunflowers - Google Art Project.jpg"],
+   ara:"Van Gogh four cut sunflowers 1887",
+   not:"Taç yaprağı. Vuruş kısalmış ve kalınlaşmış; bir yıl sonraki Arles ayçiçeklerinin provası."},
+  {ad:"Le Tambourin'de Agostina Segatori", en:"Agostina Segatori Sitting in the Cafe du Tambourin", yil:"1887", yer:"Van Gogh Museum", x:44, y:34, k:7,
+   img:["Vincent van Gogh - Agostina Segatori Sitting in the Cafe du Tambourin - Google Art Project.jpg","Vincent van Gogh - In the café - Agostina Segatori in Le Tambourin - Google Art Project.jpg"],
+   ara:"Van Gogh Agostina Segatori Tambourin 1887",
+   not:"Yüz. Ten hâlâ modellenmiş, ama arka plan çoktan ayrık vuruşlara geçmiş. Ikisi bir arada."}
+ ]},
+
+{no:"III", yil:"1887", bas:"Japon dersi: kontur ve düz alan",
+ aciklama:"Japon ağaç baskıları Van Gogh'a fırçadan bağımsız bir şey öğretir: rengi tek bir düz alan olarak bırakma cesareti ve biçimi koyu bir konturla kesme hakkı. Bu üç karede boya neredeyse dokusuzdur; iş, sınırın kendisine devredilmiştir.",
+ kareler:[
+  {ad:"Çiçek Açan Erik Ağacı (Hiroshige'den)", en:"Flowering Plum Orchard (after Hiroshige)", nl:"Bloeiende pruimenboomgaard (naar Hiroshige)", yer:"Van Gogh Museum", yil:"1887", x:34, y:30, k:7,
+   img:["Vincent van Gogh - Bloeiende pruimenboomgaard- naar Hiroshige - Google Art Project.jpg","Vincent van Gogh - Flowering plum orchard (after Hiroshige) - Google Art Project.jpg","Vincent van Gogh - Bloeiende pruimenboomgaard (naar Hiroshige) - Google Art Project.jpg","Vincent van Gogh - Flowering Plum Orchard (after Hiroshige) - Google Art Project.jpg"],
+   ara:"Van Gogh flowering plum orchard after Hiroshige 1887",
+   not:"Çiçekler. Düz kırmızı zemin üzerine tek tek kondurulmuş beyaz noktalar; ara ton yok."},
+  {ad:"Courtisane (Eisen'den)", en:"Courtesan (after Eisen)", yil:"1887", yer:"Van Gogh Museum", x:50, y:44, k:6,
+   img:["Courtisane (naar Eisen) - s0116V1962 - Van Gogh Museum.jpg","Vincent van Gogh - Courtesan (after Eisen) - Google Art Project.jpg"],
+   ara:"Van Gogh courtesan after Eisen 1887",
+   not:"Giysi. Desen boyayla değil konturla kuruluyor; hacim tümüyle terk edilmiş."},
+  {ad:"Père Tanguy Portresi", en:"Portrait of Pere Tanguy", yil:"1887", yer:"Musée Rodin", x:20, y:20, k:7,
+   img:["Vincent van Gogh - Portrait of Pere Tanguy 1887-8.JPG","Van Gogh - Portrait of Pere Tanguy 1887-8.JPG","Vincent van Gogh - Portrait of Pere Tanguy - Google Art Project.jpg"],
+   ara:"Van Gogh portrait Pere Tanguy 1887 Rodin",
+   not:"Fondaki baskılar. İnce, düz, dokusuz. Önündeki ceketin kalın hamleleriyle aynı tuvalde."}
+ ]},
+
+{no:"IV", yil:"1888 ilkbaharı", bas:"Arles: hız ve incelik",
+ aciklama:"Şubat 1888'de güneye iner. Meyve bahçeleri iki hafta içinde açar ve Van Gogh onları kaybetmeden yakalamak için hızlanır. Bu dönemin darbesi ince, seyrek ve aceleci; tuvalin astarı yer yer açıkta bırakılır. Boyanın azlığı bir eksiklik değil, bir zamanlama kararıdır.",
+ kareler:[
+  {ad:"Pembe Şeftali Ağacı (Mauve'un Anısına)", en:"Pink Peach Trees (Souvenir de Mauve)", nl:"De roze perzikboom", yer:"Kröller-Müller Museum", yil:"1888", x:44, y:38, k:7,
+   img:["Vincent van Gogh - De roze perzikboom - Google Art Project.jpg","Vincent van Gogh - Pink Peach Trees (Souvenir de Mauve) - Google Art Project.jpg","Vincent van Gogh - Souvenir de Mauve - Google Art Project.jpg"],
+   ara:"Van Gogh pink peach tree souvenir de Mauve 1888",
+   not:"Dallar. Açıkta bırakılmış astar, çiçeklerin arasındaki havayı üretiyor."},
+  {ad:"Beyaz Meyve Bahçesi", en:"The White Orchard", yil:"1888", yer:"Van Gogh Museum", x:50, y:44, k:7,
+   img:["Vincent van Gogh - The white orchard - Google Art Project.jpg","Vincent van Gogh - The White Orchard - Google Art Project.jpg"],
+   ara:"Van Gogh white orchard 1888",
+   not:"Çiçek kütlesi. Kısa ve seyrek vuruşlar; boya tuvali kaplamıyor, üzerinde geziniyor."},
+  {ad:"Langlois Köprüsü", en:"The Langlois Bridge at Arles", yer:"Van Gogh Museum", yil:"1888", nl:"De brug van Langlois", x:30, y:78, k:7,
+   img:["Vincent Van Gogh 0014.jpg","Vincent van Gogh - De brug van Langlois - Google Art Project.jpg","Vincent van Gogh - The Langlois Bridge at Arles with Women Washing - Google Art Project.jpg","Vincent van Gogh - The Langlois Bridge at Arles - Google Art Project.jpg"],
+   ara:"Van Gogh Langlois bridge Arles women washing 1888",
+   not:"Su. Yatay, kısa, birbirine bindirilmiş darbeler. Akıntı fırçanın yönüyle anlatılıyor."},
+  {ad:"Saintes-Maries'de Balıkçı Tekneleri", en:"Fishing Boats on the Beach at Les Saintes-Maries-de-la-Mer", yil:"1888", yer:"Van Gogh Museum", x:40, y:60, k:7,
+   img:["Vincent van Gogh - Vissersboten op het strand van Les Saintes-Maries-de-la-Mer - Google Art Project.jpg","Vincent van Gogh - Fishing boats on the beach at Les Saintes-Maries-de-la-Mer - Google Art Project.jpg","Vincent van Gogh - Fishing Boats on the Beach at Les Saintes-Maries-de-la-Mer - Google Art Project.jpg"],
+   ara:"Van Gogh fishing boats beach Saintes-Maries 1888",
+   not:"Kum. Tek yönlü uzun süpürmeler; hız artık teknikte görünür hâle geliyor."}
+ ]},
+
+{no:"V", yil:"1888 yazı", bas:"Sarı bir program",
+ aciklama:"Haziran-Ağustos aylarında renk bir tercih olmaktan çıkıp bir sisteme dönüşür. Sarı, Van Gogh için güneyin ışığının değil, bir yaşam duygusunun karşılığıdır. Fırça bu kez rengi taşımak için kalınlaşır: boya tüpten çıkar çıkmaz, neredeyse inceltilmeden sürülür.",
+ kareler:[
+  {ad:"Hasat (La Crau Ovası)", en:"The Harvest (La Crau)", nl:"De oogst", yer:"Van Gogh Museum", yil:"1888", x:30, y:82, k:8,
+   img:["Vincent van Gogh - De oogst - Google Art Project.jpg","Vincent van Gogh - The Harvest (La Crau) - Google Art Project.jpg"],
+   ara:"Van Gogh the harvest La Crau 1888",
+   not:"Ön plan ekini. Kısa dik vuruşlar; aynı tuvalde uzak tarlalar düz ve geniş bırakılmış."},
+  {ad:"Ayçiçekleri", en:"Sunflowers", yer:"National Gallery", yil:"1888", nl:"Zonnebloemen", x:46, y:34, k:9,
+   img:["Vincent Willem van Gogh, Dutch - Sunflowers - Google Art Project.jpg","Vincent van Gogh - Sunflowers - VGM F458.jpg","Vincent van Gogh - Sunflowers - Google Art Project.jpg"],
+   ara:"Van Gogh sunflowers 1888 National Gallery",
+   not:"Tohum diski. Dairesel hareketlerle örülmüş kabartma; boya artık bir yüzey değil, bir kütle."},
+  {ad:"Ekinci (Batan Güneşle)", en:"The Sower", yer:"Kröller-Müller Museum", yil:"1888", x:46, y:30, k:8,
+   img:["Sower at Sunset - Vincent Van Gogh.jpg","Vincent van Gogh - The Sower - Google Art Project.jpg","Vincent Willem van Gogh - Sower with Setting Sun.jpg","Vincent van Gogh - The sower - Google Art Project.jpg"],
+   ara:"Van Gogh sower setting sun 1888 Kroller-Muller",
+   not:"Güneş. Eşmerkezli halkalar hâlinde sürülmüş sarı; bir yıl sonraki göksel burguların tohumu."},
+  {ad:"Saman Yığınları", en:"Haystacks in Provence", yer:"Kröller-Müller Museum", yil:"1888", x:44, y:56, k:8,
+   img:["Van Gogh - Heuschober in der Provence.jpeg","Vincent van Gogh - Haystacks in Provence - Google Art Project.jpg"],
+   ara:"Van Gogh haystacks Provence 1888",
+   not:"Yığın. Darbe samanın yönünü izliyor ama artık ondan daha görünür durumda."}
+ ]},
+
+{no:"VI", yil:"1888 sonbaharı", bas:"Siyahsız karanlık",
+ aciklama:"Van Gogh'un gece programı teknik bir iddiadır: karanlık siyahla değil, koyu mavi ve morla kurulacaktır. Bu üç karede fırçanın iki ayrı işi vardır. Işık kaynağını kalın ve noktasal biçimde inşa etmek, karanlığı ise geniş ve akışkan bırakmak.",
+ kareler:[
+  {ad:"Gece Kafe Terası", en:"Cafe Terrace at Night", yil:"1888", nl:"Caféterras bij nacht", yer:"Kröller-Müller Museum", x:56, y:14, k:8,
+   img:["Van Gogh - Terrace of a Café at Night (Place du Forum) 1888.jpg","Van Gogh - Terrasse des Caféhauses am Abend.jpeg"],
+   ara:"Van Gogh cafe terrace at night 1888 Kroller-Muller",
+   not:"Yıldızlar. Her biri ayrı bir boya yığını; gökyüzü ise düz ve derin."},
+  {ad:"Gece Kafe", en:"The Night Cafe", yil:"1888", nl:"Het nachtcafé", yer:"Yale University Art Gallery", x:36, y:22, k:8,
+   img:["Vincent Willem van Gogh - The Night Café.jpg","Vincent van Gogh - The Night Cafe.jpg","Vincent van Gogh - The Night Cafe - Google Art Project.jpg"],
+   ara:"Van Gogh night cafe 1888 Yale",
+   not:"Lamba halesi. Eşmerkezli halkalar; ışık burada bir nesne gibi modelleniyor."},
+  {ad:"Rhône Üzerinde Yıldızlı Gece", en:"Starry Night Over the Rhone", yil:"1888", nl:"Sterrennacht boven de Rhône", yer:"Musée d'Orsay", x:44, y:66, k:8,
+   img:["Starry Night Over the Rhone.jpg","Vincent van Gogh - Starry Night - Google Art Project.jpg","Vincent van Gogh - Starry Night Over the Rhone - Google Art Project.jpg"],
+   ara:"Van Gogh starry night over the Rhone 1888 Orsay",
+   not:"Su yansıması. Dikey sarı sütunlar kısa vuruşlarla kırılıyor. Gaz ışığının suda titremesi."}
+ ]},
+
+{no:"VII", yil:"1888 — 1889", bas:"Portre: darbe karakter taşır",
+ aciklama:"Arles portrelerinde fırça bir kişilik ölçütüne dönüşür. Roulin'in sakalı ile Madame Ginoux'nun düz sarı zemini aynı elden çıkar, ama bambaşka iki hızda. Van Gogh modelin karakterini renkle ve dokuyla, benzerlikten önce kurar.",
+ kareler:[
+  {ad:"Postacı Joseph Roulin", en:"Portrait of Joseph Roulin", yer:"Museum of Fine Arts, Boston", yil:"1888", x:50, y:56, k:8,
+   img:["Vincent van Gogh - Portrait of Joseph Roulin - Google Art Project.jpg"],
+   ara:"Van Gogh portrait Joseph Roulin 1888 Boston",
+   not:"Sakal. Birbirine dolanan uzun darbeler; üniformanın düzlüğüyle tam karşıtlık."},
+  {ad:"Zuav Er", en:"The Zouave", yil:"1888", yer:"Van Gogh Museum", x:48, y:40, k:8,
+   img:["Van Gogh - Der Zuave (Halbfigur).jpeg","Vincent van Gogh - The Zouave - Google Art Project.jpg"],
+   ara:"Van Gogh the zouave 1888",
+   not:"Kırmızı pantolon ve mavi ceket. Renk çifti bedeni ikiye bölüyor, darbe ise her alanda ayrı."},
+  {ad:"L'Arlésienne (Madame Ginoux)", en:"L'Arlesienne Madame Joseph-Michel Ginoux", yer:"Museu de Arte de São Paulo", sabit:"Van Gogh - A Arlesiana.jpg", yil:"1888", x:44, y:34, k:7,
+   img:["Vincent van Gogh - L'Arlesienne Madame Joseph-Michel Ginoux - Google Art Project.jpg","Vincent van Gogh - L'Arlésienne (Madame Ginoux) - Google Art Project.jpg"],
+   ara:"Van Gogh Arlesienne Madame Ginoux 1888 Metropolitan",
+   not:"Yüz ve kontur. Zemin tek hamlede, ince; yüz ise modellenmiş. Iki rejim, bir sınır."},
+  {ad:"La Berceuse (Augustine Roulin)", en:"Madame Roulin Rocking the Cradle", yer:"Art Institute of Chicago", yil:"1889", x:20, y:24, k:8,
+   img:["Vincent van Gogh - Madame Roulin Rocking the Cradle - Google Art Project.jpg","Vincent van Gogh - La Berceuse (Portrait of Madame Roulin) - Google Art Project.jpg"],
+   ara:"Van Gogh La Berceuse Madame Roulin 1889",
+   not:"Duvar kâğıdı. Desen ince fırçayla, düz zemin üzerine tek tek konmuş; neredeyse bir dokuma."}
+ ]},
+
+{no:"VIII", yil:"1889", bas:"Saint-Rémy: darbe biçimden kopar",
+ aciklama:"Dizinin dönüm noktası burasıdır. Fırça artık bir nesnenin yüzeyini izlemez; gökyüzü, toprak ve ağaç aynı kıvrımlı hareketle işlenir ve aralarındaki fark yalnızca renkte kalır. Darbe kendi başına bir kuvvet alanına dönüşmüştür. Resimde durağan hiçbir yüzey yoktur.",
+ kareler:[
+  {ad:"Yıldızlı Gece", en:"The Starry Night", yil:"1889", nl:"De sterrennacht", yer:"Museum of Modern Art", x:44, y:30, k:9,
+   img:["Van Gogh - Starry Night - Google Art Project.jpg","Van Gogh - Starry Night.jpg","VanGogh-starry night ballance1.jpg","Vincent van Gogh - The Starry Night - Google Art Project.jpg"],
+   ara:"Van Gogh The Starry Night 1889 MoMA",
+   not:"Büyük burgu. Boya tüpten doğrudan sürülmüş; kanal o kadar yüksek ki kendi gölgesini üretiyor."},
+  {ad:"Zeytinlikler", en:"The Olive Trees", yer:"Metropolitan Museum of Art", yil:"1889", x:34, y:56, k:8,
+   img:["Vincent van Gogh - The Olive Trees - Google Art Project.jpg","Vincent van Gogh - Olive Trees - Google Art Project.jpg"],
+   ara:"Van Gogh olive trees 1889 Metropolitan",
+   not:"Gövde ve toprak. Aynı kıvrım, iki farklı renk. Fırça nesne değiştirdiğinde durmuyor."},
+  {ad:"Servili Buğday Tarlası", en:"Wheat Field with Cypresses", yil:"1889", nl:"Korenveld met cipressen", yer:"National Gallery", x:30, y:18, k:8,
+   img:["Vincent van Gogh - Wheat Field with Cypresses (National Gallery version).jpg","Vincent van Gogh - Wheat Field with Cypresses - Google Art Project.jpg"],
+   ara:"Van Gogh wheat field with cypresses 1889 National Gallery",
+   not:"Bulut. Yıldızlı Gece'nin burgusu gündüze taşınmış; hareket dairesel değil, yatay."},
+  {ad:"Otoportre", en:"Self-Portrait", yer:"Musée d'Orsay", yil:"1889", x:16, y:22, k:9,
+   img:["Vincent van Gogh - Self-Portrait - Google Art Project.jpg","Vincent van Gogh - Self-Portrait - Google Art Project (454045).jpg"],
+   ara:"Van Gogh self portrait 1889 Orsay",
+   not:"Zemin burgusu. Aynı dil, bu kez bir insanın çevresinde. Fon psikolojik bir alana dönüşmüş."},
+  {ad:"Servi ve Yıldızlı Yol", en:"Road with Cypress and Star", yil:"1890", nl:"Weg met cipres en ster", yer:"Kröller-Müller Museum", x:50, y:16, k:8,
+   img:["Vincent van Gogh - Country road in Provence by night - Google Art Project.jpg","Road with Cypress and Star.jpg","Vincent van Gogh - Road with Cypress and Star - Google Art Project.jpg"],
+   ara:"Van Gogh road with cypress and star 1890 Kroller-Muller",
+   not:"Servi tepesi. Yukarı çekilen alev benzeri darbeler; ağaç ile ateş ayrımı kalkmış."}
+ ]},
+
+{no:"IX", yil:"1890", bas:"Auvers: kırılma ve hız",
+ aciklama:"Son yetmiş günde format genişler, darbe kısalır ve sertleşir. Saint-Rémy'nin akıcı burgusu yerini kesik, birbirini kesen vuruşlara bırakır. Bazı tuvallerde astar açıkta kalır. Resim bitmiş değil, bırakılmıştır. Dizinin sonu bir doruk değil, bir kopuştur.",
+ kareler:[
+  {ad:"Auvers'daki Kilise", en:"The Church at Auvers", yil:"1890", nl:"De kerk van Auvers", yer:"Musée d'Orsay", x:20, y:14, k:8,
+   img:["Vincent van Gogh - The Church in Auvers-sur-Oise, View from the Chevet - Google Art Project.jpg","Vincent van Gogh - The Church at Auvers - Google Art Project.jpg"],
+   ara:"Van Gogh church at Auvers 1890 Orsay",
+   not:"Gökyüzü. Sık ve paralel darbeler; duvarın dalgalı yüzeyiyle aynı tuvalde çarpışıyor."},
+  {ad:"Doktor Gachet'nin Portresi", en:"Portrait of Dr. Gachet", yer:"Musée d'Orsay", yil:"1890", x:78, y:20, k:8,
+   img:["Portrait of Dr. Gachet.jpg","Vincent van Gogh - Portrait of Dr. Gachet - Google Art Project.jpg"],
+   ara:"Van Gogh portrait of Doctor Gachet 1890",
+   not:"Fon. Dalga dalga mavi; figürün yüzü ise kontrollü ve düz. Gerilim bu farkta."},
+  {ad:"Kargalı Buğday Tarlası", en:"Wheatfield with Crows", yil:"1890", yer:"Van Gogh Museum", x:76, y:72, k:9,
+   img:["Vincent van Gogh - Wheatfield with crows - Google Art Project.jpg","Vincent Van Gogh - Wheatfield with Crows.jpg","Vincent van Gogh - Wheatfield with Crows - Google Art Project.jpg"],
+   ara:"Van Gogh wheatfield with crows 1890",
+   not:"Buğday. Kesişen sarı-turuncu vuruşlar; yön birliği tümüyle çözülmüş."},
+  {ad:"Yağmurda Buğday Tarlası", en:"Wheat Field in Rain", nl:"Korenveld in de regen", yer:"Philadelphia Museum of Art", yil:"1890", x:50, y:50, k:8,
+   img:["Van Gogh - Weizenfeld im Regen.jpeg","Vincent van Gogh - Korenveld in de regen - Google Art Project.jpg","Vincent van Gogh - Wheat Field in Rain - Google Art Project.jpg"],
+   ara:"Van Gogh wheat field in rain Auvers 1890",
+   not:"Yağmur. Tuvalin üstüne çekilmiş düz çizgiler. Boya artık manzarayı örten bir katman."},
+  {ad:"Ağaç Kökleri", en:"Tree Roots", yer:"Van Gogh Museum", yil:"1890", nl:"Boomwortels", x:76, y:30, k:9,
+   img:["Vincent van Gogh - Tree Roots and Trunks (F816).jpg","Vincent van Gogh - Tree roots - Google Art Project.jpg","Vincent van Gogh - Tree Roots - Google Art Project.jpg"],
+   ara:"Van Gogh tree roots 1890 Van Gogh Museum",
+   not:"Açıkta kalan astar. Son tablo, bitmemiş hâliyle kalmış; fırçanın durduğu an görünüyor."}
+ ]}
+];
+
+/* --- görseli çözümle: adaylar → Commons araması --- */
+function cozumleGorsel(adaylar, sorgu){
+  return new Promise(resolve => {
+    let i = 0;
+    const dene = () => {
+      if (i >= adaylar.length){
+        commonsAra(sorgu).then(ad => resolve(ad || null)).catch(() => resolve(null));
+        return;
+      }
+      const t = new Image();
+      t.onload  = () => resolve(adaylar[i]);
+      t.onerror = () => { i++; dene(); };
+      t.src = fp(adaylar[i], 320);
+    };
+    dene();
+  });
+}
+
+/* --- modal --- */
+const modal = () => document.getElementById("modal");
+function modalAc(dosya, ad, alt){
+  document.getElementById("modal-ad").textContent = ad;
+  document.getElementById("modal-alt").textContent = alt;
+  const g = document.getElementById("modal-govde");
+  g.innerHTML = "";
+  g.appendChild(mercekURL(fp(dosya, 1600), ad, fp(dosya, 700)));
+  /* modal açıldıktan sonra IIIF bulunursa keskin sürümü kullan */
+  iiifBul(ad).then(sonuc => {
+    if (!sonuc) return;
+    const not = document.getElementById("modal-alt");
+    if (not) not.textContent += " · " + sonuc.kurum + " IIIF";
+  });
+  modal().classList.add("acik");
+  document.body.style.overflow = "hidden";
+  document.getElementById("modal-kapat").focus();
+}
+function modalKapat(){
+  modal().classList.remove("acik");
+  document.getElementById("modal-govde").innerHTML = "";
+  document.body.style.overflow = "";
+}
+
+function mercekURL(buyukUrl, ad, kucukUrl){
+  const kok = document.createElement("div");
+  kok.className = "firca";
+  const yardim = document.createElement("p");
+  yardim.className = "firca-yardim";
+  yardim.textContent = "Soldaki tuval üzerinde bir noktaya tıklayın veya sürükleyin.";
+  kok.appendChild(yardim);
+  const grid = document.createElement("div");
+  grid.className = "firca-grid";
+  const map = document.createElement("div"); map.className = "firca-map";
+  const mi = document.createElement("img"); mi.alt = ad; mi.src = kucukUrl || buyukUrl;
+  const kutu = document.createElement("span"); kutu.className = "firca-box";
+  map.appendChild(mi); map.appendChild(kutu);
+  const view = document.createElement("div"); view.className = "firca-view";
+  grid.appendChild(map); grid.appendChild(view);
+  const btns = document.createElement("div"); btns.className = "firca-btns";
+  grid.appendChild(btns); kok.appendChild(grid);
+
+  let k = 4;
+  function goster(cx, cy, yeniK){
+    if (yeniK) k = yeniK;
+    const oran = 1 - 1/k;
+    const pf = v => oran <= 0 ? 50 : Math.max(0, Math.min(100, ((v/100) - 0.5/k)/oran*100));
+    const px = pf(cx), py = pf(cy);
+    view.style.backgroundImage = "url('" + buyukUrl + "')";
+    view.style.backgroundSize = (k*100) + "% auto";
+    view.style.backgroundPosition = px + "% " + py + "%";
+    kutu.style.width = (100/k) + "%"; kutu.style.height = (100/k) + "%";
+    kutu.style.left = (px*oran) + "%"; kutu.style.top = (py*oran) + "%";
+  }
+  function konumdan(ev){
+    const r = map.getBoundingClientRect();
+    goster(Math.max(0, Math.min(100, (ev.clientX - r.left)/r.width*100)),
+           Math.max(0, Math.min(100, (ev.clientY - r.top)/r.height*100)));
+  }
+  let basili = false;
+  map.addEventListener("pointerdown", ev => { basili = true; map.setPointerCapture(ev.pointerId); konumdan(ev); });
+  map.addEventListener("pointermove", ev => { if (basili) konumdan(ev); });
+  map.addEventListener("pointerup", () => basili = false);
+  map.addEventListener("pointercancel", () => basili = false);
+  [["Merkez",50,50,4],["Sol üst",25,25,7],["Sağ alt",75,75,7]].forEach(([a,x,y,z]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = a;
+    b.addEventListener("click", () => goster(x,y,z)); btns.appendChild(b);
+  });
+  const art = document.createElement("button");
+  art.type = "button"; art.className = "zoom"; art.textContent = "+ büyüt";
+  art.addEventListener("click", () => {
+    const cx = parseFloat(kutu.style.left)/(1-1/k) || 50;
+    const cy = parseFloat(kutu.style.top)/(1-1/k) || 50;
+    goster(cx, cy, Math.min(9, k+2));
+  });
+  btns.appendChild(art);
+  mi.addEventListener("load", () => goster(50,50,4), {once:true});
+  setTimeout(() => goster(50,50,4), 50);
+  return kok;
+}
+
+/* --- dizi render --- */
+(() => {
+  const kok = document.getElementById("dizi-liste");
+  if (!kok) return;
+  const mk = document.getElementById("modal-kapat");
+  if (mk) mk.addEventListener("click", modalKapat);
+  if (modal()) modal().addEventListener("click", e => { if (e.target === modal()) modalKapat(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") modalKapat(); });
+
+  const diziKullanilan = new Set();
+  DIZI.forEach(bolum => {
+    const sec = document.createElement("section");
+    sec.className = "bolum";
+    const bas = document.createElement("div");
+    bas.className = "bolum-bas";
+    bas.innerHTML = '<span class="bolum-no">' + bolum.no + '</span>' +
+      '<h3>' + bolum.bas + '</h3><span class="bolum-yil">' + bolum.yil + '</span>';
+    sec.appendChild(bas);
+    const ac = document.createElement("p");
+    ac.className = "aciklama";
+    ac.textContent = bolum.aciklama;
+    sec.appendChild(ac);
+
+    const grid = document.createElement("div");
+    grid.className = "kareler";
+    bolum.kareler.forEach(kare => {
+      const b = document.createElement("button");
+      b.className = "kare";
+      b.type = "button";
+      /* önce eserin bütünü */
+      const tam = document.createElement("img");
+      tam.className = "tam"; tam.alt = kare.ad; tam.loading = "lazy";
+      const satir = document.createElement("span");
+      satir.className = "satir";
+      const bilgi = document.createElement("span");
+      bilgi.className = "bilgi";
+      bilgi.innerHTML = '<span class="ad">' + kare.ad + '</span><span class="yil">' + kare.yil + '</span>';
+      satir.appendChild(bilgi);
+      /* sonra o eserden alınan yakın çekim */
+      const etiket = document.createElement("span");
+      etiket.className = "etiket";
+      etiket.textContent = "Yakın çekim";
+      const yakin = document.createElement("span");
+      yakin.className = "yakin";
+      const not = document.createElement("p");
+      not.className = "not"; not.textContent = kare.not;
+      b.appendChild(tam); b.appendChild(satir);
+      b.appendChild(etiket); b.appendChild(yakin); b.appendChild(not);
+      grid.appendChild(b);
+
+      const kareEn = (kare.en || "").trim();
+      const bellekten = eserAra(kare.en, kare.nl);
+      (kare.sabit
+        ? Promise.resolve({ dosya: kare.sabit, en: kare.en, kurum: kare.yer || "" })
+        : bellekten
+          ? Promise.resolve({ dosya: bellekten, en: kare.en, kurum: kare.yer || "" })
+          : wdBul(kareEn, kare.nl || null, kare.yil, kare.yer)
+      ).then(k => {
+        if (!k) return null;
+        /* orijinal ad ve koleksiyon bilgisini karta yaz */
+        const ek = document.createElement("span");
+        ek.className = "yil";
+        ek.textContent = k.en + (k.kurum ? " · " + k.kurum : "");
+        bilgi.appendChild(ek);
+        return k.dosya;
+      }).then(wdD => cozumleGorsel(
+          wdD ? [wdD, ...kare.img] : kare.img.slice(), kare.ara)).then(dosya => {
+        if (dosya && diziKullanilan.has(dosya)){ b.remove(); return; }
+        if (dosya) diziKullanilan.add(dosya);
+        if (!dosya){
+          /* Doğrulanmış görsel yok: yanlış tablo göstermek yerine kareyi işaretle */
+          tam.remove(); yakin.remove(); etiket.remove();
+          const uyari = document.createElement("p");
+          uyari.className = "not";
+          uyari.textContent = "Bu yapıtın doğrulanmış görseli bulunamadı.";
+          b.insertBefore(uyari, b.firstChild);
+          b.style.opacity = ".6";
+          return;
+        }
+        tam.src = fp(dosya, 800);
+        tam.addEventListener("error", () => { tam.style.display = "none"; }, {once:true});
+        const oran = 1 - 1/kare.k;
+        const pf = v => oran <= 0 ? 50 : Math.max(0, Math.min(100, ((v/100) - 0.5/kare.k)/oran*100));
+        const konum = pf(kare.x) + "% " + pf(kare.y) + "%";
+        yakin.style.backgroundSize = (kare.k*100) + "% auto";
+        yakin.style.backgroundPosition = konum;
+        /* doku yalnızca ekrana yaklaşınca yüklenir */
+        let kareIiif = null;
+        b._ac = () => {
+          yakin.style.backgroundImage = "url('" + fp(dosya, 3200) + "')";
+          if (kareIiif === null && !DONDURULDU && kare.ara){
+            kareIiif = false;
+            iiifBul((kare.en || kare.ara.replace(/van gogh/i)).replace(/\b(18|19)\d\d\b|painting/gi).trim()).then(sonuc => {
+              if (!sonuc) return;
+              kareIiif = sonuc;
+              tam.src = iiifTam(sonuc.taban, 843);
+              /* detay: sunucudan kırpılmış gerçek piksel */
+              const gen = 100 / kare.k;
+              yakin.style.backgroundImage =
+                "url('" + iiifBolge(sonuc.taban, kare.x - gen/2, kare.y - gen/2, gen, gen, 1200) + "')";
+              yakin.style.backgroundSize = "cover";
+              yakin.style.backgroundPosition = "center";
+              etiket.textContent = "Yakın çekim · " + sonuc.kurum + " IIIF";
+            });
+          }
+        };
+        b._kapat = () => { yakin.style.backgroundImage = "none"; };
+        mercekIO.observe(b);
+        b.addEventListener("click", () => modalAc(dosya, kare.ad, kare.yil + " · " + kare.not));
+      });
+    });
+    sec.appendChild(grid);
+    kok.appendChild(sec);
+  });
+})();
+
+</script>
+</body>
+</html>

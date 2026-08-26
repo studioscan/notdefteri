@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>Not Defteri — Bilim, Sanat, Tarih</title>
 <meta name="description" content="Bilim, sanat ve tarih üzerine kataloglar ve uzun okumalar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,20 +11,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:light only;forced-color-adjust:none;
   --paper:#ffffff;
   --field:#f6f5f2;
   --rule:#e3e1da;
   --ink:#16161a;
   --muted:#6e6b66;
   --faint:#b6b2aa;
-  --porphyry:#7c2b24;
+  --porphyry:#003153;
   --display:"Bodoni Moda","Didot",Georgia,serif;
   --body:"Spectral",Georgia,"Times New Roman",serif;
   --util:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
-  --maxw:1080px;
+  --maxw:940px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--field);color:var(--ink);color-scheme:light only}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{
   margin:0;background:var(--field);color:var(--ink);
@@ -35,75 +37,82 @@ body{
 /* ---------- başlık ---------- */
 header.mast{
   background:var(--paper);border-bottom:1px solid var(--rule);
-  padding:clamp(4rem,11vh,7rem) 0 clamp(2.5rem,6vh,4rem);
+  padding:clamp(2.6rem,7vh,4.2rem) 0 clamp(1.8rem,4vh,2.6rem);
 }
 .mast .eyebrow{
-  font-family:var(--util);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:1.8rem;
+  font-family:var(--util);font-size:10px;font-weight:500;letter-spacing:.28em;
+  text-transform:uppercase;color:#55524d;margin-bottom:1rem;
 }
 .mast h1{
-  font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,9vw,6rem);
-  line-height:.94;margin:0;letter-spacing:-.02em;
+  font-family:var(--display);font-weight:500;font-size:clamp(2rem,4.6vw,3.2rem);
+  line-height:1.06;margin:0;letter-spacing:-.02em;
+  font-optical-sizing:none;font-variation-settings:"opsz" 28;
 }
 .mast h1 em{font-style:italic;color:var(--porphyry)}
 .mast p.lede{
-  margin:1.8rem 0 0;max-width:52ch;font-size:1.05rem;color:#3a3a3d;
-  border-top:1px solid var(--rule);padding-top:1.5rem;
+  margin:1.2rem 0 0;max-width:56ch;font-size:.98rem;line-height:1.6;color:#3a3a3d;
+  clear:both;
 }
 
 /* ---------- kategoriler ---------- */
-.cats{background:var(--paper);padding:0 0 clamp(2rem,5vh,3.5rem)}
-.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.cats{background:var(--paper);padding:0 0 clamp(1.4rem,3vh,2.2rem)}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);
+  border:1px solid var(--rule);max-width:760px}
 @media (max-width:720px){.cat-grid{grid-template-columns:1fr}}
 .cat{
   background:var(--paper);border:0;cursor:pointer;text-align:left;
-  padding:2rem 1.6rem 1.8rem;font:inherit;color:inherit;
-  transition:background .25s ease;position:relative;
+  padding:1.15rem 1.2rem 1.05rem;font:inherit;color:inherit;
+  transition:background .2s ease;position:relative;
+  display:flex;align-items:baseline;gap:.75rem;
 }
 .cat:hover{background:#fbfaf7}
 .cat:focus-visible{outline:2px solid var(--porphyry);outline-offset:-4px}
 .cat .no{
-  font-family:var(--display);font-size:2.6rem;line-height:1;color:#e6e3db;
-  display:block;margin-bottom:.6rem;transition:color .25s ease;
+  font-family:var(--display);font-size:1.15rem;line-height:1;color:#cdc9c0;
+  flex:0 0 auto;transition:color .2s ease;
 }
 .cat .ad{
-  font-family:var(--display);font-size:1.55rem;letter-spacing:-.01em;display:block;margin-bottom:.5rem;
+  font-family:var(--display);font-size:1.2rem;letter-spacing:-.01em;flex:1 1 auto;
 }
 .cat .sayi{
-  font-family:var(--util);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  font-family:var(--util);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);flex:0 0 auto;
 }
 .cat.on{background:#fbfaf7}
 .cat.on .no{color:var(--porphyry)}
 .cat.on::after{
-  content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--porphyry);
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--porphyry);
+}
+@media (max-width:720px){
+  .cat.on::after{left:0;right:0;top:auto;bottom:-1px;width:auto;height:2px}
 }
 
 /* ---------- liste ---------- */
-.liste-sec{background:var(--field);padding:clamp(2.5rem,7vh,4.5rem) 0 clamp(4rem,10vh,7rem);min-height:46vh}
+.liste-sec{background:var(--field);padding:clamp(1.8rem,4vh,2.8rem) 0 clamp(2.4rem,6vh,4rem);min-height:38vh}
 .liste-basi{
   display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
-  margin-bottom:1.8rem;
+  margin-bottom:1.1rem;
 }
 .liste-basi h2{
-  font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0;letter-spacing:-.01em;
+  font-family:var(--display);font-weight:400;font-size:clamp(1.15rem,2.2vw,1.5rem);margin:0;letter-spacing:-.01em;
 }
 .liste-basi .aciklama{font-family:var(--util);font-size:12px;color:var(--muted);max-width:44ch;line-height:1.6}
 .liste{border-top:1px solid var(--rule)}
 .satir{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:baseline;
-  border-bottom:1px solid var(--rule);padding:1.5rem 0;text-decoration:none;color:inherit;
-  transition:padding-left .25s ease;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 2rem;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding:.9rem 0;text-decoration:none;color:inherit;
+  transition:padding-left .2s ease;
 }
 a.satir:hover,a.satir:focus-visible{padding-left:.9rem;outline:none}
 a.satir:hover .ad,a.satir:focus-visible .ad{color:var(--porphyry)}
 a.satir:focus-visible{box-shadow:inset 3px 0 0 var(--porphyry)}
 .satir .ad{
-  font-family:var(--display);font-size:clamp(1.3rem,3vw,1.85rem);line-height:1.2;
-  letter-spacing:-.01em;transition:color .25s ease;
+  font-family:var(--display);font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.25;
+  letter-spacing:-.01em;transition:color .2s ease;
 }
 .satir .alt{
-  display:block;font-family:var(--body);font-style:italic;font-size:.95rem;
-  color:var(--muted);margin-top:.3rem;
+  display:block;font-family:var(--body);font-style:italic;font-size:.86rem;
+  color:var(--muted);margin-top:.15rem;
 }
 .satir .meta{
   font-family:var(--util);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
@@ -124,10 +133,15 @@ a.satir:focus-visible{box-shadow:inset 3px 0 0 var(--porphyry)}
 /* ---------- alt ---------- */
 footer.alt{
   background:var(--paper);border-top:1px solid var(--rule);
-  padding:3rem 0;font-family:var(--util);font-size:12px;color:var(--muted);
+  padding:1.4rem 0;font-family:var(--util);font-size:11px;color:var(--muted);
 }
 footer.alt a{color:var(--ink)}
-footer.alt .satirlar{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+footer.alt .satirlar{display:flex;justify-content:flex-start;gap:1.5rem;flex-wrap:wrap}
+
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:light only}
+  html,body{background:var(--field);color:var(--ink)}
+}
 </style>
 </head>
 <body>
@@ -159,7 +173,6 @@ footer.alt .satirlar{display:flex;justify-content:space-between;gap:1.5rem;flex-
 
 <footer class="alt">
   <div class="wrap satirlar">
-    <span>Not Defteri — <a href="https://notdefteri8.wordpress.com/" target="_blank" rel="noopener">notdefteri8.wordpress.com</a></span>
     <span>Görseller Wikimedia Commons. Yapıtlar kamu malıdır.</span>
   </div>
 </footer>
@@ -178,7 +191,7 @@ const ICERIK = [
       { ad:"Gian Lorenzo Bernini", alt:"Napoli 1598 — Roma 1680",
         meta:"Katalog · 45 levha", url:"bernini.html", durum:"hazir" },
       { ad:"Vincent van Gogh", alt:"Zundert 1853 — Auvers-sur-Oise 1890",
-        meta:"Katalog · hazırlanıyor", url:"vangogh.html", durum:"yakinda" }
+        meta:"Katalog · 37 levha + okuma dizisi", url:"vangogh.html", durum:"hazir" }
     ]
   },
   {
@@ -244,7 +257,9 @@ function sec(i){
     listeEl.appendChild(el);
   });
 
-  if (history.replaceState) history.replaceState(null, "", "#" + kat.anahtar);
+  try {
+    if (history.replaceState) history.replaceState(null, "", "#" + kat.anahtar);
+  } catch (e) { /* file:// açılışında engellenebilir; sorun değil */ }
 }
 
 /* adres satırındaki #sanat gibi bir işaret varsa onu aç, yoksa ilk başlığı */
