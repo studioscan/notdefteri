@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Atölye — Can Karageyik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Spectral:ital,wght@0,300;0,400;1,300&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light only;forced-color-adjust:none;
+  --paper:#ffffff; --field:#f6f5f2; --rule:#e3e1da; --ink:#16161a; --muted:#6e6b66;
+  --accent:#003153;
+  --display:"Bodoni Moda","Didot",Georgia,serif;
+  --body:"Spectral",Georgia,"Times New Roman",serif;
+  --util:"IBM Plex Sans",-apple-system,"Segoe UI",sans-serif;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+h1,h2,h3,h4{font-optical-sizing:none;font-variation-settings:"opsz" 28}
+html{scroll-behavior:smooth;background:var(--field);color:var(--ink);color-scheme:light only}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--field);color:var(--ink);
+  font-family:var(--body);font-weight:300;font-size:17px;line-height:1.72;-webkit-font-smoothing:antialiased}
+
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;padding:.7rem clamp(1rem,4vw,2.4rem);background:var(--paper);
+  border-bottom:1px solid var(--rule)}
+.tb-title{font-family:var(--display);font-size:14px}
+.tb-title em{font-style:italic;color:var(--accent)}
+.tb-title a{color:var(--muted);text-decoration:none;font-family:var(--util);font-size:10.5px;
+  letter-spacing:.14em;text-transform:uppercase;margin-right:1rem}
+.tb-title a:hover{color:var(--accent)}
+
+.cover{background:var(--paper);display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(3rem,9vh,5rem) clamp(1.4rem,5vw,4rem);border-bottom:1px solid var(--rule)}
+.cover>*{max-width:var(--maxw);width:100%;margin-left:auto;margin-right:auto}
+.cover .eyebrow{font-family:var(--util);font-size:11px;font-weight:500;letter-spacing:.28em;
+  text-transform:uppercase;color:#55524d;margin-bottom:1.6rem}
+.cover h1{font-family:var(--display);font-weight:500;font-size:clamp(2.4rem,6vw,4.2rem);
+  line-height:.98;margin:0;letter-spacing:-.02em;color:var(--ink)}
+.cover h1 em{font-style:italic;display:block}
+.cover .life{font-family:var(--display);font-weight:500;font-size:clamp(1rem,2vw,1.3rem);
+  color:var(--accent);margin-top:1.2rem;letter-spacing:.05em}
+.cover .sub{margin-top:2rem;max-width:52ch;font-size:1.04rem;color:#2c2c30;
+  border-top:1px solid var(--rule);padding-top:1.4rem}
+.cover .meta{margin-top:2.2rem;font-family:var(--util);font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#55524d;font-weight:500;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem}
+
+.intro{background:var(--paper);padding:4rem clamp(1.4rem,5vw,4rem);border-bottom:1px solid var(--rule)}
+.intro-inner{max-width:720px;margin:0 auto}
+.intro h2{font-family:var(--util);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--accent);font-weight:600;margin:0 0 1.6rem}
+.intro p{margin:0 0 1.3rem}
+
+.plates{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1rem,3vw,2.5rem)}
+.plate{background:var(--paper);margin:1.6rem 0 0;padding:2.4rem clamp(1.2rem,2.6vw,2.6rem);
+  border:1px solid var(--rule)}
+.plate-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.plate-no{font-family:var(--util);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;
+  color:#fff;background:var(--ink);padding:.34rem .6rem}
+.plate-date{font-family:var(--display);font-size:1.1rem;color:var(--accent);letter-spacing:.04em}
+.plate h4{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.2vw,2.2rem);
+  line-height:1.14;margin:0;flex-basis:100%;letter-spacing:-.012em}
+
+.plate-main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2.4rem;align-items:start}
+@media (max-width:900px){.plate-main{grid-template-columns:1fr;gap:1.6rem}}
+.figure{margin:0;text-align:center}
+.figure img{max-width:100%;height:auto;display:block;margin:0 auto;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 12px 34px -18px rgba(0,0,0,.35)}
+.tomb{font-family:var(--util);font-size:10.5px;letter-spacing:.05em;color:#9b968d;
+  margin-top:.7rem;text-align:center}
+
+.specs{display:flex;flex-wrap:wrap;gap:.35rem 1.6rem;font-family:var(--util);font-size:11px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.75rem 0;margin:0 0 1.5rem}
+.specs b{font-weight:500;color:var(--ink)}
+.analysis p{margin:0 0 1.1rem;max-width:66ch}
+.analysis p:last-child{margin-bottom:0}
+.teknik{border-top:2px solid var(--accent);padding-top:.9rem;margin-top:1.4rem;
+  font-family:var(--util);font-size:12.5px;line-height:1.6;color:#4a4a4e}
+.teknik b{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.5rem;font-weight:600}
+
+
+@media print{
+  body{background:#fff}
+  .topbar{display:none}
+  .plate{page-break-inside:avoid;border:0;padding:1.2cm 0}
+  .plate-main{grid-template-columns:1fr}
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:light only}
+  html,body{background:var(--field);color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="tb-title"><a href="index.html">← Not Defteri</a>Atölye</span>
+</nav>
+
+<header class="cover">
+  <div class="eyebrow">Kişisel Çalışmalar · Dört Resim</div>
+  <h1>Mavinin<em>Geometrisi</em></h1>
+  <div class="life">Kâğıt üzerine akrilik · 2022</div>
+  <p class="sub">Tek bir renk ailesi, tek bir alet ve tek bir biçim sorunu üzerine kurulmuş dört
+    çalışma. Balık burada bir konu değil, bir geometri problemi olarak ele alınıyor.</p>
+  <div class="meta">
+    <span>4 Levha</span><span>Akrilik · Kâğıt</span><span>Spatula</span><span>Mavi Tek Ailesi</span>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="intro-inner">
+    <h2>Dizi Üzerine</h2>
+    <p>Dördünü birlikte görünce tekrarlanan şeyin konu olmadığı anlaşılıyor. Tekrarlanan
+      <b>yöntem</b>. Zemin her seferinde yatay spatula hamleleriyle örülmüş, figür her seferinde
+      aynı malzemeden ve aynı aletle çıkarılmış. Balık zeminin üstüne konmuyor, zeminden
+      ayrıştırılıyor. Spatula resminde bu zahmetli bir iştir. Fırçayla figürü ayırmak kolaydır;
+      spatulayla ikisi sürekli birbirine karışmak ister.</p>
+    <p>İkinci ortak nokta renk kısıtı. Dördü de tek bir mavi ailesinin içinde kalıyor:
+      turkuaz, kobalt, ultramarin, lacivert. Cesur bir seçim, çünkü tamamlayıcı karşıtlığa
+      başvurmadan resmi ayakta tutmanız gerekiyor. Geriye iki araç kalıyor, <b>değer</b> ve
+      <b>doku</b>. Van Gogh Adeline Ravoux portresinde mavi üstüne mavi çalışırken tam olarak
+      bu duvara toslamıştı.</p>
+    <p>Üçüncüsü biçim indirgemesi. Balık her seferinde bir eşkenar dörtgene ya da iki üçgene
+      iniyor. Doğaya bakıp basitleştirmeye benzemiyor bu. Daha çok önce geometriyi çizip sonra
+      ona balık demek gibi. Bir yapı mühendisinin elinden çıktığı belli, ve bunu övgü olarak
+      söylüyorum: kompozisyonların altında taşıyıcı bir mantık var.</p>
+    <p>Tutarlılık dizinin kazandığı yer. Sarı lekeler ise tartışmaya açık; onu ilgili levhada
+      ayrıca yazdım.</p>
+  </div>
+</section>
+
+<main class="plates">
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 01</span>
+    <span class="plate-date">2022</span>
+    <h4>İsimsiz I <span></span></h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="atolye-1.png" alt="Mavi zemin üzerinde eşkenar dörtgen kütleler ve sarı lekeler" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine akrilik, spatula · 2022</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine akrilik</b></span>
+        <span>Alet <b>Spatula</b></span>
+        <span>Yıl <b>2022</b></span>
+      </div>
+      <div class="analysis">
+        <p>Dördü içinde soyutlamayı en ileri götüren çalışma. Ötekilerde balık tanınıyor,
+          burada yalnızca eşkenar dörtgenlerden bir zincir var. Yine de aynı biçim ailesinden
+          geldikleri için diziye bakan göz onları da balık okuyor. İlginç bir kazanç bu:
+          soyutlama kendi başına değil, komşularının yardımıyla çalışıyor.</p>
+        <p>Soldan sağa yükselen bir diyagonal var ve koyu kütleler o hat boyunca diziliyor.
+          Aralarına açık mavi boşluklar bırakılmış. Resmin nefes aldığı yerler bunlar. Kütleler
+          bitişik olsaydı tıkanırdı.</p>
+        <p>Zemin baştan sona eşit dokuda tutulmamış. Üst bölge açık ve yatay, alt bölge girift.
+          Aradaki fark ufuk çizgisi olmadan derinlik üretiyor. Manzara demeden manzara hissi
+          veren şey burada saklı.</p>
+        <p>Sarı lekelerde durmak lazım, çünkü resmin en riskli kararı orada. Mavinin içinde sarı
+          en yüksek karşıtlık demektir; göz doğruca oraya gider. Üç leke birbirine yakın büyüklükte
+          ve benzer konumda, dolayısıyla vurgu olmaktan çıkıp ritme dönüşüyorlar. İyi bir sonuç.
+          Sağ alttaki leke kenara yakın duruyor ve gözü resmin dışına doğru çekiyor. Bu bir
+          kusur sayılmayabilir, ama üç lekenin kurduğu ritmi zayıflatıyor. Biraz içeride olsaydı
+          üçü birlikte okunurdu. Bu diziyi sergileseydim ortaya bu resmi asardım.
+          Ötekileri açıklayan resim bu.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Spatula kenarının bıraktığı keskin sırtlar en çok bu resimde görünüyor. Koyu lacivert
+          kütlelerde boya bir kerede sürülmüş ve üstünden geçilmemiş; akrilikte bu doğru karar,
+          çünkü ikinci geçiş alttaki katmanı kaldırır ve rengi çamurlaştırır.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 02</span>
+    <span class="plate-date">2022</span>
+    <h4>İsimsiz II <span></span></h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="atolye-2.png" alt="Turkuaz zeminde üst üste binmiş dört lacivert balık" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine akrilik, spatula · 2022</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine akrilik</b></span>
+        <span>Alet <b>Spatula</b></span>
+        <span>Yıl <b>2022</b></span>
+      </div>
+      <div class="analysis">
+        <p>Dört balık üst üste biniyor ve derinlik yalnızca bindirme sırasından doğuyor.
+          Perspektif yok. Gölge yok. Boyut farkı bile yok denecek kadar az. Mekânı taşıyan tek
+          bilgi, hangi biçimin hangisinin önünde durduğu. Japon baskısının yöntemi budur ve burada
+          yerine oturmuş.</p>
+        <p>Dördünün değeri kademeli açılıyor: arkadaki koyu, öndeki açık. Ters bir karar bu,
+          çünkü alışılmış düzende koyu olan öne gelir. Sırayı çevirince balıklar suya gömülüyormuş
+          gibi duruyor. Resimde beni en çok ikna eden hamle.</p>
+        <p>Zemin turkuaz ama düz bir turkuaz sayılmaz. Kısa, yatay, birbirine bindirilmiş
+          hamlelerle örülmüş ve aralarda beyaz kâğıt görünüyor. Açıkta kalan o boşluklar suyun
+          içindeki ışık kırılmalarını taşıyor. Kapatılsaydı resim ağırlaşırdı.</p>
+        <p>Zayıf yer sağdaki kuyruk. Üçüncü balığın kuyruğu kenara doğru uzanıp grubun kapalı
+          kütlesinden kopuyor. Öteki üç kuyruk topluluğun içinde eriyor, bu biri dışarı taşıyor.
+          Kadraj sağdan bir parça kesilse grup daha tok dururdu.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Balık gövdelerindeki açık mavi çizikler spatulanın ucuyla, boya ıslakken alttaki
+          katmanı sıyırarak yapılmış. Buna sgraffito denir ve akrilikte zaman penceresi çok dardır;
+          boya kurumaya başladıktan sonra sıyırmak yerine kaldırır.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 03</span>
+    <span class="plate-date">2022</span>
+    <h4>İsimsiz III <span></span></h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="atolye-3.png" alt="Açık mavi yeşil zeminde iki üçgen balık" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine akrilik, spatula · 2022</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine akrilik</b></span>
+        <span>Alet <b>Spatula</b></span>
+        <span>Yıl <b>2022</b></span>
+      </div>
+      <div class="analysis">
+        <p>Dörtlünün en az malzemeyle çözülmüş olanı. İki figür, birkaç çizgi, bir zemin.
+          Fazlalık yok. Bu bir erdem.</p>
+        <p>Sağdaki balık bir eşkenar üçgene çok yakın, soldaki iki üçgenin birleşimi. Aynı
+          geometri iki ayrı çözümle deneniyor. Soldakinin gövdesindeki çapraz çizgi bu ikiliği
+          ele veriyor; resim biçimin nasıl elde edildiğini gizlemiyor. Bir yapı çiziminde taşıyıcı
+          aksın görünür bırakılması gibi.</p>
+        <p>Kontur burada ilk kez başlı başına bir öge. Kobalt kenar çizgileri kalın, kesintisiz,
+          figürden ayrı bir malzeme gibi. Gövdedeki soluk maviyi ayakta tutan da o. Konturu
+          kaldırın, iki balık zeminde erir.</p>
+        <p>Zemindeki soluk yeşil lekeler bu resmi ötekilerden ayırıyor. Mavi ailesinin dışına
+          çıkan tek renk onlar ve yerlerini iyi bulmuşlar: geniş alanlara yayılmak yerine kenarlara
+          ve köşelere çekilmişler. Merkeze girselerdi figürlerle yarışırlardı. Böyle olunca zemine
+          sıcaklık veriyor, dikkati çalmıyorlar.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Gövdelerdeki paralel tarama izleri spatulanın yassı yüzüyle tek yönde çekilerek
+          yapılmış. Akrilik hızlı kurur; bu izlerin kesintisiz kalması hamlenin tek seferde ve
+          hızlı yapıldığını gösteriyor.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="plate">
+  <div class="plate-head">
+    <span class="plate-no">Levha 04</span>
+    <span class="plate-date">2022</span>
+    <h4>İsimsiz IV <span></span></h4>
+  </div>
+  <div class="plate-main">
+    <figure class="figure">
+      <img src="atolye-4.png" alt="Turkuaz zeminde karşılıklı duran iki kobalt balık" loading="lazy">
+      <figcaption class="tomb">Kâğıt üzerine akrilik, spatula · 2022</figcaption>
+    </figure>
+    <div>
+      <div class="specs">
+        <span>Teknik <b>Kâğıt üzerine akrilik</b></span>
+        <span>Alet <b>Spatula</b></span>
+        <span>Yıl <b>2022</b></span>
+      </div>
+      <div class="analysis">
+        <p>İki figür karşılıklı duruyor ve asıl konu aralarındaki boşluk. Negatif alanın
+          dörtlü içinde en iyi kullanıldığı yer burası.</p>
+        <p>İki balık birbirine bakmıyor. Uzaklaşıyorlar: soldaki aşağı, sağdaki yukarı. Aradaki
+          mesafe bu yüzden durgun kalmıyor, geriliyor. Boşluğu kaldırsanız elinizde iki ayrı resim
+          kalır; bıraktığınızda tek bir kompozisyon oluyor.</p>
+        <p>Renk burada en saf hâlinde duruyor. Kobalt tüpten çıktığı gibi, turkuaz zemin beyazla
+          açılmış. Aradaki değer farkı o kadar açık ki figürler kontursuz da ayakta kalıyor.
+          Üçüncü resimde kontur taşıyıcıydı, burada işlevsiz kalmış. Aynı sorunun iki çözümü,
+          ikisi de yürüyor.</p>
+        <p>Sol üstteki gri lekeler dikkat ister. Öteki üç resimde zemin tek renk ailesinde
+          kalıyordu, burada araya soğuk bir gri giriyor. Suyun yüzeyine yakın bir bulanıklık
+          hissi veriyor, resme atmosfer katıyor. Dizinin en kırılgan kararı da bu: biraz daha
+          genişleseydi turkuazın canlılığını söndürürdü.</p>
+        <div class="teknik">
+          <b>Malzeme Notu</b>
+          Gövdelerdeki turkuaz kabartılar ıslak boya üzerine ıslak boya sürülerek, ikinci renk
+          alttakine karışmadan bırakılmış. Akrilikte bunu yapabilmek için iki hamle arasında
+          birkaç saniyeniz vardır.
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+</main>
+
+
+</body>
+</html>
