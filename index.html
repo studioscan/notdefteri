@@ -131,6 +131,39 @@ a.satir:focus-visible{box-shadow:inset 3px 0 0 var(--porphyry)}
 }
 
 /* ---------- alt ---------- */
+/* ---------- gezilen müzeler ---------- */
+.muze{background:var(--paper);border-top:1px solid var(--rule);padding:2.6rem 0 3rem}
+.muze h2{font-family:var(--util);font-size:10px;font-weight:500;letter-spacing:.28em;
+  text-transform:uppercase;color:#55524d;margin:0 0 .5rem}
+.muze .ust{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+  margin-bottom:1.1rem}
+.muze .sayac{font-family:var(--util);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted)}
+.muze-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.6rem;
+  border-top:1px solid var(--rule);padding-top:1.1rem}
+@media (max-width:760px){.muze-grid{grid-template-columns:1fr}}
+.harita{width:100%;height:auto;display:block;touch-action:manipulation}
+.harita .izgara{stroke:#eeece6;stroke-width:.6}
+.harita .rota{fill:none;stroke:#cfd8e0;stroke-width:1;stroke-dasharray:3 3}
+.harita .nokta{fill:var(--paper);stroke:var(--porphyry);stroke-width:1.4;cursor:pointer;
+  transition:all .18s ease}
+.harita .nokta:hover,.harita .nokta.on{fill:var(--porphyry)}
+.harita .etiket{font-family:var(--util);font-size:7.5px;letter-spacing:.05em;fill:var(--muted);
+  pointer-events:none;transition:fill .18s ease}
+.harita .etiket.on{fill:var(--porphyry);font-weight:600}
+.harita .uzak{font-family:var(--util);font-size:7px;letter-spacing:.1em;fill:#a8a49c}
+.muze-panel{min-width:0}
+.muze-panel h3{font-family:var(--display);font-size:1.15rem;margin:0 0 .1rem;letter-spacing:-.01em}
+.muze-panel .ulke{font-family:var(--util);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--porphyry);margin-bottom:.7rem}
+.muze-panel ul{list-style:none;margin:0;padding:0}
+.muze-panel li{border-bottom:1px solid var(--rule);padding:.5rem 0}
+.muze-panel li:last-child{border-bottom:0}
+.muze-panel .ad{font-family:var(--util);font-size:11.5px;font-weight:500;display:block}
+.muze-panel .not{font-family:var(--body);font-size:12.5px;line-height:1.5;color:var(--muted);
+  display:block;margin-top:.1rem}
+.muze-ipucu{font-family:var(--util);font-size:10.5px;color:var(--muted);margin:.8rem 0 0}
+
 footer.alt{
   background:var(--paper);border-top:1px solid var(--rule);
   padding:1.4rem 0;font-family:var(--util);font-size:11px;color:var(--muted);
@@ -168,6 +201,23 @@ footer.alt .satirlar{display:flex;justify-content:flex-start;gap:1.5rem;flex-wra
       <div class="aciklama" id="liste-aciklama"></div>
     </div>
     <div class="liste" id="liste"></div>
+  </div>
+</section>
+
+<section class="muze" id="muzeler">
+  <div class="wrap">
+    <div class="ust">
+      <h2>Gezilen Müzeler ve Galeriler</h2>
+      <span class="sayac" id="muze-sayac"></span>
+    </div>
+    <div class="muze-grid">
+      <div>
+        <svg class="harita" id="harita" viewBox="0 0 420 300" role="img"
+             aria-label="Ziyaret edilen müzelerin bulunduğu şehirler"></svg>
+        <p class="muze-ipucu">Bir şehre tıklayın.</p>
+      </div>
+      <div class="muze-panel" id="muze-panel"></div>
+    </div>
   </div>
 </section>
 
@@ -268,6 +318,130 @@ function sec(i){
 const isaret = location.hash.replace("#", "");
 const bulunan = ICERIK.findIndex(k => k.anahtar === isaret);
 sec(bulunan >= 0 ? bulunan : 0);
+
+
+/* ==================================================================
+   GEZİLEN MÜZELER
+   Şehirler gerçek koordinatlarına göre yerleştirilir (eşdikdörtgen
+   izdüşüm, enlem sıkışması düzeltilmiş). Kıta silueti çizilmez:
+   uydurma bir kıyı çizgisi yerine yalnızca konumlar gösterilir.
+   ================================================================== */
+const SEHIRLER = [
+ {ad:"Londra", ulke:"Birleşik Krallık", lat:51.5074, lon:-0.1278, muzeler:[
+   ["British Museum","İnsanlık tarihi, sanat ve kültür odaklı devasa bir koleksiyon."],
+   ["National Gallery","13. ile 20. yüzyıl arası Batı Avrupa resminin başyapıtları."]]},
+ {ad:"Paris", ulke:"Fransa", lat:48.8566, lon:2.3522, muzeler:[
+   ["Louvre Müzesi","Dünyanın en büyük sanat müzesi; Mona Lisa burada."],
+   ["Musée d'Orsay","İzlenimci ve post-izlenimci sanatın en zengin koleksiyonu."],
+   ["Petit Palais","Antik Çağ'dan 20. yüzyıl başına uzanan koleksiyon; kalıcı sergi ücretsiz."]]},
+ {ad:"Münih", ulke:"Almanya", lat:48.1351, lon:11.5820, muzeler:[
+   ["Alte Pinakothek","Orta Çağ'dan Rokoko'ya Avrupa resminin başyapıtları."],
+   ["Neue Pinakothek","19. yüzyıl Avrupa sanatı ve Alman Romantizmi."],
+   ["Pinakothek der Moderne","Modern sanat, grafik, mimari ve tasarım tek çatı altında."]]},
+ {ad:"Viyana", ulke:"Avusturya", lat:48.2082, lon:16.3738, muzeler:[
+   ["Kunsthistorisches Museum","Habsburg Hanedanı'nın sanat tarihi ve resim koleksiyonu."],
+   ["Belvedere Sarayı","Klimt'in Öpücük tablosunun sergilendiği saray müzesi."],
+   ["Albertina Müzesi","Dünyanın en büyük grafik sanat koleksiyonlarından biri."]]},
+ {ad:"Floransa", ulke:"İtalya", lat:43.7696, lon:11.2558, muzeler:[
+   ["Uffizi Galerisi","Botticelli ve Michelangelo'yu barındıran Rönesans müzesi."],
+   ["Palazzo Pitti","Medici ailesinin resim koleksiyonunu taşıyan saray kompleksi."]]},
+ {ad:"Roma", ulke:"İtalya", lat:41.9028, lon:12.4964, muzeler:[
+   ["Vatikan Müzeleri","Papalık koleksiyonları ve Michelangelo'nun Sistine Şapeli."],
+   ["Borghese Galerisi","Bernini heykelleri ve Caravaggio tablolarıyla ünlü saray müzesi."]]},
+ {ad:"Barselona", ulke:"İspanya", lat:41.3851, lon:2.1734, muzeler:[
+   ["Joan Miró Müzesi","Montjuïc'te, Miró'nun binlerce resim, heykel ve çizimi."],
+   ["Picasso Müzesi","Sanatçının gençlik dönemine ait dört binden fazla eser."],
+   ["Katalonya Ulusal Sanat Müzesi","Dünyanın en iyi Romanesk duvar resimleri koleksiyonu."],
+   ["MACBA","20. yüzyılın ikinci yarısından bugüne çağdaş sanat."]]},
+ {ad:"Melbourne", ulke:"Avustralya", lat:-37.8136, lon:144.9631, uzak:true, muzeler:[
+   ["National Gallery of Victoria","Avustralya'nın en eski ve en çok ziyaret edilen kamu sanat müzesi."]]}
+];
+
+(() => {
+  const svg = document.getElementById("harita");
+  const panel = document.getElementById("muze-panel");
+  if (!svg || !panel) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (t, a) => { const n = document.createElementNS(NS, t);
+    for (const k in a) n.setAttribute(k, a[k]); return n; };
+
+  const avrupa = SEHIRLER.filter(x => !x.uzak);
+  const enlemler = avrupa.map(x => x.lat), boylamlar = avrupa.map(x => x.lon);
+  const latMin = Math.min(...enlemler) - 1.5, latMax = Math.max(...enlemler) + 1.8;
+  const lonMin = Math.min(...boylamlar) - 2.5, lonMax = Math.max(...boylamlar) + 6.5;
+  const ortaLat = (latMin + latMax) / 2;
+  const kx = 350 / ((lonMax - lonMin) * Math.cos(ortaLat * Math.PI / 180));
+  const ky = 230 / (latMax - latMin);
+  const olcek = Math.min(kx, ky);
+  const prj = (lat, lon) => [
+    26 + (lon - lonMin) * Math.cos(ortaLat * Math.PI / 180) * olcek,
+    22 + (latMax - lat) * olcek
+  ];
+
+  /* enlem ve boylam ızgarası */
+  for (let l = Math.ceil(latMin / 5) * 5; l <= latMax; l += 5){
+    const [, y] = prj(l, lonMin);
+    svg.appendChild(el("line", {class:"izgara", x1:24, y1:y.toFixed(1), x2:400, y2:y.toFixed(1)}));
+  }
+  for (let b = Math.ceil(lonMin / 5) * 5; b <= lonMax; b += 5){
+    const [x] = prj(latMax, b);
+    svg.appendChild(el("line", {class:"izgara", x1:x.toFixed(1), y1:20, x2:x.toFixed(1), y2:262}));
+  }
+
+  /* şehirleri batıdan doğuya bağlayan ince rota */
+  const sirali = [...avrupa].sort((a, b) => a.lon - b.lon);
+  svg.appendChild(el("path", {class:"rota",
+    d: sirali.map((c, i) => (i ? "L" : "M") + prj(c.lat, c.lon).map(v => v.toFixed(1)).join(" ")).join(" ")}));
+
+  const noktalar = [], etiketler = [];
+  SEHIRLER.forEach((c, i) => {
+    let x, y;
+    if (c.uzak){ x = 360; y = 284; }
+    else { [x, y] = prj(c.lat, c.lon); }
+    const r = 3 + Math.min(c.muzeler.length, 4) * 0.9;
+    const n = el("circle", {class:"nokta", cx:x.toFixed(1), cy:y.toFixed(1), r:r.toFixed(1),
+                            role:"button", tabindex:"0"});
+    const t = el("text", {class:"etiket", x:(x + r + 3).toFixed(1), y:(y + 2.6).toFixed(1)});
+    t.textContent = c.ad + " (" + c.muzeler.length + ")";
+    n.appendChild(el("title", {})).textContent = c.ad + " · " + c.muzeler.length + " müze";
+    const sec = () => {
+      noktalar.forEach(z => z.classList.remove("on"));
+      etiketler.forEach(z => z.classList.remove("on"));
+      n.classList.add("on"); t.classList.add("on");
+      yaz(c);
+    };
+    n.addEventListener("click", sec);
+    n.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); sec(); } });
+    svg.appendChild(n); svg.appendChild(t);
+    noktalar.push(n); etiketler.push(t);
+  });
+
+  const uzakNot = el("text", {class:"uzak", x:"236", y:"288"});
+  uzakNot.textContent = "16.000 km güneydoğu →";
+  svg.appendChild(uzakNot);
+
+  function yaz(c){
+    panel.innerHTML = "";
+    const b = document.createElement("h3"); b.textContent = c.ad; panel.appendChild(b);
+    const u = document.createElement("div"); u.className = "ulke"; u.textContent = c.ulke;
+    panel.appendChild(u);
+    const liste = document.createElement("ul");
+    c.muzeler.forEach(([ad, not]) => {
+      const li = document.createElement("li");
+      li.innerHTML = '<span class="ad">' + ad + '</span><span class="not">' + not + '</span>';
+      liste.appendChild(li);
+    });
+    panel.appendChild(liste);
+  }
+
+  const toplam = SEHIRLER.reduce((a, c) => a + c.muzeler.length, 0);
+  const ulke = new Set(SEHIRLER.map(c => c.ulke)).size;
+  document.getElementById("muze-sayac").textContent =
+    toplam + " müze · " + SEHIRLER.length + " şehir · " + ulke + " ülke";
+
+  noktalar[1].classList.add("on"); etiketler[1].classList.add("on"); yaz(SEHIRLER[1]);
+})();
+
 </script>
 </body>
 </html>
