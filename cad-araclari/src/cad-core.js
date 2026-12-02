@@ -1766,7 +1766,76 @@
    *  - MTEXT: sutunsuz (tip 0) gomulu nesne bolumu (101).
    *  - REGION/BODY: hatali AcDb3dSolid alt bolumu.
    */
+  const VALID_LW = new Set([-3, -2, -1, 0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211]);
+  /**
+   * AcDbEntity ortak bolumundeki deger araligi disi alanlar (LibreDWG bazen
+   * cop deger yazar; AutoCAD "Bad visibility value" vb. ile tum cizimi reddeder).
+   * Donus: degisiklik sayisi.
+   */
+  function sanitizeCommon(it) {
+    const t = it.tags, xe = xdataStart(it);
+    // AcDbEntity bolumu: '100 AcDbEntity' ile sonraki 100 arasi
+    // (isaretci yoksa ilk 100'e kadar)
+    let s = 1, e = xe;
+    const r = subclassRange(t, 'AcDbEntity', xe);
+    if (r) { e = r[1]; } // bastan (5/330/102) AcDbEntity bolumu sonuna kadar
+    else { for (let i = 1; i < xe; i++) if (t[i][0] === 100) { e = i; break; } }
+    let n = 0;
+    const out = [];
+    for (let i = 0; i < t.length; i++) {
+      if (i >= s && i < e) {
+        const c = t[i][0];
+        const v = parseInt(t[i][1], 10);
+        let bad = false, fix = null;
+        if (c === 60 || c === 67) { if (v !== 0 && v !== 1) fix = '0'; }
+        else if (c === 62) { if (!(v >= 0 && v <= 257)) bad = true; }
+        else if (c === 370) { if (!VALID_LW.has(v)) bad = true; }
+        else if (c === 284 || c === 380) { if (!(v >= 0 && v <= 3)) bad = true; }
+        else if (c === 440) {
+          const u = v >>> 0, kind = u >>> 24;
+          if (!(kind === 1 || kind === 2 || kind === 3) || isNaN(v)) bad = true;
+        } else if (c === 420) { if (isNaN(v) || v < 0 || v > 0xffffff) bad = true; }
+        if (bad) { n++; continue; }
+        if (fix != null) { n++; out.push([c, fix]); continue; }
+      }
+      out.push(t[i]);
+    }
+    // ATTRIB/ATTDEF: diger bolumlerde de gecersiz 60 kalmasin
+    if (it.type === 'ATTRIB' || it.type === 'ATTDEF') {
+      const xe2 = out.findIndex((x, i) => i > 0 && x[0] >= 1000);
+      const lim = xe2 < 0 ? out.length : xe2;
+      for (let i = lim - 1; i > 0; i--) {
+        if (out[i][0] === 60) { const v = parseInt(out[i][1], 10); if (v !== 0 && v !== 1) { out.splice(i, 1); n++; } }
+      }
+    }
+    if (n) it.tags = out;
+    return n;
+  }
+
+  /** TEXT/ATTRIB/ATTDEF hizalama ve bayrak alanlarini gecerli araliga ceker. */
+  function sanitizeText(it) {
+    if (it.type !== 'TEXT' && it.type !== 'ATTRIB' && it.type !== 'ATTDEF') return 0;
+    const t = it.tags, xe = xdataStart(it);
+    let n = 0, sub = '';
+    const clamp = (i, ok, def) => {
+      const v = parseInt(t[i][1], 10);
+      if (!ok(v)) { t[i][1] = String(def); n++; }
+    };
+    for (let i = 1; i < xe; i++) {
+      const c = t[i][0];
+      if (c === 100) { sub = t[i][1].trim(); continue; }
+      if (c === 101) break; // gomulu MTEXT
+      if (c === 71 && sub === 'AcDbText') clamp(i, (v) => v === 0 || v === 2 || v === 4 || v === 6, 0);
+      else if (c === 72 && sub === 'AcDbText') clamp(i, (v) => v >= 0 && v <= 5, 0);
+      else if (c === 73 && it.type === 'TEXT' && sub === 'AcDbText') clamp(i, (v) => v >= 0 && v <= 3, 0);
+      else if (c === 74 && it.type !== 'TEXT') clamp(i, (v) => v >= 0 && v <= 3, 0);
+      else if (c === 70 && (sub === 'AcDbAttribute' || sub === 'AcDbAttributeDefinition')) clamp(i, (v) => v >= 0 && v <= 15, 0);
+    }
+    return n;
+  }
+
   function normalizeEntity(it, version, rep) {
+    if (sanitizeCommon(it) + sanitizeText(it)) rep.normalizedEntities++;
     const t = it.tags;
     const xe = xdataStart(it);
     let changed = false;
