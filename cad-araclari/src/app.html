@@ -111,7 +111,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 16px 24px}
     </div>
     <nav role="tablist" aria-label="Araçlar">
       <button role="tab" aria-selected="true" data-tab="hgm">HGM Mahal → Excel</button>
-      <button role="tab" aria-selected="false" data-tab="merge">DXF Birleştir</button>
+      <button role="tab" aria-selected="false" data-tab="merge">Birleştir</button>
       <button role="tab" aria-selected="false" data-tab="dwg">DWG → DXF</button>
       <button role="tab" aria-selected="false" data-tab="lisp">LISP Dosyaları</button>
     </nav>
@@ -126,9 +126,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 16px 24px}
     <h2>HGM mahal bloklarını Excel'e aktar</h2>
     <p class="lead">Adında <b>HGM…MAHAL</b> geçen (dinamik veya normal) bloklardan, içinde <b>BLOK</b> attribute'u olanları okur. İlk satırda tag adları, sonraki her satırda bir blok yer alır. Tüm hücreler metin biçimindedir, böylece "0102" gibi değerler bozulmaz.</p>
     <label class="drop" id="hgmDrop">
-      <input type="file" id="hgmInput" accept=".dxf" multiple>
-      <strong>DXF dosyalarını buraya sürükleyin veya tıklayıp seçin</strong>
-      <span>Birden fazla dosya seçilebilir · DWG için önce "DWG → DXF" sekmesine bakın</span>
+      <input type="file" id="hgmInput" accept=".dxf,.dwg" multiple>
+      <strong>DWG veya DXF dosyalarını buraya sürükleyin ya da tıklayıp seçin</strong>
+      <span>Birden fazla dosya seçilebilir · DWG dosyaları tarayıcı içinde otomatik çevrilir</span>
     </label>
     <ul class="files" id="hgmFiles"></ul>
     <div class="grid">
@@ -153,11 +153,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 16px 24px}
 <!-- ===================== MERGE ===================== -->
 <section id="tab-merge" hidden>
   <div class="card">
-    <h2>DXF planlarını soldan sağa birleştir</h2>
+    <h2>Planları soldan sağa tek DXF'te birleştir</h2>
     <p class="lead">Listedeki sırayla planları yan yana tek DXF'te toplar. Mesafe, kapalı ve dondurulmuş katmanlar hariç tutularak görünür sınırlara göre hesaplanır. Bloklar <code>P1_</code>, <code>P2_</code>… önekiyle ayrılır, böylece aynı adlı bloklar çakışmaz.</p>
     <label class="drop" id="mergeDrop">
-      <input type="file" id="mergeInput" accept=".dxf" multiple>
-      <strong>DXF dosyalarını buraya sürükleyin veya tıklayıp seçin</strong>
+      <input type="file" id="mergeInput" accept=".dxf,.dwg" multiple>
+      <strong>DWG veya DXF dosyalarını buraya sürükleyin ya da tıklayıp seçin</strong>
       <span>Sırayı aşağıdaki ↑ ↓ düğmeleriyle düzenleyin</span>
     </label>
     <ul class="files" id="mergeFiles"></ul>
@@ -181,24 +181,40 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 16px 24px}
     <div class="preview" id="mergePreview" hidden></div>
     <div class="tablewrap" id="mergeReportWrap" hidden><table id="mergeReport"></table></div>
     <ul class="warns" id="mergeWarns"></ul>
-    <p class="note">Çıktı, ilk dosyanın DXF sürümünde yazılır (DWG2DXF ile üretilen dosyalarda 2018). Kağıt uzayı düzenleri yalnızca ilk dosyadan alınır, diğer dosyalardan yalnızca model uzayı aktarılır. Çok oklu yazı gibi karmaşık nesneler <code>P#_DIGER</code> bloğu içinde doğru konuma yerleştirilir. Gerekirse AutoCAD'de patlatılabilir.</p>
+    <p class="note">Çıktı, ilk dosyanın DXF sürümünde yazılır (2018 biçimli DWG/DXF'lerde DXF 2018). Kağıt uzayı düzenleri yalnızca ilk dosyadan alınır, diğer dosyalardan yalnızca model uzayı aktarılır. Çok oklu yazı gibi karmaşık nesneler <code>P#_DIGER</code> bloğu içinde doğru konuma yerleştirilir. Gerekirse AutoCAD'de patlatılabilir.</p>
   </div>
 </section>
 
 <!-- ===================== DWG ===================== -->
 <section id="tab-dwg" hidden>
   <div class="card">
-    <h2>DWG → DXF 2018</h2>
-    <p class="lead">DWG kapalı ve ikili bir formattır, tarayıcı içinde güvenilir şekilde okunamaz ya da yazılamaz. Dönüştürme için iki internetsiz yol var:</p>
+    <h2>DWG → DXF</h2>
+    <p class="lead">DWG dosyaları bu sayfanın içine gömülü LibreDWG motoruyla, internet ve AutoCAD olmadan DXF'e çevrilir. Her DXF, DWG'nin kendi sürümünde yazılır (AutoCAD 2018–2025 DWG'leri → DXF 2018).</p>
+    <label class="drop" id="dwgDrop">
+      <input type="file" id="dwgInput" accept=".dwg" multiple>
+      <strong>DWG dosyalarını buraya sürükleyin veya tıklayıp seçin</strong>
+      <span>Birden fazla dosya seçilebilir · Dosyalar bilgisayardan dışarı çıkmaz</span>
+    </label>
+    <ul class="files" id="dwgFiles"></ul>
+    <div class="row">
+      <button class="btn primary" id="dwgZip" disabled>Tümünü ZIP olarak indir</button>
+      <button class="btn" id="dwgClear" disabled>Temizle</button>
+    </div>
+    <div class="status" id="dwgStatus"></div>
+    <p class="note">İlk DWG'de motor yüklenirken birkaç saniye beklenir. Dinamik bloklar ve özel nesneler çoğu durumda korunur; önemli çizimlerde sonucu AutoCAD'de bir kez açıp <kbd>AUDIT</kbd> ile kontrol etmeniz önerilir. HGM ve Birleştir sekmeleri de DWG dosyalarını doğrudan kabul eder. Motor: GNU LibreDWG (GPL-3.0).</p>
+  </div>
+  <div class="card">
+    <h2>Diğer yollar</h2>
+    <p class="lead">Sonucun AutoCAD'in kendi çıktısıyla aynı olması gerekiyorsa veya çok sayıda dosyayı klasör bazında çevirmek istiyorsanız:</p>
     <div class="cols">
       <div class="lisp">
-        <h3>1 · AutoCAD ile <span class="tag">önerilen</span></h3>
+        <h3>1 · AutoCAD ile</h3>
         <p>Düzeltilmiş <code>DwgTo2018Dxf.lsp</code> (v2) seçilen tüm DWG'leri aynı klasöre DXF 2018 olarak kaydeder. Eski sürüm script ile çalışıyordu ve ilk dosyadan sonra durabiliyordu; bu sürüm script kullanmıyor.</p>
         <ol class="steps">
           <li>Dosyayı indirin, AutoCAD'de <kbd>APPLOAD</kbd> ile yükleyin.</li>
           <li>Komut satırına <kbd>DWG2DXF</kbd> yazın, DWG'leri seçin.</li>
         </ol>
-        <div class="row"><button class="btn primary" data-lisp="DwgTo2018Dxf.lsp">DwgTo2018Dxf.lsp indir</button></div>
+        <div class="row"><button class="btn" data-lisp="DwgTo2018Dxf.lsp">DwgTo2018Dxf.lsp indir</button></div>
       </div>
       <div class="lisp">
         <h3>2 · ODA File Converter ile</h3>
@@ -258,6 +274,10 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:0 16px 24px}
 </main>
 <footer>Tüm işlemler bu bilgisayarda, tarayıcı içinde yapılır; dosyalar hiçbir yere gönderilmez.</footer>
 
+<script type="application/octet-stream" id="ldwgWasm">/*__LDWG_WASM__*/</script>
+<script type="module">
+/*__LDWG_GLUE__*/
+</script>
 <script>
 /*__CORE__*/
 </script>
@@ -293,8 +313,53 @@ function setupDrop(dropEl, inputEl, onFiles){
   ['dragleave','drop'].forEach((e) => dropEl.addEventListener(e, (ev) => { ev.preventDefault(); dropEl.classList.remove('over'); }));
   dropEl.addEventListener('drop', (ev) => onFiles([...ev.dataTransfer.files]));
 }
+const isDwg = (f) => /\.dwg$/i.test(f.name);
+const isCad = (f) => /\.(dxf|dwg)$/i.test(f.name);
+const VER_NAMES = {AC1009:'R12', AC1012:'R13', AC1014:'R14', AC1015:'2000', AC1018:'2004', AC1021:'2007', AC1024:'2010', AC1027:'2013', AC1032:'2018'};
+const verName = (v) => VER_NAMES[v] ? 'DXF ' + VER_NAMES[v] : v;
+
+// ---------------- LibreDWG (gomulu WebAssembly) ----------------
+let ldwgPromise = null;
+function getLibreDwg(){
+  if (!ldwgPromise) {
+    ldwgPromise = (async () => {
+      for (let i = 0; i < 200 && !window.LibreDwgCreate; i++) await new Promise((r) => setTimeout(r, 50));
+      if (!window.LibreDwgCreate) throw new Error('DWG motoru yüklenemedi (tarayıcı çok eski olabilir).');
+      if (typeof DecompressionStream === 'undefined') throw new Error('Bu tarayıcı DWG motorunu açamıyor; güncel Chrome, Edge veya Firefox kullanın.');
+      const b64 = $('ldwgWasm').textContent.trim();
+      const raw = atob(b64);
+      const gz = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) gz[i] = raw.charCodeAt(i);
+      const ds = new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'));
+      const wasmBinary = new Uint8Array(await new Response(ds).arrayBuffer());
+      return await window.LibreDwgCreate({ wasmBinary, print: () => {}, printErr: (t) => console.debug('[LibreDWG]', t) });
+    })();
+    ldwgPromise.catch(() => { ldwgPromise = null; });
+  }
+  return ldwgPromise;
+}
+const dxfCache = new WeakMap();
+let convSeq = 0;
+/** DWG dosyasini DXF baytlarina cevirir (sonuc dosya basina onbelleklenir). */
+async function dwgToDxf(file){
+  if (dxfCache.has(file)) return dxfCache.get(file);
+  const Mod = await getLibreDwg();
+  const id = ++convSeq, inN = '/in' + id + '.dwg', outN = '/out' + id + '.dxf';
+  const unlink = (n) => { try { if (Mod.FS.analyzePath(n).exists) Mod.FS.unlink(n); } catch (e) {} };
+  try {
+    Mod.FS.writeFile(inN, new Uint8Array(await file.arrayBuffer()));
+    let code;
+    try { code = Mod.dwg_write_dxf(inN, outN); }
+    catch (e) { throw new Error('DWG okunamadı (' + (e && e.message ? e.message : e) + ').'); }
+    if (!Mod.FS.analyzePath(outN).exists || code >= 128) throw new Error('DWG çevrilemedi (LibreDWG hata kodu ' + code + ').');
+    const out = Mod.FS.readFile(outN);
+    const res = new Uint8Array(out);
+    dxfCache.set(file, res);
+    return res;
+  } finally { unlink(inN); unlink(outN); }
+}
 async function readDoc(file){
-  const buf = new Uint8Array(await file.arrayBuffer());
+  const buf = isDwg(file) ? await dwgToDxf(file) : new Uint8Array(await file.arrayBuffer());
   const dec = C.decodeDxfBytes(buf);
   return C.parseDxf(dec.text);
 }
@@ -323,8 +388,8 @@ $('themeBtn').addEventListener('click', () => {
 let hgmFiles = []; // {file, result, error}
 let hgmTableData = null;
 async function hgmAdd(files){
-  files = files.filter((f) => /\.dxf$/i.test(f.name));
-  if (!files.length) { status($('hgmStatus'), 'warn', 'Lütfen .dxf uzantılı dosya seçin.'); return; }
+  files = files.filter(isCad);
+  if (!files.length) { status($('hgmStatus'), 'warn', 'Lütfen .dwg veya .dxf uzantılı dosya seçin.'); return; }
   for (const f of files) if (!hgmFiles.some((x) => x.file.name === f.name && x.file.size === f.size)) hgmFiles.push({file: f});
   if (hgmFiles.length > 1) $('hgmFileCol').checked = true;
   await hgmProcess();
@@ -334,7 +399,7 @@ async function hgmProcess(){
   const opts = { pattern: $('hgmPattern').value.trim() || '*HGM*MAHAL*', requiredTag: $('hgmTag').value.trim() || 'BLOK' };
   for (let i = 0; i < hgmFiles.length; i++) {
     const it = hgmFiles[i];
-    status(st, 'info', 'Okunuyor: ' + esc(it.file.name) + ' (' + (i+1) + '/' + hgmFiles.length + ')…');
+    status(st, 'info', (isDwg(it.file) && !it.doc ? 'DWG çevriliyor: ' : 'Okunuyor: ') + esc(it.file.name) + ' (' + (i+1) + '/' + hgmFiles.length + ')…');
     await tick();
     try {
       if (!it.doc) it.doc = await readDoc(it.file);
@@ -382,7 +447,7 @@ let hgmTimer = null;
 ['hgmPattern','hgmTag'].forEach((id) => $(id).addEventListener('input', () => { clearTimeout(hgmTimer); hgmTimer = setTimeout(hgmProcess, 350); }));
 $('hgmFileCol').addEventListener('change', hgmRender);
 $('hgmClear').addEventListener('click', () => { hgmFiles = []; hgmRender(); });
-const hgmBase = () => hgmFiles.length === 1 ? hgmFiles[0].file.name.replace(/\.dxf$/i, '') + '_HGM_Mahal_Listesi' : 'HGM_Mahal_Listesi';
+const hgmBase = () => hgmFiles.length === 1 ? hgmFiles[0].file.name.replace(/\.(dxf|dwg)$/i, '') + '_HGM_Mahal_Listesi' : 'HGM_Mahal_Listesi';
 $('hgmXlsx').addEventListener('click', () => {
   if (!hgmTableData) return;
   download(hgmBase() + '.xlsx', C.buildXlsx(hgmTableData.head, hgmTableData.data, 'HGM Mahal Listesi'),
@@ -397,8 +462,8 @@ $('hgmCsv').addEventListener('click', () => {
 let mergeFiles = [];
 let lastMerge = null;
 function mergeAdd(files){
-  files = files.filter((f) => /\.dxf$/i.test(f.name));
-  if (!files.length) { status($('mergeStatus'), 'warn', 'Lütfen .dxf uzantılı dosya seçin.'); return; }
+  files = files.filter(isCad);
+  if (!files.length) { status($('mergeStatus'), 'warn', 'Lütfen .dwg veya .dxf uzantılı dosya seçin.'); return; }
   files.sort((a, b) => a.name.localeCompare(b.name, 'tr', {numeric: true}));
   for (const f of files) if (!mergeFiles.some((x) => x.name === f.name && x.size === f.size)) mergeFiles.push(f);
   mergeRender();
@@ -433,7 +498,7 @@ $('mergeRun').addEventListener('click', async () => {
   try {
     const docs = [];
     for (let i = 0; i < mergeFiles.length; i++) {
-      status(st, 'info', 'Okunuyor: ' + esc(mergeFiles[i].name) + ' (' + (i+1) + '/' + mergeFiles.length + ')…');
+      status(st, 'info', (isDwg(mergeFiles[i]) ? 'DWG çevriliyor: ' : 'Okunuyor: ') + esc(mergeFiles[i].name) + ' (' + (i+1) + '/' + mergeFiles.length + ')…');
       await tick();
       try { docs.push({name: mergeFiles[i].name, doc: await readDoc(mergeFiles[i])}); }
       catch (e) { throw new Error(mergeFiles[i].name + ': ' + (e.message || e)); }
@@ -449,7 +514,7 @@ $('mergeRun').addEventListener('click', async () => {
     lastMerge = res.report;
     const ok = res.report.files.filter((f) => f.box).length;
     status(st, res.report.warnings.length ? 'warn' : 'ok',
-      '<b>' + ok + '/' + mergeFiles.length + '</b> plan birleştirildi, <b>' + esc(name) + '</b> indirildi (' + fmtSize(text.length) + ', ' + esc(res.doc.version) + ').');
+      '<b>' + ok + '/' + mergeFiles.length + '</b> plan birleştirildi, <b>' + esc(name) + '</b> indirildi (' + fmtSize(text.length) + ', ' + esc(verName(res.doc.version)) + ').');
     drawPreview(res.report);
     drawReport(res.report);
     $('mergeWarns').innerHTML = res.report.warnings.map((w) => '<li>' + esc(w) + '</li>').join('');
@@ -507,6 +572,74 @@ function drawPreview(rep){
     g + '<text x="' + pad + '" y="14" font-size="11" fill="' + text + '">Yerleşim önizlemesi (görünür sınırlar)</text></svg>';
   wrap.hidden = false;
 }
+
+// ================= DWG -> DXF (LibreDWG) =================
+let dwgItems = []; // {file, state, dxf, version, error}
+function dwgAdd(files){
+  files = files.filter(isDwg);
+  if (!files.length) { status($('dwgStatus'), 'warn', 'Lütfen .dwg uzantılı dosya seçin.'); return; }
+  for (const f of files) if (!dwgItems.some((x) => x.file.name === f.name && x.file.size === f.size)) dwgItems.push({file: f, state: 'bekliyor'});
+  dwgRender();
+  dwgProcess();
+}
+let dwgBusy = false;
+async function dwgProcess(){
+  if (dwgBusy) return;
+  dwgBusy = true;
+  const st = $('dwgStatus');
+  try {
+    if (dwgItems.some((x) => x.state === 'bekliyor') && !ldwgPromise) { status(st, 'info', 'DWG motoru yükleniyor…'); await tick(); }
+    for (const it of dwgItems) {
+      if (it.state !== 'bekliyor') continue;
+      it.state = 'çevriliyor'; dwgRender();
+      status(st, 'info', 'Çevriliyor: ' + esc(it.file.name) + '…');
+      await tick();
+      try {
+        it.dxf = await dwgToDxf(it.file);
+        it.version = C.decodeDxfBytes(it.dxf.subarray(0, Math.min(it.dxf.length, 200000))).version;
+        it.state = 'tamam'; it.error = null;
+      } catch (e) { it.state = 'hata'; it.error = e.message || String(e); }
+      dwgRender();
+    }
+    const ok = dwgItems.filter((x) => x.state === 'tamam').length, bad = dwgItems.filter((x) => x.state === 'hata').length;
+    if (dwgItems.length) status(st, bad ? (ok ? 'warn' : 'err') : 'ok', '<b>' + ok + '/' + dwgItems.length + '</b> DWG çevrildi' + (bad ? ' · ' + bad + ' dosya çevrilemedi' : '') + '. Tek tek ya da ZIP olarak indirebilirsiniz.');
+  } catch (e) {
+    status(st, 'err', 'Hata: ' + esc(e.message || String(e)));
+    for (const it of dwgItems) if (it.state === 'çevriliyor') it.state = 'bekliyor';
+  } finally { dwgBusy = false; dwgRender(); }
+}
+const dxfName = (f) => f.name.replace(/\.dwg$/i, '') + '.dxf';
+function dwgRender(){
+  const ul = $('dwgFiles');
+  ul.innerHTML = '';
+  dwgItems.forEach((it, i) => {
+    const li = document.createElement('li');
+    let info = it.state;
+    if (it.state === 'tamam') info = '<span style="color:var(--ok)">' + esc(verName(it.version)) + ' · ' + fmtSize(it.dxf.length) + '</span>';
+    if (it.state === 'hata') info = '<span style="color:var(--err)">' + esc(it.error) + '</span>';
+    li.innerHTML = '<span class="nm" title="' + esc(it.file.name) + '">' + esc(it.file.name) + '</span><span class="sz">' + info + '</span>' +
+      (it.state === 'tamam' ? '<button class="btn sm" data-dl="' + i + '">DXF indir</button>' : '') +
+      '<button class="btn sm" data-rm="' + i + '" title="Kaldır">✕</button>';
+    ul.appendChild(li);
+  });
+  ul.querySelectorAll('[data-dl]').forEach((b) => b.addEventListener('click', () => { const it = dwgItems[+b.dataset.dl]; download(dxfName(it.file), new Blob([it.dxf], {type: 'application/dxf'})); }));
+  ul.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { dwgItems.splice(+b.dataset.rm, 1); dwgRender(); }));
+  $('dwgZip').disabled = !dwgItems.some((x) => x.state === 'tamam');
+  $('dwgClear').disabled = !dwgItems.length || dwgBusy;
+  if (!dwgItems.length) $('dwgStatus').className = 'status';
+}
+setupDrop($('dwgDrop'), $('dwgInput'), dwgAdd);
+$('dwgClear').addEventListener('click', () => { if (!dwgBusy) { dwgItems = []; dwgRender(); } });
+$('dwgZip').addEventListener('click', () => {
+  const used = new Set();
+  const files = dwgItems.filter((x) => x.state === 'tamam').map((x) => {
+    let n = dxfName(x.file), k = 2;
+    while (used.has(n.toLowerCase())) n = dxfName(x.file).replace(/\.dxf$/i, '_' + (k++) + '.dxf');
+    used.add(n.toLowerCase());
+    return {name: n, data: x.dxf};
+  });
+  download('DXF_' + new Date().toISOString().slice(0, 10) + '.zip', new Blob([C.zipStore(files)], {type: 'application/zip'}));
+});
 
 // ================= DWG / ODA =================
 function odaCommand(){
