@@ -352,8 +352,11 @@ async function dwgToDxf(file){
     try { code = Mod.dwg_write_dxf(inN, outN); }
     catch (e) { throw new Error('DWG okunamadı (' + (e && e.message ? e.message : e) + ').'); }
     if (!Mod.FS.analyzePath(outN).exists || code >= 128) throw new Error('DWG çevrilemedi (LibreDWG hata kodu ' + code + ').');
-    const out = Mod.FS.readFile(outN);
-    const res = new Uint8Array(out);
+    const out = new Uint8Array(Mod.FS.readFile(outN));
+    // LibreDWG ciktisindaki kopuk baglantilari temizle (AutoCAD'in acabilmesi icin)
+    const doc = C.parseDxf(C.decodeDxfBytes(out).text);
+    C.repairDoc(doc);
+    const res = new TextEncoder().encode(C.writeDxf(doc));
     dxfCache.set(file, res);
     return res;
   } finally { unlink(inN); unlink(outN); }

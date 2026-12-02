@@ -1653,7 +1653,98 @@
   }
 
   // ==========================================================================
+  // 9. Onarim: LibreDWG ciktisi gibi tutarsiz DXF'leri AutoCAD'in kabul
+  //    edecegi hale getirir (kopuk isaretciler, sahipsiz nesneler, eski
+  //    header degiskenleri, iliskilendirme/gecmis nesneleri).
+  // ==========================================================================
+  const OBSOLETE_HEADER = new Set(['$AXISMODE', '$AXISUNIT']);
+  const DROP_OBJ_RE = /^(ACDBASSOC|ACDB_ASSOC|ACDBPERSSUBENTMANAGER|ACAD_EVALUATION_GRAPH|ACSH_)/i;
+
+  function repairDoc(doc) {
+    const rep = { droppedObjects: 0, droppedPointers: 0, droppedHeaderVars: 0, droppedComments: 0 };
+    // eski header degiskenleri
+    const h = doc.header, nh = [];
+    for (let i = 0; i < h.length;) {
+      if (h[i][0] === 9 && OBSOLETE_HEADER.has(h[i][1].trim())) {
+        i++;
+        while (i < h.length && h[i][0] !== 9) i++;
+        rep.droppedHeaderVars++;
+        continue;
+      }
+      nh.push(h[i]);
+      i++;
+    }
+    doc.header = nh;
+
+    const allItems = () => {
+      const out = [];
+      for (const t of doc.tables) { out.push(t.head); for (const r of t.records) out.push(r); }
+      for (const b of doc.blocks) { out.push(b.block); for (const e of b.ents) out.push(e); if (b.end) out.push(b.end); }
+      for (const e of doc.entities) out.push(e);
+      for (const o of doc.objects) out.push(o);
+      return out;
+    };
+    // 999 yorumlari
+    for (const it of allItems()) {
+      const n = it.tags.length;
+      it.tags = it.tags.filter((t) => t[0] !== 999);
+      rep.droppedComments += n - it.tags.length;
+    }
+    // iliskilendirme / kati gecmisi nesneleri + sahipsiz nesneler (tekrarli)
+    let live = new Set();
+    for (const it of allItems()) { const hh = getHandle(it); if (hh) live.add(hh); }
+    let objs = doc.objects.filter((o) => {
+      if (DROP_OBJ_RE.test(o.type)) { live.delete(getHandle(o)); rep.droppedObjects++; return false; }
+      return true;
+    });
+    let changed = true;
+    while (changed) {
+      changed = false;
+      objs = objs.filter((o) => {
+        const own = getOwner(o);
+        if (own && own !== '0' && !live.has(own)) { live.delete(getHandle(o)); rep.droppedObjects++; changed = true; return false; }
+        return true;
+      });
+    }
+    doc.objects = objs;
+    live = new Set();
+    for (const it of allItems()) { const hh = getHandle(it); if (hh) live.add(hh); }
+
+    // kopuk isaretciler
+    const dead = (v) => { const x = (v || '').trim().toUpperCase(); return x !== '' && x !== '0' && !live.has(x); };
+    for (const it of allItems()) {
+      const t = it.tags, out = [t[0]];
+      const isDict = isDictType(it.type);
+      let grp = -1; // out icindeki acik 102 grubunun indeksi
+      for (let i = 1; i < t.length; i++) {
+        const c = t[i][0];
+        if (c === 102) {
+          const v = t[i][1].trim();
+          if (v.charAt(0) === '{') { grp = out.length; out.push(t[i]); continue; }
+          if (v === '}' && grp >= 0) {
+            if (out.length === grp + 1) { out.length = grp; grp = -1; continue; } // bos grup
+            grp = -1; out.push(t[i]); continue;
+          }
+        }
+        if (isDict && c === 3 && t[i + 1] && (t[i + 1][0] === 350 || t[i + 1][0] === 360) && dead(t[i + 1][1])) {
+          i++; rep.droppedPointers++; continue;
+        }
+        if (isPtrCode(c) && dead(t[i][1])) {
+          rep.droppedPointers++;
+          if (grp >= 0) continue;
+          out.push([c, '0']);
+          continue;
+        }
+        out.push(t[i]);
+      }
+      it.tags = out;
+    }
+    return rep;
+  }
+
+  // ==========================================================================
   const api = {
+    repairDoc,
     decodeDxfBytes, decodeDxfString, parseDxf, writeDxf, analyze, planExtents,
     extractHgm, hgmTable, wcToRegex, mergeDocs, buildXlsx, buildCsv, zipStore, crc32,
     _internal: { getHandle, getOwner, getStr, getNum, groupEntities, pointRoles, translateItem, fmtNum, Box, groupExtents }
