@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAD Araçları</title>
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --panel2:#f0f2f5; --line:#dfe3e8; --text:#1d2330; --muted:#5d6776;
+  --accent:#1f6feb; --accent-2:#e8f0fe; --ok:#1a7f37; --ok-bg:#e7f5ec; --warn:#9a6700; --warn-bg:#fff6dd;
+  --err:#cf222e; --err-bg:#fdecee; --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --plan1:#1f6feb; --plan2:#bf3989; --plan3:#1a7f37; --plan4:#9a6700; --plan5:#8250df; --plan6:#0e7490;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1218; --panel:#171b23; --panel2:#1e2430; --line:#2b3240; --text:#e6e9ef; --muted:#9aa4b2;
+    --accent:#4c8dff; --accent-2:#1b2a44; --ok:#3fb950; --ok-bg:#12261a; --warn:#d29922; --warn-bg:#2a2210;
+    --err:#f85149; --err-bg:#2c1416; --shadow:none;
+    --plan1:#4c8dff; --plan2:#e06aa8; --plan3:#3fb950; --plan4:#d29922; --plan5:#a371f7; --plan6:#22b8cf;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1218; --panel:#171b23; --panel2:#1e2430; --line:#2b3240; --text:#e6e9ef; --muted:#9aa4b2;
+  --accent:#4c8dff; --accent-2:#1b2a44; --ok:#3fb950; --ok-bg:#12261a; --warn:#d29922; --warn-bg:#2a2210;
+  --err:#f85149; --err-bg:#2c1416; --shadow:none;
+  --plan1:#4c8dff; --plan2:#e06aa8; --plan3:#3fb950; --plan4:#d29922; --plan5:#a371f7; --plan6:#22b8cf;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:var(--panel);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0 4px}
+.logo{width:30px;height:30px;border-radius:7px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+h1{font-size:18px;margin:0;font-weight:650}
+.sub{color:var(--muted);font-size:12.5px}
+.theme{margin-left:auto}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav button{border:0;background:none;color:var(--muted);padding:10px 14px;font:inherit;font-weight:550;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+nav button:hover{color:var(--text)}
+main{padding:20px 0 40px}
+section[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 4px}
+.card p.lead{margin:0 0 14px;color:var(--muted)}
+.drop{display:block;border:1.5px dashed var(--line);border-radius:10px;padding:22px;text-align:center;background:var(--panel2);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-2)}
+.drop strong{display:block;font-size:14.5px}
+.drop span{color:var(--muted);font-size:12.5px}
+.drop input{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);font-weight:550}
+input[type=text],input[type=number],select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:7px 9px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 14px;border-radius:7px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn.sm{padding:3px 8px;font-size:12.5px;font-weight:550}
+.files{list-style:none;margin:14px 0 0;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.files:empty{display:none}
+.files li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-top:1px solid var(--line);background:var(--panel)}
+.files li:first-child{border-top:0}
+.files .idx{font-variant-numeric:tabular-nums;color:#fff;font-weight:700;font-size:11.5px;border-radius:5px;min-width:26px;text-align:center;padding:1px 5px}
+.files .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.files .sz{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.status{margin-top:12px;padding:9px 12px;border-radius:7px;font-size:13px;display:none}
+.status.show{display:block}
+.status.info{background:var(--accent-2);color:var(--text)}
+.status.ok{background:var(--ok-bg);color:var(--ok)}
+.status.warn{background:var(--warn-bg);color:var(--warn)}
+.status.err{background:var(--err-bg);color:var(--err)}
+.tablewrap{margin-top:14px;max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel2);font-weight:650;z-index:1}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+tbody tr:hover{background:var(--panel2)}
+.warns{margin:10px 0 0;padding-left:18px;color:var(--warn);font-size:13px}
+.preview{margin-top:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:8px}
+.preview svg{width:100%;height:auto;display:block}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+code,kbd{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:12.5px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:12px 0 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.lisp{display:flex;flex-direction:column;gap:6px}
+.lisp h3{margin:0;font-size:14px}
+.lisp p{margin:0;color:var(--muted);font-size:13px}
+.lisp > .row:last-child{margin-top:auto;padding-top:12px}
+.tag{display:inline-block;font-size:11px;font-weight:650;padding:1px 7px;border-radius:99px;background:var(--accent-2);color:var(--accent);margin-left:6px;vertical-align:1px}
+ol.steps{margin:8px 0 0;padding-left:20px}
+ol.steps li{margin:3px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:0 16px 24px}
+@media (max-width:560px){ .card{padding:14px} .top{padding-top:10px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo" aria-hidden="true">CAD</div>
+      <div>
+        <h1>CAD Araçları</h1>
+        <div class="sub">HGM mahal listesi · DXF birleştirme · DWG→DXF · İnternetsiz çalışır</div>
+      </div>
+      <button class="btn sm theme" id="themeBtn" title="Açık/koyu tema">Tema</button>
+    </div>
+    <nav role="tablist" aria-label="Araçlar">
+      <button role="tab" aria-selected="true" data-tab="hgm">HGM Mahal → Excel</button>
+      <button role="tab" aria-selected="false" data-tab="merge">DXF Birleştir</button>
+      <button role="tab" aria-selected="false" data-tab="dwg">DWG → DXF</button>
+      <button role="tab" aria-selected="false" data-tab="lisp">LISP Dosyaları</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================== HGM ===================== -->
+<section id="tab-hgm">
+  <div class="card">
+    <h2>HGM mahal bloklarını Excel'e aktar</h2>
+    <p class="lead">Adında <b>HGM…MAHAL</b> geçen (dinamik veya normal) bloklardan, içinde <b>BLOK</b> attribute'u olanları okur. İlk satırda tag adları, sonraki her satırda bir blok yer alır. Tüm hücreler metin biçimindedir, böylece "0102" gibi değerler bozulmaz.</p>
+    <label class="drop" id="hgmDrop">
+      <input type="file" id="hgmInput" accept=".dxf" multiple>
+      <strong>DXF dosyalarını buraya sürükleyin veya tıklayıp seçin</strong>
+      <span>Birden fazla dosya seçilebilir · DWG için önce "DWG → DXF" sekmesine bakın</span>
+    </label>
+    <ul class="files" id="hgmFiles"></ul>
+    <div class="grid">
+      <label class="f">Blok adı deseni (AutoCAD wcmatch)
+        <input type="text" id="hgmPattern" value="*HGM*MAHAL*" spellcheck="false">
+      </label>
+      <label class="f">Zorunlu attribute tag'i
+        <input type="text" id="hgmTag" value="BLOK" spellcheck="false">
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" id="hgmFileCol"> İlk sütuna dosya adını ekle (birden fazla dosyada otomatik açılır)</label>
+    <div class="row">
+      <button class="btn primary" id="hgmXlsx" disabled>Excel (.xlsx) indir</button>
+      <button class="btn" id="hgmCsv" disabled>CSV indir</button>
+      <button class="btn" id="hgmClear" disabled>Temizle</button>
+    </div>
+    <div class="status" id="hgmStatus"></div>
+    <div class="tablewrap" id="hgmTableWrap" hidden><table id="hgmTable"></table></div>
+  </div>
+</section>
+
+<!-- ===================== MERGE ===================== -->
+<section id="tab-merge" hidden>
+  <div class="card">
+    <h2>DXF planlarını soldan sağa birleştir</h2>
+    <p class="lead">Listedeki sırayla planları yan yana tek DXF'te toplar. Mesafe, kapalı ve dondurulmuş katmanlar hariç tutularak görünür sınırlara göre hesaplanır. Bloklar <code>P1_</code>, <code>P2_</code>… önekiyle ayrılır, böylece aynı adlı bloklar çakışmaz.</p>
+    <label class="drop" id="mergeDrop">
+      <input type="file" id="mergeInput" accept=".dxf" multiple>
+      <strong>DXF dosyalarını buraya sürükleyin veya tıklayıp seçin</strong>
+      <span>Sırayı aşağıdaki ↑ ↓ düğmeleriyle düzenleyin</span>
+    </label>
+    <ul class="files" id="mergeFiles"></ul>
+    <div class="row" id="mergeListBtns" hidden>
+      <button class="btn sm" id="mergeSort">A → Z sırala</button>
+      <button class="btn sm" id="mergeClear">Listeyi temizle</button>
+    </div>
+    <div class="grid">
+      <label class="f">Planlar arası mesafe (çizim birimi)
+        <input type="number" id="mergeGap" value="5000" min="0" step="any">
+      </label>
+      <label class="f">Kaydedilecek DXF adı
+        <input type="text" id="mergeOut" value="D_BLOK_MIMARI" spellcheck="false">
+      </label>
+    </div>
+    <label class="check"><input type="checkbox" id="mergePrefix" checked> Blok adlarına plan öneki ekle (P1_, P2_…)</label>
+    <div class="row">
+      <button class="btn primary" id="mergeRun" disabled>Birleştir ve DXF indir</button>
+    </div>
+    <div class="status" id="mergeStatus"></div>
+    <div class="preview" id="mergePreview" hidden></div>
+    <div class="tablewrap" id="mergeReportWrap" hidden><table id="mergeReport"></table></div>
+    <ul class="warns" id="mergeWarns"></ul>
+    <p class="note">Çıktı, ilk dosyanın DXF sürümünde yazılır (DWG2DXF ile üretilen dosyalarda 2018). Kağıt uzayı düzenleri yalnızca ilk dosyadan alınır, diğer dosyalardan yalnızca model uzayı aktarılır. Çok oklu yazı gibi karmaşık nesneler <code>P#_DIGER</code> bloğu içinde doğru konuma yerleştirilir. Gerekirse AutoCAD'de patlatılabilir.</p>
+  </div>
+</section>
+
+<!-- ===================== DWG ===================== -->
+<section id="tab-dwg" hidden>
+  <div class="card">
+    <h2>DWG → DXF 2018</h2>
+    <p class="lead">DWG kapalı ve ikili bir formattır, tarayıcı içinde güvenilir şekilde okunamaz ya da yazılamaz. Dönüştürme için iki internetsiz yol var:</p>
+    <div class="cols">
+      <div class="lisp">
+        <h3>1 · AutoCAD ile <span class="tag">önerilen</span></h3>
+        <p>Düzeltilmiş <code>DwgTo2018Dxf.lsp</code> (v2) seçilen tüm DWG'leri aynı klasöre DXF 2018 olarak kaydeder. Eski sürüm script ile çalışıyordu ve ilk dosyadan sonra durabiliyordu; bu sürüm script kullanmıyor.</p>
+        <ol class="steps">
+          <li>Dosyayı indirin, AutoCAD'de <kbd>APPLOAD</kbd> ile yükleyin.</li>
+          <li>Komut satırına <kbd>DWG2DXF</kbd> yazın, DWG'leri seçin.</li>
+        </ol>
+        <div class="row"><button class="btn primary" data-lisp="DwgTo2018Dxf.lsp">DwgTo2018Dxf.lsp indir</button></div>
+      </div>
+      <div class="lisp">
+        <h3>2 · ODA File Converter ile</h3>
+        <p>AutoCAD gerektirmeyen ücretsiz ODA File Converter'ı kuruluysa, bir klasördeki tüm DWG'leri dönüştüren <code>.bat</code> dosyasını buradan oluşturun.</p>
+        <div class="grid" style="margin-top:6px">
+          <label class="f">ODAFileConverter.exe yolu
+            <input type="text" id="odaExe" value="C:\Program Files\ODA\ODAFileConverter\ODAFileConverter.exe" spellcheck="false">
+          </label>
+          <label class="f">DWG klasörü
+            <input type="text" id="odaIn" value="D:\Projeler\DWG" spellcheck="false">
+          </label>
+          <label class="f">DXF çıktı klasörü
+            <input type="text" id="odaOut" value="D:\Projeler\DXF" spellcheck="false">
+          </label>
+          <label class="f">DXF sürümü
+            <select id="odaVer">
+              <option value="ACAD2018" selected>2018</option><option value="ACAD2013">2013</option>
+              <option value="ACAD2010">2010</option><option value="ACAD2007">2007</option>
+              <option value="ACAD2004">2004</option><option value="ACAD2000">2000</option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" id="odaRec"> Alt klasörleri de dönüştür</label>
+        <label class="check"><input type="checkbox" id="odaAudit" checked> Her dosyayı denetle (audit)</label>
+        <pre id="odaCmd"></pre>
+        <div class="row"><button class="btn" id="odaBat">DWG_to_DXF.bat indir</button><button class="btn" id="odaCopy">Komutu kopyala</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LISP ===================== -->
+<section id="tab-lisp" hidden>
+  <div class="card">
+    <h2>AutoCAD LISP dosyaları</h2>
+    <p class="lead">Aynı işleri doğrudan AutoCAD içinde yapmak isterseniz güncel LISP dosyaları burada. <kbd>APPLOAD</kbd> ile yükleyin.</p>
+    <div class="cols">
+      <div class="lisp">
+        <h3>HGM_Mahal_Excel.lsp <span class="tag">HGMEXCEL</span></h3>
+        <p>Çizimdeki HGM mahal bloklarını Excel'e aktarır. Excel yoksa CSV yazar. Ad koşulu: <code>*HGM*MAHAL*</code>.</p>
+        <div class="row"><button class="btn" data-lisp="HGM_Mahal_Excel.lsp">İndir</button></div>
+      </div>
+      <div class="lisp">
+        <h3>Blok_Birlestir.lsp <span class="tag">BIRLESTIR</span></h3>
+        <p>DXF'leri AutoCAD içinde yan yana birleştirir (v2, script'siz). Boş bir çizimde çalıştırın.</p>
+        <div class="row"><button class="btn" data-lisp="Blok_Birlestir.lsp">İndir</button></div>
+      </div>
+      <div class="lisp">
+        <h3>DwgTo2018Dxf.lsp <span class="tag">DWG2DXF</span></h3>
+        <p>Seçilen DWG'leri DXF 2018'e çevirir (v2, script'siz).</p>
+        <div class="row"><button class="btn" data-lisp="DwgTo2018Dxf.lsp">İndir</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>Tüm işlemler bu bilgisayarda, tarayıcı içinde yapılır; dosyalar hiçbir yere gönderilmez.</footer>
+
+<script>
+/*__CORE__*/
+</script>
+<script>
+const LISP_FILES = /*__LISP__*/;
+</script>
+<script>
+(function(){
+'use strict';
+const $ = (id) => document.getElementById(id);
+const C = window.CadCore;
+const PLAN_COLORS = ['--plan1','--plan2','--plan3','--plan4','--plan5','--plan6'];
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmtSize = (n) => n > 1048576 ? (n/1048576).toFixed(1)+' MB' : Math.max(1, Math.round(n/1024))+' KB';
+const fmtN = (v) => (Math.round(v*100)/100).toLocaleString('tr-TR', {maximumFractionDigits: 2});
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tick = () => new Promise((r) => setTimeout(r, 20));
+
+function download(name, data, type){
+  const blob = data instanceof Blob ? data : new Blob([data], {type: type || 'application/octet-stream'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1500);
+}
+function status(el, kind, html){
+  el.className = 'status show ' + kind;
+  el.innerHTML = html;
+}
+function setupDrop(dropEl, inputEl, onFiles){
+  inputEl.addEventListener('change', () => { onFiles([...inputEl.files]); inputEl.value = ''; });
+  ['dragenter','dragover'].forEach((e) => dropEl.addEventListener(e, (ev) => { ev.preventDefault(); dropEl.classList.add('over'); }));
+  ['dragleave','drop'].forEach((e) => dropEl.addEventListener(e, (ev) => { ev.preventDefault(); dropEl.classList.remove('over'); }));
+  dropEl.addEventListener('drop', (ev) => onFiles([...ev.dataTransfer.files]));
+}
+async function readDoc(file){
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const dec = C.decodeDxfBytes(buf);
+  return C.parseDxf(dec.text);
+}
+
+// ---------------- sekmeler / tema ----------------
+const tabs = document.querySelectorAll('nav button');
+function showTab(name){
+  tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+  document.querySelectorAll('main > section').forEach((s) => { s.hidden = s.id !== 'tab-' + name; });
+  try { localStorage.setItem('cad-tab', name); } catch(e){}
+}
+tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+try { const t = localStorage.getItem('cad-tab'); if (t && $('tab-' + t)) showTab(t); } catch(e){}
+function applyTheme(t){ if (t) document.documentElement.setAttribute('data-theme', t); else document.documentElement.removeAttribute('data-theme'); }
+try { applyTheme(localStorage.getItem('cad-theme')); } catch(e){}
+$('themeBtn').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') ||
+    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const nt = cur === 'dark' ? 'light' : 'dark';
+  applyTheme(nt);
+  try { localStorage.setItem('cad-theme', nt); } catch(e){}
+  if (lastMerge) drawPreview(lastMerge);
+});
+
+// ================= HGM =================
+let hgmFiles = []; // {file, result, error}
+let hgmTableData = null;
+async function hgmAdd(files){
+  files = files.filter((f) => /\.dxf$/i.test(f.name));
+  if (!files.length) { status($('hgmStatus'), 'warn', 'Lütfen .dxf uzantılı dosya seçin.'); return; }
+  for (const f of files) if (!hgmFiles.some((x) => x.file.name === f.name && x.file.size === f.size)) hgmFiles.push({file: f});
+  if (hgmFiles.length > 1) $('hgmFileCol').checked = true;
+  await hgmProcess();
+}
+async function hgmProcess(){
+  const st = $('hgmStatus');
+  const opts = { pattern: $('hgmPattern').value.trim() || '*HGM*MAHAL*', requiredTag: $('hgmTag').value.trim() || 'BLOK' };
+  for (let i = 0; i < hgmFiles.length; i++) {
+    const it = hgmFiles[i];
+    status(st, 'info', 'Okunuyor: ' + esc(it.file.name) + ' (' + (i+1) + '/' + hgmFiles.length + ')…');
+    await tick();
+    try {
+      if (!it.doc) it.doc = await readDoc(it.file);
+      it.result = C.extractHgm(it.doc, opts, it.file.name);
+      it.error = null;
+    } catch (e) { it.error = e.message || String(e); it.result = null; }
+  }
+  hgmRender();
+}
+function hgmRender(){
+  const ul = $('hgmFiles');
+  ul.innerHTML = '';
+  hgmFiles.forEach((it, i) => {
+    const li = document.createElement('li');
+    const info = it.error ? '<span style="color:var(--err)">' + esc(it.error) + '</span>'
+      : it.result ? it.result.rows.length + ' satır · ' + it.result.scanned + ' blok tarandı' : '';
+    li.innerHTML = '<span class="nm">' + esc(it.file.name) + '</span><span class="sz">' + info + '</span>' +
+      '<button class="btn sm" data-rm="' + i + '" title="Kaldır">✕</button>';
+    ul.appendChild(li);
+  });
+  ul.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { hgmFiles.splice(+b.dataset.rm, 1); hgmRender(); }));
+  const rows = [];
+  for (const it of hgmFiles) if (it.result) rows.push(...it.result.rows);
+  const withFile = $('hgmFileCol').checked;
+  hgmTableData = C.hgmTable(rows, withFile);
+  const has = rows.length > 0;
+  $('hgmXlsx').disabled = !has; $('hgmCsv').disabled = !has; $('hgmClear').disabled = !hgmFiles.length;
+  const st = $('hgmStatus');
+  if (!hgmFiles.length) { st.className = 'status'; $('hgmTableWrap').hidden = true; return; }
+  const errs = hgmFiles.filter((x) => x.error).length;
+  if (has) status(st, errs ? 'warn' : 'ok', '<b>' + rows.length + '</b> satır, <b>' + hgmTableData.head.length + '</b> sütun bulundu' + (errs ? ' · ' + errs + ' dosya okunamadı' : '') + '.');
+  else status(st, errs ? 'err' : 'warn', 'Koşullara uyan (ad deseni + "' + esc($('hgmTag').value || 'BLOK') + '" tag\'i) blok bulunamadı.');
+  const tbl = $('hgmTable');
+  if (has) {
+    const max = 500;
+    let h = '<thead><tr><th>#</th>' + hgmTableData.head.map((x) => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>';
+    hgmTableData.data.slice(0, max).forEach((r, i) => { h += '<tr><td class="num">' + (i+1) + '</td>' + r.map((c) => '<td>' + esc(c) + '</td>').join('') + '</tr>'; });
+    if (hgmTableData.data.length > max) h += '<tr><td colspan="' + (hgmTableData.head.length+1) + '">… ilk ' + max + ' satır gösteriliyor, dosyaya tamamı yazılır.</td></tr>';
+    tbl.innerHTML = h + '</tbody>';
+    $('hgmTableWrap').hidden = false;
+  } else $('hgmTableWrap').hidden = true;
+}
+setupDrop($('hgmDrop'), $('hgmInput'), hgmAdd);
+let hgmTimer = null;
+['hgmPattern','hgmTag'].forEach((id) => $(id).addEventListener('input', () => { clearTimeout(hgmTimer); hgmTimer = setTimeout(hgmProcess, 350); }));
+$('hgmFileCol').addEventListener('change', hgmRender);
+$('hgmClear').addEventListener('click', () => { hgmFiles = []; hgmRender(); });
+const hgmBase = () => hgmFiles.length === 1 ? hgmFiles[0].file.name.replace(/\.dxf$/i, '') + '_HGM_Mahal_Listesi' : 'HGM_Mahal_Listesi';
+$('hgmXlsx').addEventListener('click', () => {
+  if (!hgmTableData) return;
+  download(hgmBase() + '.xlsx', C.buildXlsx(hgmTableData.head, hgmTableData.data, 'HGM Mahal Listesi'),
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+});
+$('hgmCsv').addEventListener('click', () => {
+  if (!hgmTableData) return;
+  download(hgmBase() + '.csv', C.buildCsv(hgmTableData.head, hgmTableData.data), 'text/csv;charset=utf-8');
+});
+
+// ================= MERGE =================
+let mergeFiles = [];
+let lastMerge = null;
+function mergeAdd(files){
+  files = files.filter((f) => /\.dxf$/i.test(f.name));
+  if (!files.length) { status($('mergeStatus'), 'warn', 'Lütfen .dxf uzantılı dosya seçin.'); return; }
+  files.sort((a, b) => a.name.localeCompare(b.name, 'tr', {numeric: true}));
+  for (const f of files) if (!mergeFiles.some((x) => x.name === f.name && x.size === f.size)) mergeFiles.push(f);
+  mergeRender();
+}
+function mergeRender(){
+  const ul = $('mergeFiles');
+  ul.innerHTML = '';
+  mergeFiles.forEach((f, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = '<span class="idx" style="background:var(' + PLAN_COLORS[i % PLAN_COLORS.length] + ')">P' + (i+1) + '</span>' +
+      '<span class="nm" title="' + esc(f.name) + '">' + esc(f.name) + '</span><span class="sz">' + fmtSize(f.size) + '</span>' +
+      '<button class="btn sm" data-up="' + i + '" title="Yukarı" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
+      '<button class="btn sm" data-dn="' + i + '" title="Aşağı" ' + (i === mergeFiles.length-1 ? 'disabled' : '') + '>↓</button>' +
+      '<button class="btn sm" data-rm="' + i + '" title="Kaldır">✕</button>';
+    ul.appendChild(li);
+  });
+  const sw = (i, j) => { const t = mergeFiles[i]; mergeFiles[i] = mergeFiles[j]; mergeFiles[j] = t; mergeRender(); };
+  ul.querySelectorAll('[data-up]').forEach((b) => b.addEventListener('click', () => sw(+b.dataset.up, +b.dataset.up - 1)));
+  ul.querySelectorAll('[data-dn]').forEach((b) => b.addEventListener('click', () => sw(+b.dataset.dn, +b.dataset.dn + 1)));
+  ul.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => { mergeFiles.splice(+b.dataset.rm, 1); mergeRender(); }));
+  $('mergeListBtns').hidden = !mergeFiles.length;
+  $('mergeRun').disabled = mergeFiles.length < 1;
+}
+setupDrop($('mergeDrop'), $('mergeInput'), mergeAdd);
+$('mergeSort').addEventListener('click', () => { mergeFiles.sort((a, b) => a.name.localeCompare(b.name, 'tr', {numeric: true})); mergeRender(); });
+$('mergeClear').addEventListener('click', () => { mergeFiles = []; mergeRender(); });
+$('mergeRun').addEventListener('click', async () => {
+  const st = $('mergeStatus');
+  const btn = $('mergeRun');
+  btn.disabled = true;
+  $('mergeWarns').innerHTML = '';
+  try {
+    const docs = [];
+    for (let i = 0; i < mergeFiles.length; i++) {
+      status(st, 'info', 'Okunuyor: ' + esc(mergeFiles[i].name) + ' (' + (i+1) + '/' + mergeFiles.length + ')…');
+      await tick();
+      try { docs.push({name: mergeFiles[i].name, doc: await readDoc(mergeFiles[i])}); }
+      catch (e) { throw new Error(mergeFiles[i].name + ': ' + (e.message || e)); }
+    }
+    status(st, 'info', 'Birleştiriliyor…');
+    await tick();
+    const gap = parseFloat($('mergeGap').value);
+    const res = C.mergeDocs(docs, {gap: isFinite(gap) && gap > 0 ? gap : 5000, prefixBlocks: $('mergePrefix').checked});
+    const text = C.writeDxf(res.doc);
+    let name = ($('mergeOut').value.trim() || 'BIRLESMIS_BLOK').replace(/[\\/:*?"<>|]/g, '_');
+    if (!/\.dxf$/i.test(name)) name += '.dxf';
+    download(name, new Blob([text], {type: 'application/dxf'}));
+    lastMerge = res.report;
+    const ok = res.report.files.filter((f) => f.box).length;
+    status(st, res.report.warnings.length ? 'warn' : 'ok',
+      '<b>' + ok + '/' + mergeFiles.length + '</b> plan birleştirildi, <b>' + esc(name) + '</b> indirildi (' + fmtSize(text.length) + ', ' + esc(res.doc.version) + ').');
+    drawPreview(res.report);
+    drawReport(res.report);
+    $('mergeWarns').innerHTML = res.report.warnings.map((w) => '<li>' + esc(w) + '</li>').join('');
+  } catch (e) {
+    status(st, 'err', 'Hata: ' + esc(e.message || String(e)));
+  } finally {
+    btn.disabled = mergeFiles.length < 1;
+  }
+});
+function drawReport(rep){
+  let h = '<thead><tr><th>Plan</th><th>Dosya</th><th>Kaydırma (X)</th><th>Görünür genişlik</th><th>Nesne</th><th>Not</th></tr></thead><tbody>';
+  rep.files.forEach((f, i) => {
+    const notes = [];
+    if (f.wrapped) notes.push(f.wrapped + ' karmaşık nesne bloğa alındı');
+    if (f.droppedAcis) notes.push(f.droppedAcis + ' 3B katı aktarılamadı');
+    if (!f.box) notes.push('atlandı');
+    h += '<tr><td><span class="files"><span class="idx" style="background:var(' + PLAN_COLORS[i % PLAN_COLORS.length] + ');display:inline-block">P' + (i+1) + '</span></span></td>' +
+      '<td>' + esc(f.name) + '</td><td class="num">' + fmtN(f.dx) + '</td>' +
+      '<td class="num">' + (f.box ? fmtN(f.box.maxx - f.box.minx) : '–') + '</td><td class="num">' + f.entities + '</td><td>' + esc(notes.join(' · ')) + '</td></tr>';
+  });
+  $('mergeReport').innerHTML = h + '</tbody>';
+  $('mergeReportWrap').hidden = false;
+}
+function drawPreview(rep){
+  const boxes = rep.files.map((f, i) => ({f, i})).filter((x) => x.f.box);
+  const wrap = $('mergePreview');
+  if (!boxes.length) { wrap.hidden = true; return; }
+  let minx = Infinity, miny = Infinity, maxx = -Infinity, maxy = -Infinity;
+  for (const {f} of boxes) { minx = Math.min(minx, f.box.minx); miny = Math.min(miny, f.box.miny); maxx = Math.max(maxx, f.box.maxx); maxy = Math.max(maxy, f.box.maxy); }
+  const W = 1000, pad = 24, labelH = 34;
+  const sw = (maxx - minx) || 1, sh = (maxy - miny) || 1;
+  const s = Math.min((W - 2*pad) / sw, 260 / sh);
+  const H = Math.max(120, sh * s + 2*pad + labelH);
+  const X = (x) => pad + (x - minx) * s, Y = (y) => pad + (maxy - y) * s;
+  const text = css('--text'), muted = css('--muted');
+  let g = '';
+  boxes.forEach(({f, i}, k) => {
+    const col = css(PLAN_COLORS[i % PLAN_COLORS.length]);
+    const x = X(f.box.minx), y = Y(f.box.maxy), w = Math.max(6, (f.box.maxx - f.box.minx) * s), h = Math.max(6, (f.box.maxy - f.box.miny) * s);
+    g += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + col + '" fill-opacity="0.14" stroke="' + col + '" stroke-width="1.5" rx="2"/>';
+    const nm = f.name.length > 28 ? f.name.slice(0, 26) + '…' : f.name;
+    g += '<text x="' + (x + w/2) + '" y="' + (y + h/2) + '" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="700" fill="' + col + '">P' + (i+1) + '</text>';
+    g += '<text x="' + (x + w/2) + '" y="' + (Y(miny) + 18) + '" text-anchor="middle" font-size="11.5" fill="' + muted + '">' + esc(nm) + '</text>';
+    const nx = boxes[k+1];
+    if (nx) {
+      const x1 = X(f.box.maxx), x2 = X(nx.f.box.minx), yy = Y(miny) + 30;
+      if (x2 - x1 > 30) {
+        g += '<line x1="' + x1 + '" y1="' + yy + '" x2="' + x2 + '" y2="' + yy + '" stroke="' + muted + '" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>';
+        g += '<text x="' + ((x1+x2)/2) + '" y="' + (yy - 4) + '" text-anchor="middle" font-size="11" fill="' + muted + '">' + fmtN(nx.f.box.minx - f.box.maxx) + '</text>';
+      }
+    }
+  });
+  wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Plan yerleşim önizlemesi">' +
+    '<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="' + muted + '"/></marker></defs>' +
+    g + '<text x="' + pad + '" y="14" font-size="11" fill="' + text + '">Yerleşim önizlemesi (görünür sınırlar)</text></svg>';
+  wrap.hidden = false;
+}
+
+// ================= DWG / ODA =================
+function odaCommand(){
+  const q = (s) => '"' + s.replace(/"/g, '') + '"';
+  return q($('odaExe').value.trim()) + ' ' + q($('odaIn').value.trim().replace(/\\$/, '')) + ' ' + q($('odaOut').value.trim().replace(/\\$/, '')) +
+    ' "' + $('odaVer').value + '" "DXF" "' + ($('odaRec').checked ? 1 : 0) + '" "' + ($('odaAudit').checked ? 1 : 0) + '" "*.DWG"';
+}
+function odaBat(){
+  return '@echo off\r\nchcp 65001 >nul\r\necho DWG -> DXF donusturuluyor...\r\nif not exist ' + '"' + $('odaOut').value.trim().replace(/\\$/, '') + '" mkdir "' + $('odaOut').value.trim().replace(/\\$/, '') + '"\r\n' +
+    odaCommand() + '\r\necho.\r\necho Tamamlandi. Cikti: ' + $('odaOut').value.trim() + '\r\npause\r\n';
+}
+function odaUpdate(){ $('odaCmd').textContent = odaCommand(); }
+['odaExe','odaIn','odaOut','odaVer','odaRec','odaAudit'].forEach((id) => $(id).addEventListener('input', odaUpdate));
+['odaVer','odaRec','odaAudit'].forEach((id) => $(id).addEventListener('change', odaUpdate));
+odaUpdate();
+$('odaBat').addEventListener('click', () => download('DWG_to_DXF.bat', odaBat(), 'application/x-bat'));
+$('odaCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(odaCommand()); $('odaCopy').textContent = 'Kopyalandı'; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents($('odaCmd')); getSelection().removeAllRanges(); getSelection().addRange(r); $('odaCopy').textContent = 'Seçildi, Ctrl+C'; }
+  setTimeout(() => { $('odaCopy').textContent = 'Komutu kopyala'; }, 1800);
+});
+
+// ================= LISP =================
+document.querySelectorAll('[data-lisp]').forEach((b) => b.addEventListener('click', () => {
+  const n = b.dataset.lisp;
+  // AutoCAD LISP dosyalari ASCII; CRLF satir sonlari
+  download(n, LISP_FILES[n].replace(/\r?\n/g, '\r\n'), 'text/plain');
+}));
+})();
+</script>
+</body>
+</html>
