@@ -1694,7 +1694,7 @@
    * Xref'e bagimli ("XREF|AD") veya gecersiz karakterli sembol adlarini,
    * AutoCAD BIND gibi "XREF$0$AD" bicimine cevirir; tum ad referanslarini gunceller.
    */
-  function fixSymbolNames(doc, rep) {
+  function fixSymbolNames(doc, rep, keepValidXref) {
     const isEntityLike = new Set();
     for (const b of doc.blocks) { isEntityLike.add(b.block); for (const e of b.ents) isEntityLike.add(e); if (b.end) isEntityLike.add(b.end); }
     for (const e of doc.entities) isEntityLike.add(e);
@@ -1725,6 +1725,14 @@
         if (f & 48) it.tags[i][1] = String(f & ~48);
       }
     };
+    // Dogru isaretli xref bagimli kayit: '|' tek, 70 bit 16 ve oneki bir xref blogu
+    const xrefBlocks = new Set();
+    for (const b of doc.blocks) if (getNum(b.block, 70, 0) & 4) xrefBlocks.add((getStr(b.block, 2) || '').toUpperCase());
+    const validXrefDep = (r, name) => {
+      const parts = name.split('|');
+      if (parts.length !== 2 || !parts[0] || !parts[1] || BAD_NAME_RE.test(parts[0]) || BAD_NAME_RE.test(parts[1])) return false;
+      return (getNum(r, 70, 0) & 16) !== 0 && xrefBlocks.has(parts[0].toUpperCase());
+    };
     for (const t of doc.tables) {
       const isBR = t.name === 'BLOCK_RECORD';
       if (!isBR && !NAME_REF_TABLES[t.name]) continue;
@@ -1736,6 +1744,7 @@
         const name = r.tags[i2][1].trim();
         const body = name.charAt(0) === '*' ? name.slice(1) : name;
         if (!BAD_NAME_RE.test(body)) continue;
+        if (keepValidXref && validXrefDep(r, name)) continue;
         let nn = cleanSymbolName(name), k = 2;
         const base = nn;
         while (used.has(nn.toUpperCase())) nn = base + '_' + (k++);
@@ -2056,12 +2065,22 @@
     }
   }
 
-  function repairDoc(doc) {
+  /**
+   * opts.light = true: AutoCAD'in urettigi saglam DXF'ler icin (birlestirme ciktisi).
+   *   Yalnizca gecersiz sembol adlari (dogru isaretli xref adlari korunur) ve kopuk
+   *   isaretciler temizlenir; dinamik blok / iliskilendirme nesnelerine ve entity
+   *   kodlarina dokunulmaz.
+   * Varsayilan (tam): LibreDWG ciktisi icin tum duzeltmeler.
+   */
+  function repairDoc(doc, opts) {
+    const light = !!(opts && opts.light);
     const rep = { droppedObjects: 0, droppedPointers: 0, droppedHeaderVars: 0, droppedComments: 0, renamedSymbols: 0, normalizedEntities: 0 };
-    fixSymbolNames(doc, rep);
-    for (const e of doc.entities) normalizeEntity(e, doc.version, rep);
-    for (const b of doc.blocks) for (const e of b.ents) normalizeEntity(e, doc.version, rep);
-    for (const o of doc.objects) if (o.type === 'SPATIAL_FILTER' && normalizeExtrusion(o)) rep.normalizedEntities++;
+    fixSymbolNames(doc, rep, light);
+    if (!light) {
+      for (const e of doc.entities) normalizeEntity(e, doc.version, rep);
+      for (const b of doc.blocks) for (const e of b.ents) normalizeEntity(e, doc.version, rep);
+      for (const o of doc.objects) if (o.type === 'SPATIAL_FILTER' && normalizeExtrusion(o)) rep.normalizedEntities++;
+    }
     // eski header degiskenleri
     const h = doc.header, nh = [];
     for (let i = 0; i < h.length;) {
@@ -2094,7 +2113,7 @@
     let live = new Set();
     for (const it of allItems()) { const hh = getHandle(it); if (hh) live.add(hh); }
     let objs = doc.objects.filter((o) => {
-      if (DROP_OBJ_RE.test(o.type)) { live.delete(getHandle(o)); rep.droppedObjects++; return false; }
+      if (!light && DROP_OBJ_RE.test(o.type)) { live.delete(getHandle(o)); rep.droppedObjects++; return false; }
       return true;
     });
     let changed = true;
@@ -2111,7 +2130,7 @@
     for (const it of allItems()) { const hh = getHandle(it); if (hh) live.add(hh); }
 
     // karmasik cizgi tiplerinin kayip sekil/yazi stilleri
-    fixLinetypeStyles(doc, live, rep);
+    if (!light) fixLinetypeStyles(doc, live, rep);
 
     // kopuk isaretciler
     const dead = (v) => { const x = (v || '').trim().toUpperCase(); return x !== '' && x !== '0' && !live.has(x); };
