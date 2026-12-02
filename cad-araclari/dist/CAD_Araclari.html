@@ -2359,6 +2359,13 @@ async function createModule(moduleArg={}){var moduleRtn;var Module=moduleArg;var
     const light = !!(opts && opts.light);
     const rep = { droppedObjects: 0, droppedPointers: 0, droppedHeaderVars: 0, droppedComments: 0, renamedSymbols: 0, normalizedEntities: 0 };
     fixSymbolNames(doc, rep, light);
+    // ayni adli CLASS kayitlari (LibreDWG bazen cift yazar)
+    {
+      const seen = new Set();
+      const n0 = doc.classes.length;
+      doc.classes = doc.classes.filter((c) => { const k = (getStr(c, 1) || '').toUpperCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+      rep.droppedClasses = n0 - doc.classes.length;
+    }
     if (!light) {
       for (const e of doc.entities) normalizeEntity(e, doc.version, rep);
       for (const b of doc.blocks) for (const e of b.ents) normalizeEntity(e, doc.version, rep);
