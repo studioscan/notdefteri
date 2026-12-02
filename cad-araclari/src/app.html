@@ -510,6 +510,7 @@ $('mergeRun').addEventListener('click', async () => {
     await tick();
     const gap = parseFloat($('mergeGap').value);
     const res = C.mergeDocs(docs, {gap: isFinite(gap) && gap > 0 ? gap : 5000, prefixBlocks: $('mergePrefix').checked});
+    C.repairDoc(res.doc); // xref adlari, kopuk baglantilar vb. AutoCAD uyumlulugu
     const text = C.writeDxf(res.doc);
     let name = ($('mergeOut').value.trim() || 'BIRLESMIS_BLOK').replace(/[\\/:*?"<>|]/g, '_');
     if (!/\.dxf$/i.test(name)) name += '.dxf';

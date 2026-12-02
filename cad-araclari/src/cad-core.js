@@ -1660,8 +1660,95 @@
   const OBSOLETE_HEADER = new Set(['$AXISMODE', '$AXISUNIT']);
   const DROP_OBJ_RE = /^(ACDBASSOC|ACDB_ASSOC|ACDBPERSSUBENTMANAGER|ACAD_EVALUATION_GRAPH|ACSH_)/i;
 
+  // AutoCAD sembol adlarinda gecersiz karakterler (bastaki '*' haric)
+  const BAD_NAME_RE = /[<>\/\\":;?*|,=`]/;
+  const NAME_REF_TABLES = { LAYER: 8, LTYPE: 6, STYLE: 7, DIMSTYLE: 3 };
+  const NAME_HEADER_VARS = { LAYER: ['$CLAYER'], LTYPE: ['$CELTYPE'], STYLE: ['$TEXTSTYLE', '$DIMTXSTY'], DIMSTYLE: ['$DIMSTYLE'] };
+  const DIMSTYLE_USERS = new Set(['DIMENSION', 'ARC_DIMENSION', 'LARGE_RADIAL_DIMENSION', 'LEADER', 'TOLERANCE']);
+
+  function cleanSymbolName(name) {
+    const lead = name.charAt(0) === '*' ? '*' : '';
+    return lead + name.slice(lead.length).replace(/\|/g, '$0$').replace(/[<>\/\\":;?*,=`]/g, '_');
+  }
+
+  /**
+   * Xref'e bagimli ("XREF|AD") veya gecersiz karakterli sembol adlarini,
+   * AutoCAD BIND gibi "XREF$0$AD" bicimine cevirir; tum ad referanslarini gunceller.
+   */
+  function fixSymbolNames(doc, rep) {
+    const isEntityLike = new Set();
+    for (const b of doc.blocks) { isEntityLike.add(b.block); for (const e of b.ents) isEntityLike.add(e); if (b.end) isEntityLike.add(b.end); }
+    for (const e of doc.entities) isEntityLike.add(e);
+    const entityItems = [...isEntityLike];
+    const xs = (it) => xdataStart(it);
+    const renameCode = (it, code, map, onlyFirst) => {
+      const e = xs(it);
+      for (let i = 1; i < e; i++) {
+        if (it.tags[i][0] !== code) continue;
+        const nn = map.get(it.tags[i][1].trim().toUpperCase());
+        if (nn != null) it.tags[i][1] = nn;
+        if (onlyFirst) break;
+      }
+    };
+    const headerRename = (vars, map) => {
+      for (const v of vars) {
+        const i = headerVarIndex(doc, v);
+        if (i >= 0 && doc.header[i + 1]) {
+          const nn = map.get(doc.header[i + 1][1].trim().toUpperCase());
+          if (nn != null) doc.header[i + 1][1] = nn;
+        }
+      }
+    };
+    const clearDepFlags = (it) => {
+      const i = tagIndex(it, 70);
+      if (i > 0 && i < xs(it)) {
+        const f = parseInt(it.tags[i][1], 10) || 0;
+        if (f & 48) it.tags[i][1] = String(f & ~48);
+      }
+    };
+    for (const t of doc.tables) {
+      const isBR = t.name === 'BLOCK_RECORD';
+      if (!isBR && !NAME_REF_TABLES[t.name]) continue;
+      const used = new Set(t.records.map((r) => (getStr(r, 2) || '').toUpperCase()));
+      const map = new Map();
+      for (const r of t.records) {
+        const i2 = tagIndex(r, 2);
+        if (i2 < 0) continue;
+        const name = r.tags[i2][1].trim();
+        const body = name.charAt(0) === '*' ? name.slice(1) : name;
+        if (!BAD_NAME_RE.test(body)) continue;
+        let nn = cleanSymbolName(name), k = 2;
+        const base = nn;
+        while (used.has(nn.toUpperCase())) nn = base + '_' + (k++);
+        used.add(nn.toUpperCase());
+        map.set(name.toUpperCase(), nn);
+        r.tags[i2][1] = nn;
+        clearDepFlags(r);
+        rep.renamedSymbols++;
+      }
+      if (!map.size) continue;
+      if (isBR) {
+        // blok tanimlari ve referanslari
+        applyBlockRenames(entityItems, map);
+        for (const b of doc.blocks) if (map.has(((getStr(b.block, 2) || '')).toUpperCase()) || [...map.values()].includes(getStr(b.block, 2))) clearDepFlags(b.block);
+        continue;
+      }
+      const code = NAME_REF_TABLES[t.name];
+      for (const it of entityItems) {
+        if (code === 3 && !DIMSTYLE_USERS.has(it.type)) continue;
+        renameCode(it, code, map, code !== 7);
+      }
+      if (t.name === 'LTYPE') {
+        const lt = doc.tables.find((x) => x.name === 'LAYER');
+        if (lt) for (const r of lt.records) renameCode(r, 6, map, true);
+      }
+      headerRename(NAME_HEADER_VARS[t.name] || [], map);
+    }
+  }
+
   function repairDoc(doc) {
-    const rep = { droppedObjects: 0, droppedPointers: 0, droppedHeaderVars: 0, droppedComments: 0 };
+    const rep = { droppedObjects: 0, droppedPointers: 0, droppedHeaderVars: 0, droppedComments: 0, renamedSymbols: 0 };
+    fixSymbolNames(doc, rep);
     // eski header degiskenleri
     const h = doc.header, nh = [];
     for (let i = 0; i < h.length;) {
