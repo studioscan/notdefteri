@@ -1,6 +1,6 @@
 ;;; ============================================================================
 ;;; HGM_Mahal_Excel.lsp
-;;; "HGM mahal" (dinamik veya normal) bloklarindan, icinde tag="BLOK" olan
+;;; Isminde "HGM ... mahal" gecen (dinamik veya normal) bloklardan, icinde tag="BLOK" olan
 ;;; attribute setlerini okuyup Excel'e (1. satirda tag isimleri, izleyen
 ;;; satirlarda her blok bir satir olacak sekilde) aktarir.
 ;;; Excel bulunamazsa cizim klasorune ';' ayiricili CSV yazar.
@@ -94,8 +94,10 @@
           )
         )
 
-        ;; Dinamik bloklarda *U... yerine EffectiveName ("HGM mahal") kontrol edilir
-        (if (and (wcmatch (strcase blkName) "HGM*MAHAL")
+        ;; Dinamik bloklarda *U... yerine EffectiveName kontrol edilir.
+        ;; Isminin herhangi bir yerinde "HGM" ve ardindan "MAHAL" gecmesi yeterli
+        ;; (buyuk/kucuk harf duyarsiz): "HGM mahal", "HGM_MAHAL_2", "A-HGM Mahal-01" ...
+        (if (and (wcmatch (strcase blkName) "*HGM*MAHAL*")
                  (= (vla-get-HasAttributes blk) :vlax-true))
           (progn
             (setq attList  (vlax-invoke blk 'GetAttributes)
