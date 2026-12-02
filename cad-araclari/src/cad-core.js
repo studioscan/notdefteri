@@ -1746,9 +1746,111 @@
     }
   }
 
+  /** [baslangic, bitis) : subclass isaretcisinden sonraki etiketler. */
+  function subclassRange(tags, name, xe) {
+    for (let i = 1; i < xe; i++) {
+      if (tags[i][0] === 100 && tags[i][1].trim() === name) {
+        let j = i + 1;
+        while (j < xe && tags[j][0] !== 100) j++;
+        return [i, j];
+      }
+    }
+    return null;
+  }
+
+  /**
+   * LibreDWG'nin AutoCAD DXF okuyucusunun reddettigi kod yerlesimlerini duzeltir:
+   *  - DIMENSION: egiklik acisi (52) AcDbDimension'a ait; hizali olcude 50 yok.
+   *  - SOLID/TRACE: 38 yukseklik + 2B noktalar -> 3B noktalar.
+   *  - ATTRIB/ATTDEF: AcDbAttribute bolumune yazilmis 71; R2010 oncesinde 280.
+   *  - MTEXT: sutunsuz (tip 0) gomulu nesne bolumu (101).
+   *  - REGION/BODY: hatali AcDb3dSolid alt bolumu.
+   */
+  function normalizeEntity(it, version, rep) {
+    const t = it.tags;
+    const xe = xdataStart(it);
+    let changed = false;
+    if (/DIMENSION$/.test(it.type)) {
+      const al = subclassRange(t, 'AcDbAlignedDimension', xe);
+      if (al) {
+        const rot = subclassRange(t, 'AcDbRotatedDimension', xe);
+        const remove = new Set();
+        let oblique = null, rotation = null;
+        for (let i = al[0] + 1; i < al[1]; i++) {
+          if (t[i][0] === 52) { oblique = t[i][1]; remove.add(i); }
+          else if (t[i][0] === 50 && !rot) { if (oblique == null) oblique = t[i][1]; remove.add(i); }
+        }
+        if (rot) for (let i = rot[0] + 1; i < rot[1]; i++) {
+          if (t[i][0] === 52) { oblique = t[i][1]; remove.add(i); }
+          else if (t[i][0] === 50) { rotation = t[i][1]; remove.add(i); }
+        }
+        if (remove.size) {
+          const out = [];
+          for (let i = 0; i < t.length; i++) {
+            if (remove.has(i)) continue;
+            if (rot && i === rot[0] && rotation != null) out.push([50, rotation]);
+            out.push(t[i]);
+          }
+          if (oblique != null && Math.abs(parseFloat(oblique) || 0) > 1e-12) {
+            const tmp = { type: it.type, tags: out };
+            const dm = subclassRange(out, 'AcDbDimension', xdataStart(tmp));
+            if (dm && !out.slice(dm[0], dm[1]).some((x) => x[0] === 52)) {
+              let at = dm[1];
+              for (let i = dm[0] + 1; i < dm[1]; i++) if (out[i][0] === 53 || out[i][0] === 51 || out[i][0] === 210) { at = i; break; }
+              out.splice(at, 0, [52, oblique]);
+            }
+          }
+          it.tags = out;
+          changed = true;
+        }
+      }
+    } else if (it.type === 'SOLID' || it.type === 'TRACE') {
+      const i38 = tagIndex(it, 38);
+      if (i38 > 0 && i38 < xe) {
+        const z = t[i38][1];
+        const out = [];
+        for (let i = 0; i < t.length; i++) {
+          if (i === i38) continue;
+          out.push(t[i]);
+          const c = t[i][0];
+          if (i < xe && c >= 20 && c <= 23 && !(t[i + 1] && t[i + 1][0] === c + 10)) out.push([c + 10, z]);
+        }
+        it.tags = out;
+        changed = true;
+      }
+    } else if (it.type === 'ATTRIB' || it.type === 'ATTDEF') {
+      const name = it.type === 'ATTRIB' ? 'AcDbAttribute' : 'AcDbAttributeDefinition';
+      const r = subclassRange(t, name, xe);
+      if (r) {
+        let end = r[1];
+        for (let i = r[0] + 1; i < r[1]; i++) if (t[i][0] === 101) { end = i; break; }
+        const remove = new Set();
+        for (let i = r[0] + 1; i < end; i++) {
+          if (t[i][0] === 71) remove.add(i);
+          if (t[i][0] === 280 && version < 'AC1024') remove.add(i);
+        }
+        if (remove.size) { it.tags = t.filter((_, i) => !remove.has(i)); changed = true; }
+      }
+    } else if (it.type === 'MTEXT') {
+      let i101 = -1;
+      for (let i = 1; i < xe; i++) if (t[i][0] === 101) { i101 = i; break; }
+      if (i101 > 0) {
+        let colType = 0;
+        for (let i = i101 + 1; i < xe; i++) if (t[i][0] === 71) { colType = parseInt(t[i][1], 10) || 0; break; }
+        if (colType === 0) { it.tags = t.slice(0, i101).concat(t.slice(xe)); changed = true; }
+      }
+    } else if (it.type === 'REGION' || it.type === 'BODY') {
+      const r = subclassRange(t, 'AcDb3dSolid', xe);
+      if (r) { it.tags = t.slice(0, r[0]).concat(t.slice(r[1])); changed = true; }
+    }
+    if (changed) rep.normalizedEntities++;
+  }
+
   function repairDoc(doc) {
-    const rep = { droppedObjects: 0, droppedPointers: 0, droppedHeaderVars: 0, droppedComments: 0, renamedSymbols: 0 };
+    const rep = { droppedObjects: 0, droppedPointers: 0, droppedHeaderVars: 0, droppedComments: 0, renamedSymbols: 0, normalizedEntities: 0 };
     fixSymbolNames(doc, rep);
+    for (const e of doc.entities) normalizeEntity(e, doc.version, rep);
+    for (const b of doc.blocks) for (const e of b.ents) normalizeEntity(e, doc.version, rep);
     // eski header degiskenleri
     const h = doc.header, nh = [];
     for (let i = 0; i < h.length;) {
