@@ -1960,7 +1960,7 @@ async function createModule(moduleArg={}){var moduleRtn;var Module=moduleArg;var
   const OBSOLETE_HEADER = new Set(['$AXISMODE', '$AXISUNIT']);
   // Iliskilendirme, kati gecmisi ve dinamik blok yazim nesneleri (LibreDWG bunlari
   // eksik yazar; dinamik bloklar statik gorunumleriyle (*U) korunur).
-  const DROP_OBJ_RE = /^(ACDBASSOC|ACDB_ASSOC|ACDBPERSSUBENTMANAGER|ACAD_EVALUATION_GRAPH|ACSH_|ACDB_DYNAMICBLOCKPURGEPREVENTER|BLOCK(?!_RECORD)[A-Z]*(PARAMETER|GRIP|ACTION|COMPONENT|CONSTRAINT|PROPERTIESTABLE|REPRESENTATION_ACTION))/i;
+  const DROP_OBJ_RE = /^(ACDBASSOC|ACDB_ASSOC|ACDBPERSSUBENTMANAGER|ACAD_EVALUATION_GRAPH|ACSH_|ACDB_DYNAMICBLOCKPURGEPREVENTER|BLOCK(?!_RECORD)[A-Z]*(PARAMETER|GRIP|ACTION|COMPONENT|CONSTRAINT|PROPERTIESTABLE|REPRESENTATION_ACTION)|FIELD$|FIELDLIST$)/i;
 
   // AutoCAD sembol adlarinda gecersiz karakterler (bastaki '*' haric)
   const BAD_NAME_RE = /[<>\/\\":;?*|,=`]/;
@@ -2099,7 +2099,7 @@ async function createModule(moduleArg={}){var moduleRtn;var Module=moduleArg;var
         const v = parseInt(t[i][1], 10);
         let bad = false, fix = null;
         if (c === 60 || c === 67) { if (v !== 0 && v !== 1) fix = '0'; }
-        else if (c === 62) { if (!(v >= 0 && v <= 257)) bad = true; }
+        else if (c === 62) { if (!(v >= 0 && v <= 257)) { const d = decodeAci(v); if (d != null) fix = String(d); else bad = true; } }
         else if (c === 370) { if (!VALID_LW.has(v)) bad = true; }
         else if (c === 284 || c === 380) { if (!(v >= 0 && v <= 3)) bad = true; }
         else if (c === 440) {
@@ -2121,6 +2121,77 @@ async function createModule(moduleArg={}){var moduleRtn;var Module=moduleArg;var
     }
     if (n) it.tags = out;
     return n;
+  }
+
+  const TABLESTYLE_TEMPLATES = {"r2018":[[100,"AcDbTableStyle"],[280,"0"],[3,"Standard"],[70,"0"],[71,"0"],[40,"1.5"],[41,"1.5"],[280,"0"],[281,"0"],[7,"Standard"],[140,"4.5"],[170,"2"],[62,"0"],[63,"7"],[283,"0"],[90,"512"],[91,"0"],[1,""],[274,"-2"],[284,"1"],[64,"0"],[275,"-2"],[285,"1"],[65,"0"],[276,"-2"],[286,"1"],[66,"0"],[277,"-2"],[287,"1"],[67,"0"],[278,"-2"],[288,"1"],[68,"0"],[279,"-2"],[289,"1"],[69,"0"],[7,"Standard"],[140,"6.0"],[170,"5"],[62,"0"],[63,"7"],[283,"0"],[90,"512"],[91,"0"],[1,""],[274,"-2"],[284,"1"],[64,"0"],[275,"-2"],[285,"1"],[65,"0"],[276,"-2"],[286,"1"],[66,"0"],[277,"-2"],[287,"1"],[67,"0"],[278,"-2"],[288,"1"],[68,"0"],[279,"-2"],[289,"1"],[69,"0"],[7,"Standard"],[140,"4.5"],[170,"5"],[62,"0"],[63,"7"],[283,"0"],[90,"512"],[91,"0"],[1,""],[274,"-2"],[284,"1"],[64,"0"],[275,"-2"],[285,"1"],[65,"0"],[276,"-2"],[286,"1"],[66,"0"],[277,"-2"],[287,"1"],[67,"0"],[278,"-2"],[288,"1"],[68,"0"],[279,"-2"],[289,"1"],[69,"0"]],"r2000":[[100,"AcDbTableStyle"],[3,"Standard"],[70,"0"],[71,"0"],[40,"1.5"],[41,"1.5"],[280,"0"],[281,"0"],[7,"Standard"],[140,"4.5"],[170,"2"],[62,"0"],[63,"7"],[283,"0"],[274,"-2"],[284,"1"],[64,"0"],[275,"-2"],[285,"1"],[65,"0"],[276,"-2"],[286,"1"],[66,"0"],[277,"-2"],[287,"1"],[67,"0"],[278,"-2"],[288,"1"],[68,"0"],[279,"-2"],[289,"1"],[69,"0"],[7,"Standard"],[140,"6.0"],[170,"5"],[62,"0"],[63,"7"],[283,"0"],[274,"-2"],[284,"1"],[64,"0"],[275,"-2"],[285,"1"],[65,"0"],[276,"-2"],[286,"1"],[66,"0"],[277,"-2"],[287,"1"],[67,"0"],[278,"-2"],[288,"1"],[68,"0"],[279,"-2"],[289,"1"],[69,"0"],[7,"Standard"],[140,"4.5"],[170,"5"],[62,"0"],[63,"7"],[283,"0"],[274,"-2"],[284,"1"],[64,"0"],[275,"-2"],[285,"1"],[65,"0"],[276,"-2"],[286,"1"],[66,"0"],[277,"-2"],[287,"1"],[67,"0"],[278,"-2"],[288,"1"],[68,"0"],[279,"-2"],[289,"1"],[69,"0"]]};
+
+  /** LibreDWG'nin CMC (0xC3......) olarak yazdigi ACI renklerini cozer; gecersizse null. */
+  function decodeAci(v) {
+    if (v >= 0 && v <= 257) return v;
+    const u = v >>> 0, m = u >>> 24;
+    if (m === 0xC3) return u & 0xff;
+    if (m === 0xC0) return 256;
+    if (m === 0xC1) return 0;
+    return null;
+  }
+
+  /** DIMSTYLE renkleri (176-178) ve LAYER rengi (62: +-1..255). */
+  function fixTableColors(doc, rep) {
+    const ds = doc.tables.find((x) => x.name === 'DIMSTYLE');
+    if (ds) for (const r of ds.records) for (const tg of r.tags) {
+      if (tg[0] >= 176 && tg[0] <= 178) {
+        const v = parseInt(tg[1], 10);
+        if (!(v >= 0 && v <= 256)) { const d = decodeAci(v); tg[1] = String(d != null && d <= 256 ? d : 0); rep.normalizedEntities++; }
+      }
+    }
+    const lt = doc.tables.find((x) => x.name === 'LAYER');
+    if (lt) for (const r of lt.records) {
+      const i = tagIndex(r, 62);
+      if (i < 0) continue;
+      const v = parseInt(r.tags[i][1], 10);
+      const a = Math.abs(v);
+      if (a >= 1 && a <= 255) continue;
+      let d = decodeAci(v);
+      if (d == null || d < 1 || d > 255) d = 7;
+      r.tags[i][1] = String(v < 0 ? -d : d);
+      rep.normalizedEntities++;
+    }
+  }
+
+  /**
+   * LibreDWG TABLESTYLE'i R2010+ ic bicimiyle (TABLEFORMAT_BEGIN...) yazar; AutoCAD
+   * DXF okuyucusu bunu kabul etmez. AutoCAD'in kendi DXF bicimine (sablon) cevrilir;
+   * kenar boslugu ve yazi yuksekligi korunur.
+   */
+  function fixTableStyle(o, doc) {
+    const t = o.tags;
+    if (!t.some((x) => (x[0] === 1 || x[0] === 300 || x[0] === 309) && /FORMAT_BEGIN|CELLSTYLE_BEGIN|CELLMARGIN_BEGIN/.test(x[1]))) return false;
+    const i100 = t.findIndex((x) => x[0] === 100 && x[1].trim() === 'AcDbTableStyle');
+    if (i100 < 0) return false;
+    const name = getStr(o, 3) || 'Standard';
+    let margins = [], heights = [], inMargin = false;
+    for (const x of t) {
+      const v = x[1].trim();
+      if (/CELLMARGIN_BEGIN/.test(v)) { inMargin = true; continue; }
+      if (/CELLMARGIN_END/.test(v)) { inMargin = false; continue; }
+      if (inMargin && x[0] === 40) margins.push(parseFloat(v));
+      if (x[0] === 144) heights.push(parseFloat(v));
+    }
+    const m = margins.find((v) => v > 0) || 1.5;
+    const h = heights.find((v) => v > 0) || m * 3;
+    const tpl = (doc.version >= 'AC1021' ? TABLESTYLE_TEMPLATES.r2018 : TABLESTYLE_TEMPLATES.r2000).map((x) => [x[0], x[1]]);
+    const st = doc.tables.find((x) => x.name === 'STYLE');
+    const styleName = st && st.records.some((r) => (getStr(r, 2) || '').toUpperCase() === 'STANDARD') ? 'Standard'
+      : (st && st.records.length ? (getStr(st.records[0], 2) || 'Standard') : 'Standard');
+    let k140 = 0;
+    for (const x of tpl) {
+      if (x[0] === 3) x[1] = name;
+      else if (x[0] === 40 || x[0] === 41) x[1] = fmtNum(m);
+      else if (x[0] === 7) x[1] = styleName;
+      else if (x[0] === 140) { x[1] = fmtNum(k140 === 1 ? h * 4 / 3 : h); k140++; }
+    }
+    o.tags = t.slice(0, i100).concat(tpl).concat(t.slice(xdataStart(o)));
+    return true;
   }
 
   /** Ilk 210/220/230 (extrusion/normal) birim vektor degilse duzeltir. */
@@ -2283,6 +2354,8 @@ async function createModule(moduleArg={}){var moduleRtn;var Module=moduleArg;var
               if (tr) for (let i = tr[0] + 1; i < tr[1]; i++) if (t[i][0] === 1) { t[i][1] = plain; break; }
             }
           }
+          // cok satirli ozniteligin bayraklari da bozuk cozulur (AutoCAD: 0)
+          if (embText != null) for (let i = r[0] + 1; i < lim; i++) if (t[i][0] === 70) t[i][1] = '0';
           it.tags = t.filter((_, i) => !remove.has(i));
           changed = true;
         }
@@ -2294,6 +2367,62 @@ async function createModule(moduleArg={}){var moduleRtn;var Module=moduleArg;var
         let colType = 0;
         for (let i = i101 + 1; i < xe; i++) if (t[i][0] === 71) { colType = parseInt(t[i][1], 10) || 0; break; }
         if (colType === 0) { it.tags = t.slice(0, i101).concat(t.slice(xe)); changed = true; }
+        else {
+          // AutoCAD bicimi: gomulu bolumde 10 = yazi yonu, 11 = ekleme noktasi.
+          // LibreDWG ikisini ters yazar; ayrica negatif sutun yuksekligi (46) gecersiz.
+          const pt = (code, from, to) => { for (let i = from; i < to; i++) if (t[i][0] === code && t[i + 1] && t[i + 1][0] === code + 10) return i; return -1; };
+          const e10 = pt(10, i101 + 1, xe), e11 = pt(11, i101 + 1, xe);
+          const m10 = pt(10, 1, i101);
+          if (e10 > 0 && e11 > 0 && m10 > 0) {
+            const P3 = (i) => [parseFloat(t[i][1]), parseFloat(t[i + 1][1]), t[i + 2] && t[i + 2][0] === t[i][0] + 20 ? parseFloat(t[i + 2][1]) : 0];
+            const a10 = P3(e10), a11 = P3(e11), ins = P3(m10);
+            const near = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-6 * Math.max(1, Math.hypot(q[0], q[1]));
+            if (near(a10, ins) && Math.abs(Math.hypot(a11[0], a11[1], a11[2]) - 1) < 1e-3) {
+              for (let k = 0; k < 3; k++) {
+                if (t[e10 + k] && t[e11 + k] && t[e10 + k][0] === 10 + 10 * k && t[e11 + k][0] === 11 + 10 * k) {
+                  const tmp = t[e10 + k][1]; t[e10 + k][1] = t[e11 + k][1]; t[e11 + k][1] = tmp;
+                }
+              }
+              changed = true;
+            }
+          }
+          for (let i = i101 + 1; i < xe; i++) if (t[i][0] === 46 && parseFloat(t[i][1]) < 0) { t[i][1] = '0.0'; changed = true; }
+        }
+      }
+    } else if (it.type === 'LEADER' || it.type === 'VIEWPORT') {
+      // AutoCAD bos (0) baglantilari yazmaz: LEADER 340, VIEWPORT 340/345/346/332/333/361
+      const codes = it.type === 'LEADER' ? [340] : [340, 345, 346, 332, 333, 361];
+      const n0 = t.length;
+      it.tags = t.filter((x, i) => !(i > 0 && i < xe && codes.indexOf(x[0]) >= 0 && x[1].trim() === '0'));
+      if (it.tags.length !== n0) changed = true;
+    } else if (it.type === 'WIPEOUT' || it.type === 'IMAGE') {
+      // AutoCAD sirasi: ... 283, 290, 360, 71, 91, 14...; cokgen kirpma kapali (ilk nokta sonda tekrar)
+      const sub = subclassRange(t, it.type === 'WIPEOUT' ? 'AcDbWipeout' : 'AcDbRasterImage', xe);
+      if (sub) {
+        let seg = t.slice(sub[0] + 1, sub[1]);
+        const i290 = seg.findIndex((x) => x[0] === 290);
+        const i14 = seg.findIndex((x) => x[0] === 14);
+        if (i290 > 0 && i14 >= 0 && i290 > i14) {
+          const tg = seg.splice(i290, 1)[0];
+          let at = seg.findIndex((x) => x[0] === 360 || x[0] === 71 || x[0] === 91);
+          if (at < 0) at = seg.findIndex((x) => x[0] === 14);
+          seg.splice(at, 0, tg);
+          changed = true;
+        }
+        const ty = seg.find((x) => x[0] === 71);
+        const i91 = seg.findIndex((x) => x[0] === 91);
+        const verts = [];
+        seg.forEach((x, k) => { if (x[0] === 14 && seg[k + 1] && seg[k + 1][0] === 24) verts.push(k); });
+        if (ty && parseInt(ty[1], 10) === 2 && i91 >= 0 && verts.length >= 3 && parseInt(seg[i91][1], 10) === verts.length) {
+          const f = verts[0], l = verts[verts.length - 1];
+          const same = Math.abs(parseFloat(seg[f][1]) - parseFloat(seg[l][1])) < 1e-12 && Math.abs(parseFloat(seg[f + 1][1]) - parseFloat(seg[l + 1][1])) < 1e-12;
+          if (!same) {
+            seg.splice(l + 2, 0, [14, seg[f][1]], [24, seg[f + 1][1]]);
+            seg[i91][1] = String(verts.length + 1);
+            changed = true;
+          }
+        }
+        if (changed) it.tags = t.slice(0, sub[0] + 1).concat(seg, t.slice(sub[1]));
       }
     } else if (it.type === 'REGION' || it.type === 'BODY') {
       const r = subclassRange(t, 'AcDb3dSolid', xe);
@@ -2369,7 +2498,15 @@ async function createModule(moduleArg={}){var moduleRtn;var Module=moduleArg;var
     if (!light) {
       for (const e of doc.entities) normalizeEntity(e, doc.version, rep);
       for (const b of doc.blocks) for (const e of b.ents) normalizeEntity(e, doc.version, rep);
-      for (const o of doc.objects) if (o.type === 'SPATIAL_FILTER' && normalizeExtrusion(o)) rep.normalizedEntities++;
+      for (const o of doc.objects) {
+        if (o.type === 'TABLESTYLE' && fixTableStyle(o, doc)) rep.normalizedEntities++;
+        if (o.type === 'MLEADERSTYLE') {
+          const n0 = o.tags.length, xe = xdataStart(o);
+          o.tags = o.tags.filter((x, i) => !(i < xe && (x[0] === 341 || x[0] === 343) && x[1].trim() === '0'));
+          if (o.tags.length !== n0) rep.normalizedEntities++;
+        }
+      }
+      fixTableColors(doc, rep);
     }
     // eski header degiskenleri
     const h = doc.header, nh = [];
