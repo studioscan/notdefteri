@@ -2,7 +2,5 @@
 
 | Klasör | İçerik |
 |---|---|
-| `resim/` | Resim sayfaları (atölye, sanatçılar, Bernini, Van Gogh) ve görseller |
+| `resim/` | Resim sitesi: `index.html` ana sayfa, atölye/sanatçı/Bernini/Van Gogh sayfaları ve görseller |
 | `cad-araclari/` | AutoCAD LISP dosyaları ve internetsiz CAD Araçları uygulaması (`cad-araclari/dist/CAD_Araclari.html`) |
-
-Kökteki `index.html`, eski bağlantılar çalışsın diye `resim/index.html` sayfasına yönlendirir.
